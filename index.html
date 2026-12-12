@@ -169,9 +169,9 @@
       <h2 class="cond">Pricing</h2>
       <p class="sub">Month to month, cancel anytime. We set up your number and texts for you after you sign up.</p>
       <div class="grid3">
-        <div class="card"><h3>Starter</h3><div class="price">$597<span>/mo</span></div><p>+ $497 one-time setup<br />1 business line, text-back in seconds, AI follow-up to get the problem, address and callback time, every reply sent to your cell.</p><button class="btn pick" data-plan="starter" type="button">Choose Starter</button></div>
-        <div class="card"><h3>Growth</h3><div class="price">$997<span>/mo</span></div><p>+ $497 one-time setup<br />Everything in Starter for up to 3 lines or locations.</p><button class="btn pick" data-plan="growth" type="button">Choose Growth</button></div>
-        <div class="card"><h3>Scale</h3><div class="price">$1,797<span>/mo</span></div><p>+ $997 one-time setup<br />Everything in Growth for multi-location shops, with custom text wording per location.</p><button class="btn pick" data-plan="scale" type="button">Choose Scale</button></div>
+        <div class="card"><h3>Starter</h3><div class="price">$149<span>/mo</span></div><p>No setup fee<br />1 business line, text-back in seconds, AI follow-up to get the problem, address and callback time, every reply sent to your cell.</p><button class="btn pick" data-plan="starter" type="button">Choose Starter</button></div>
+        <div class="card"><h3>Growth</h3><div class="price">$297<span>/mo</span></div><p>No setup fee<br />Everything in Starter for up to 3 lines or locations.</p><button class="btn pick" data-plan="growth" type="button">Choose Growth</button></div>
+        <div class="card"><h3>Scale</h3><div class="price">$597<span>/mo</span></div><p>No setup fee<br />Everything in Growth for multi-location shops, with custom text wording per location.</p><button class="btn pick" data-plan="scale" type="button">Choose Scale</button></div>
       </div>
     </div>
   </section>
@@ -229,7 +229,7 @@
           <label>City<input name="city" required autocomplete="address-level2" /></label>
         </div>
         <label>Plan
-          <select name="plan"><option value="starter">Starter: $597/mo + $497 setup</option><option value="growth">Growth: $997/mo + $497 setup</option><option value="scale">Scale: $1,797/mo + $997 setup</option></select>
+          <select name="plan"><option value="starter">Starter: $149/mo, no setup fee</option><option value="growth">Growth: $297/mo, no setup fee</option><option value="scale">Scale: $597/mo, no setup fee</option></select>
         </label>
         <label class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
         <button class="btn" type="submit">Continue to secure checkout</button>
@@ -249,7 +249,7 @@
     const promo = qs.get('promo') || '';
     if (promo) {
       const n = document.createElement('p'); n.className = 'sub'; n.style.color = '#ff7a2f'; n.style.fontWeight = '700';
-      n.textContent = 'Your one-time setup fee is waived. You only pay the monthly price.';
+      n.textContent = 'No setup fee. You only pay the monthly price.';
       document.querySelector('#get-started .sub').after(n);
     }
 
