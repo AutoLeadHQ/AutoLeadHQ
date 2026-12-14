@@ -2,222 +2,516 @@
 <html lang="en" data-ab class="ab-wait">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AutoLeadHQ | Missed-call text-back for HVAC, plumbing &amp; mechanical contractors</title>
-  <meta name="description" content="When your shop misses a call, AutoLeadHQ texts the customer back in seconds, keeps the conversation going, and sends you the job details. Built for HVAC, plumbing and mechanical contractors." />
-  <meta property="og:title" content="Stop losing jobs to missed calls | AutoLeadHQ" />
-  <meta property="og:description" content="Missed-call text-back for HVAC, plumbing and mechanical contractors. Keep your number. Set up for you." />
+  <meta name="description" content="When your shop misses a call, AutoLeadHQ texts the customer back in seconds, gets the problem and address, and sends the job to your cell. $149/mo, no setup fee, month to month. Built for HVAC, plumbing and mechanical contractors." />
+  <link rel="canonical" href="https://autoleadhq.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://autoleadhq.com/" />
+  <meta property="og:title" content="Missed the call? Don't lose the job. | AutoLeadHQ" />
+  <meta property="og:description" content="Missed-call text-back for HVAC, plumbing and mechanical contractors. Keep your number. Set up for you. $149/mo, no setup fee." />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="theme-color" content="#12161c" />
+  <meta name="theme-color" content="#0f1318" />
+  <link rel="preload" href="/fonts/barlowcondensed-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin />
   <script src="/a.js"></script>
   <style>
+    @font-face{font-family:'Barlow';font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/barlow-400.woff2) format('woff2')}
+    @font-face{font-family:'Barlow';font-weight:600;font-style:normal;font-display:swap;src:url(/fonts/barlow-600.woff2) format('woff2')}
+    @font-face{font-family:'Barlow';font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/barlow-700.woff2) format('woff2')}
+    @font-face{font-family:'Barlow Condensed';font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/barlowcondensed-700.woff2) format('woff2')}
+    @font-face{font-family:'Barlow Condensed';font-weight:800;font-style:normal;font-display:swap;src:url(/fonts/barlowcondensed-800.woff2) format('woff2')}
+
     :root {
-      --ink: #12161c; --ink-2: #1b222b; --paper: #f7f5f0; --card: #ffffff; --line: #e3ded3;
-      --text: #161a20; --mute: #5b6470; --flame: #e8590c; --flame-2: #ff7a2f; --cool: #1c7ed6;
-      --radius: 16px; --max: 1080px;
+      --ink: #0f1318; --ink-2: #161c23; --ink-3: #1f2731; --edge: #2b3541;
+      --paper: #f6f4ef; --card: #fff; --line: #e4dfd4;
+      --text: #14181e; --mute: #59626e; --soft: #aab4c0;
+      --flame: #e8590c; --flame-2: #ff7a2f; --flame-tint: #fff1e8;
+      --blue: #1c7ed6; --green: #2f9e44; --red: #ff6b6b;
+      --r: 18px; --max: 1120px;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body { margin: 0; font-family: "Barlow", "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--text); background: var(--paper); line-height: 1.55; font-size: 17px; }
+    img, svg { display: block; }
     a { color: inherit; }
-    .wrap { width: min(var(--max), calc(100% - 36px)); margin: 0 auto; }
-    .cond { font-family: "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif; letter-spacing: .01em; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .cond, h1, h2 { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .005em; }
+    .kicker { display: inline-block; font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--flame); margin-bottom: 10px; }
+    .dark .kicker { color: var(--flame-2); }
 
-    nav { background: var(--ink); color: #fff; position: sticky; top: 0; z-index: 10; }
-    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-    .brand { font-weight: 800; font-size: 22px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-    .brand i { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg, var(--flame), var(--flame-2)); display: inline-block; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 12px; background: var(--flame); color: #fff; font-weight: 700; text-decoration: none; border: 0; font-size: 17px; cursor: pointer; }
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 12px; background: var(--flame); color: #fff; font-weight: 700; text-decoration: none; border: 0; font-size: 17px; font-family: inherit; cursor: pointer; transition: background .15s, transform .15s; }
     .btn:hover { background: var(--flame-2); }
-    .btn.ghost { background: transparent; border: 2px solid rgba(255,255,255,.35); }
-    nav .btn { height: 40px; font-size: 15px; padding: 0 16px; }
+    .btn:active { transform: translateY(1px); }
+    .btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.28); }
+    .btn.ghost:hover { box-shadow: inset 0 0 0 2px rgba(255,255,255,.6); background: transparent; }
+    .btn.line { background: transparent; color: var(--text); box-shadow: inset 0 0 0 2px var(--line); }
+    .btn.line:hover { box-shadow: inset 0 0 0 2px var(--text); }
+    .btn .arr { transition: transform .15s; }
+    .btn:hover .arr { transform: translateX(3px); }
 
-    header.hero { background: var(--ink); color: #fff; padding: 64px 0 72px; }
-    .hero h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.02; margin: 0 0 18px; font-weight: 800; text-transform: uppercase; }
-    .hero h1 em { font-style: normal; color: var(--flame-2); }
-    .hero p.lead { font-size: 20px; color: #c9d1db; max-width: 640px; margin: 0 0 28px; }
-    .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; }
-    .hero .note { margin-top: 18px; color: #8d98a6; font-size: 15px; }
+    /* Nav */
+    nav.top { background: rgba(15,19,24,.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(255,255,255,.06); }
+    nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
+    .brand { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 24px; text-decoration: none; display: flex; align-items: center; gap: 10px; letter-spacing: .01em; }
+    .brand svg { width: 28px; height: 28px; }
+    .links { display: none; gap: 26px; font-weight: 600; font-size: 15px; color: var(--soft); }
+    .links a { text-decoration: none; }
+    .links a:hover { color: #fff; }
+    nav.top .btn { min-height: 40px; font-size: 15px; padding: 0 16px; border-radius: 10px; }
+    @media (min-width: 860px) { .links { display: flex; } }
 
-    .phone { margin-top: 44px; max-width: 420px; background: var(--ink-2); border: 1px solid #2a3340; border-radius: 22px; padding: 18px; }
-    .msg { padding: 10px 14px; border-radius: 16px; margin: 8px 0; max-width: 85%; font-size: 15px; }
-    .msg.in { background: #2a3340; }
-    .msg.out { background: var(--cool); margin-left: auto; }
-    .msg small { display: block; opacity: .65; font-size: 12px; margin-bottom: 2px; }
-    .missed { color: #ff8787; font-size: 14px; font-weight: 600; }
+    /* Hero */
+    .dark { background: var(--ink); color: #fff; }
+    header.hero { position: relative; overflow: hidden; padding: 44px 0 56px; }
+    header.hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(700px 420px at 85% 10%, rgba(232,89,12,.22), transparent 65%), radial-gradient(600px 400px at 0% 100%, rgba(28,126,214,.12), transparent 60%); pointer-events: none; }
+    .hero .wrap { position: relative; display: grid; gap: 40px; align-items: center; }
+    @media (min-width: 960px) { .hero .wrap { grid-template-columns: 1.15fr .85fr; gap: 56px; } header.hero { padding: 72px 0 88px; } }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); font-size: 14px; color: #d5dce4; margin-bottom: 20px; }
+    .pill b { background: var(--flame); color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 999px; letter-spacing: .04em; }
+    .hero h1 { font-size: clamp(44px, 8.2vw, 78px); line-height: .95; margin: 0 0 20px; font-weight: 800; text-transform: uppercase; }
+    .hero h1 em { font-style: normal; color: var(--flame-2); display: block; }
+    .hero p.lead { font-size: clamp(18px, 2.2vw, 21px); color: #c6cfd9; max-width: 600px; margin: 0 0 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 520px) { .cta-row .btn { width: 100%; } }
+    .checks { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; color: #c6cfd9; font-size: 15px; font-weight: 600; }
+    .checks li { display: flex; align-items: center; gap: 8px; }
+    .checks li::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: rgba(47,158,68,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2351cf66' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.2 3L15 7'/%3E%3C/svg%3E") center/12px no-repeat; flex: none; }
 
-    section { padding: 64px 0; }
-    h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.08; margin: 0 0 14px; font-weight: 800; text-transform: uppercase; }
-    .sub { color: var(--mute); max-width: 680px; margin: 0 0 32px; font-size: 18px; }
-    .grid3 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
-    .card h3 { margin: 0 0 8px; font-size: 21px; }
-    .card p { margin: 0; color: var(--mute); }
-    .num { font-size: 15px; font-weight: 800; color: var(--flame); margin-bottom: 8px; }
-    .pain { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .pain ul { margin: 0; padding-left: 20px; }
-    .pain li { margin: 8px 0; }
+    /* Phone mock */
+    .phone { width: min(360px, 100%); margin: 0 auto; background: #05070a; border-radius: 44px; padding: 12px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7), 0 0 0 1px #2b3541; }
+    .screen { background: #0b0f14; border-radius: 34px; overflow: hidden; min-height: 520px; display: flex; flex-direction: column; }
+    .sbar { display: flex; justify-content: space-between; padding: 14px 24px 6px; font-size: 13px; font-weight: 700; color: #e9edf1; }
+    .chead { text-align: center; padding: 6px 0 12px; border-bottom: 1px solid #1c232c; }
+    .avatar { width: 40px; height: 40px; margin: 0 auto 4px; border-radius: 50%; background: linear-gradient(135deg, #3b4652, #232b34); display: grid; place-items: center; font-weight: 700; color: #cfd6de; font-size: 15px; }
+    .chead small { color: #8c97a4; font-size: 12px; }
+    .thread { padding: 14px 12px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .missed { align-self: center; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--red); background: rgba(255,107,107,.1); padding: 5px 10px; border-radius: 999px; }
+    .b { max-width: 82%; padding: 9px 13px; border-radius: 18px; font-size: 14.5px; line-height: 1.4; }
+    .b.them { background: #262e38; color: #eef1f4; align-self: flex-start; border-bottom-left-radius: 6px; }
+    .b.us { background: var(--blue); color: #fff; align-self: flex-end; border-bottom-right-radius: 6px; }
+    .stamp { align-self: center; font-size: 11px; color: #6f7a87; }
+    .alert { margin-top: auto; background: #f6f4ef; color: var(--text); border-radius: 16px; padding: 10px 12px; font-size: 13px; line-height: 1.35; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+    .alert strong { display: flex; align-items: center; gap: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--flame); margin-bottom: 2px; }
+    .anim > * { opacity: 0; transform: translateY(8px); animation: pop .4s ease forwards; }
+    .anim > :nth-child(1) { animation-delay: .3s } .anim > :nth-child(2) { animation-delay: 1.1s } .anim > :nth-child(3) { animation-delay: 1.5s }
+    .anim > :nth-child(4) { animation-delay: 2.6s } .anim > :nth-child(5) { animation-delay: 3.7s } .anim > :nth-child(6) { animation-delay: 4.6s } .anim > :nth-child(7) { animation-delay: 5.6s }
+    @keyframes pop { to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .anim > * { animation: none; opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+    .phone-cap { text-align: center; color: #7f8a97; font-size: 13px; margin-top: 14px; }
 
-    .founder { display: grid; gap: 24px; grid-template-columns: 1fr; }
-    @media (min-width: 820px) { .founder { grid-template-columns: 1.1fr 1fr; align-items: start; } }
+    /* Sections */
+    section { padding: 72px 0; }
+    @media (min-width: 960px) { section { padding: 96px 0; } }
+    h2 { font-size: clamp(34px, 5vw, 52px); line-height: 1; margin: 0 0 16px; font-weight: 800; text-transform: uppercase; }
+    .sub { color: var(--mute); max-width: 660px; margin: 0 0 36px; font-size: 18px; }
+    .dark .sub { color: #b9c3ce; }
+    .center { text-align: center; }
+    .center .sub { margin-left: auto; margin-right: auto; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; }
+    .grid3 { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 760px) { .grid3 { grid-template-columns: repeat(3, 1fr); } }
 
-    .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 10px 0; }
-    .faq summary { font-weight: 700; cursor: pointer; }
-    .faq p { color: var(--mute); margin: 10px 0 0; }
+    /* Problem band */
+    .band { background: #fff; border-bottom: 1px solid var(--line); padding: 26px 0; }
+    .band .wrap { display: grid; gap: 14px 28px; grid-template-columns: 1fr; }
+    @media (min-width: 760px) { .band .wrap { grid-template-columns: repeat(3, 1fr); } }
+    .band div { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; line-height: 1.35; }
+    .band svg { width: 26px; height: 26px; flex: none; color: var(--flame); margin-top: 1px; }
 
-    #get-started { background: var(--ink); color: #fff; }
-    #get-started .sub { color: #c9d1db; }
-    form { display: grid; gap: 12px; max-width: 560px; }
-    .row { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
-    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
-    label { font-size: 14px; color: #c9d1db; display: grid; gap: 6px; }
-    input, select { height: 48px; border-radius: 10px; border: 1px solid #36404d; background: #0d1116; color: #fff; padding: 0 12px; font-size: 16px; }
-    #form-msg { min-height: 24px; font-weight: 600; }
-    .demo { max-width: 460px; }
-    .dl { color: var(--mute); font-size: 14px; display: grid; gap: 6px; margin-bottom: 12px; }
-    .dl input { background: #fff; color: var(--text); border: 1px solid var(--line); }
-    .dphone { background: var(--ink); color: #fff; border-radius: 22px; padding: 16px; }
-    #d-log { max-height: 360px; overflow-y: auto; }
-    .msg.typing { opacity: .6; font-style: italic; }
-    .dform { display: flex; gap: 8px; margin-top: 10px; max-width: none; }
+    /* Timeline */
+    .tl { display: grid; gap: 14px; grid-template-columns: 1fr; counter-reset: s; }
+    @media (min-width: 900px) { .tl { grid-template-columns: repeat(4, 1fr); } }
+    .tl .card { position: relative; padding-top: 22px; }
+    .tl .t { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 30px; color: var(--flame); line-height: 1; margin-bottom: 10px; }
+    .tl h3 { margin: 0 0 6px; font-size: 20px; }
+    .tl p { margin: 0; color: var(--mute); font-size: 16px; }
+
+    /* Calculator */
+    .calc { display: grid; gap: 20px; grid-template-columns: 1fr; }
+    @media (min-width: 900px) { .calc { grid-template-columns: 1.1fr .9fr; gap: 28px; } }
+    .calc .card { background: var(--ink-2); border-color: var(--edge); color: #fff; }
+    .field { margin: 0 0 22px; }
+    .field:last-child { margin-bottom: 0; }
+    .field .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; font-weight: 600; color: #d5dce4; font-size: 16px; }
+    .field output { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 26px; color: #fff; white-space: nowrap; }
+    input[type=range] { width: 100%; height: 32px; background: transparent; -webkit-appearance: none; appearance: none; margin: 0; }
+    input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(to right, var(--flame) var(--p, 50%), #33404e var(--p, 50%)); }
+    input[type=range]::-moz-range-track { height: 6px; border-radius: 6px; background: #33404e; }
+    input[type=range]::-moz-range-progress { height: 6px; border-radius: 6px; background: var(--flame); }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 4px solid var(--flame); margin-top: -10px; cursor: pointer; }
+    input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid var(--flame); cursor: pointer; }
+    .result { display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    .result .lbl { color: #b9c3ce; font-weight: 600; }
+    .result .big { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: clamp(56px, 9vw, 84px); line-height: 1; color: var(--flame-2); margin: 8px 0 4px; }
+    .result .yr { color: #d5dce4; font-weight: 600; margin-bottom: 20px; }
+    .result .vs { background: rgba(47,158,68,.12); border: 1px solid rgba(81,207,102,.3); color: #d3f9d8; border-radius: 12px; padding: 12px 14px; font-size: 15.5px; text-align: left; }
+    .fine { color: #8691a0; font-size: 13.5px; margin: 14px 0 0; }
+
+    /* Steps */
+    .step .n { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--flame-tint); color: var(--flame); font-weight: 800; font-family: "Barlow Condensed", sans-serif; font-size: 22px; margin-bottom: 14px; }
+    .step h3 { margin: 0 0 8px; font-size: 21px; }
+    .step p { margin: 0; color: var(--mute); }
+    .youdo { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px 26px; font-weight: 600; color: var(--mute); font-size: 15px; }
+    .youdo b { color: var(--text); }
+
+    /* Demo */
+    .demo-grid { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: start; }
+    @media (min-width: 900px) { .demo-grid { grid-template-columns: .9fr 1.1fr; gap: 48px; } }
+    .tries { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .tries button { width: 100%; text-align: left; font: inherit; font-size: 16px; background: var(--ink-2); border: 1px solid var(--edge); color: #e6ebf0; border-radius: 12px; padding: 12px 14px; cursor: pointer; }
+    .tries button:hover { border-color: var(--flame); }
+    .dl { color: #b9c3ce; font-size: 14px; display: grid; gap: 6px; margin-bottom: 12px; font-weight: 600; }
+    .dphone { background: #0b0f14; border: 1px solid var(--edge); color: #fff; border-radius: 26px; padding: 16px; }
+    #d-log { max-height: 380px; min-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 6px 2px; }
+    #d-log .msg { max-width: 85%; padding: 9px 13px; border-radius: 18px; font-size: 15px; line-height: 1.4; }
+    #d-log .msg.in { background: #262e38; align-self: flex-end; border-bottom-right-radius: 6px; }
+    #d-log .msg.out { background: var(--blue); align-self: flex-start; border-bottom-left-radius: 6px; }
+    #d-log .msg small { display: block; opacity: .7; font-size: 11.5px; margin-bottom: 2px; }
+    #d-log .msg.typing { opacity: .6; font-style: italic; }
+    .dform { display: flex; gap: 8px; margin-top: 10px; }
     .dform input { flex: 1; min-width: 0; }
-    .dform .btn { height: 48px; padding: 0 16px; }
-    .note2 { color: var(--mute); font-size: 14px; margin-top: 10px; }
-    .price { font-size: 34px; font-weight: 800; margin: 6px 0 8px; }
-    .price span { font-size: 16px; color: var(--mute); font-weight: 600; }
-    footer { padding: 28px 0 40px; color: var(--mute); font-size: 14px; }
+    .dform .btn { min-height: 48px; padding: 0 18px; }
+    .dark input:not([type=range]), .dark select { height: 50px; border-radius: 12px; border: 1px solid #36414e; background: #0b0f14; color: #fff; padding: 0 14px; font-size: 16px; font-family: inherit; width: 100%; }
+    .dark input:not([type=range]):focus, .dark select:focus { outline: 2px solid var(--flame); outline-offset: 1px; border-color: transparent; }
+
+    /* Compare */
+    .cmp { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; font-size: 15.5px; }
+    .cmp th, .cmp td { padding: 14px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .cmp tr:last-child td { border-bottom: 0; }
+    .cmp thead th { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); background: #faf8f4; }
+    .cmp thead th.us { color: var(--flame); background: var(--flame-tint); }
+    .cmp td.us { background: #fffaf6; font-weight: 600; }
+    .cmp td:first-child { font-weight: 600; color: var(--text); }
+    .y { color: var(--green); font-weight: 700; } .no { color: #c92a2a; font-weight: 700; } .meh { color: #b7791f; font-weight: 700; }
+    .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--r); }
+    .scroll-x .cmp { min-width: 600px; }
+    .swipe { display: none; color: var(--mute); font-size: 13.5px; margin: 10px 2px 0; }
+    @media (max-width: 640px) { .swipe { display: block; } .cmp th:first-child, .cmp td:first-child { min-width: 118px; } }
+
+    /* Pricing */
+    .plans { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: stretch; }
+    @media (min-width: 900px) { .plans { grid-template-columns: repeat(3, 1fr); } }
+    .plan { display: flex; flex-direction: column; position: relative; }
+    .plan.best { border: 2px solid var(--flame); box-shadow: 0 24px 50px -28px rgba(232,89,12,.55); }
+    .plan .tag { position: absolute; top: -13px; left: 24px; background: var(--flame); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+    .plan h3 { margin: 0; font-size: 22px; }
+    .plan .for { color: var(--mute); margin: 2px 0 14px; font-size: 15.5px; }
+    .price { font-family: "Barlow Condensed", sans-serif; font-size: 56px; font-weight: 800; line-height: 1; margin: 0 0 4px; }
+    .price span { font-family: "Barlow", sans-serif; font-size: 17px; color: var(--mute); font-weight: 600; }
+    .plan .nofee { color: var(--green); font-weight: 700; font-size: 15px; margin-bottom: 16px; }
+    .plan ul { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 9px; }
+    .plan li { display: flex; gap: 10px; font-size: 16px; line-height: 1.4; }
+    .plan li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23e8590c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5l3.5 3.5L16 6'/%3E%3C/svg%3E") center/16px no-repeat; }
+    .plan .pick { margin-top: auto; width: 100%; }
+    .plan:not(.best) .pick { background: var(--ink); }
+    .plan:not(.best) .pick:hover { background: #2a3440; }
+    .terms { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; margin-top: 26px; color: var(--mute); font-weight: 600; font-size: 15px; }
+
+    /* Trust */
+    .trust .card h3 { margin: 0 0 8px; font-size: 20px; display: flex; gap: 10px; align-items: center; }
+    .trust .card h3 svg { width: 24px; height: 24px; color: var(--flame); flex: none; }
+    .trust .card p { margin: 0; color: var(--mute); }
+    .origin { margin-top: 16px; display: grid; gap: 22px; grid-template-columns: 1fr; background: var(--ink); color: #fff; border-radius: var(--r); padding: 30px; }
+    @media (min-width: 860px) { .origin { grid-template-columns: 1.3fr 1fr; align-items: center; padding: 40px; } }
+    .origin h3 { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; font-size: 32px; line-height: 1; margin: 0 0 10px; }
+    .origin p { color: #c6cfd9; margin: 0; }
+    .origin .promise { background: var(--ink-3); border-radius: 14px; padding: 18px 20px; }
+    .origin .promise b { display: block; color: var(--flame-2); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; }
+
+    /* FAQ */
+    .faq-grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
+    @media (min-width: 900px) { .faq-grid { grid-template-columns: 1fr 1fr; gap: 12px 16px; align-items: start; } }
+    .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 20px; }
+    .faq summary { font-weight: 700; cursor: pointer; padding: 18px 28px 18px 0; list-style: none; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; position: absolute; right: 0; top: 14px; font-size: 24px; font-weight: 400; color: var(--flame); }
+    .faq details[open] summary::after { content: "–"; }
+    .faq details p { color: var(--mute); margin: 0 0 18px; }
+
+    /* Signup */
+    #get-started { position: relative; overflow: hidden; }
+    #get-started::before { content: ""; position: absolute; inset: 0; background: radial-gradient(700px 400px at 100% 0%, rgba(232,89,12,.18), transparent 60%); pointer-events: none; }
+    .signup { position: relative; display: grid; gap: 32px; grid-template-columns: 1fr; }
+    @media (min-width: 960px) { .signup { grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; } }
+    .next { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: n; }
+    .next li { display: flex; gap: 14px; color: #c6cfd9; counter-increment: n; }
+    .next li::before { content: counter(n); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--ink-3); border: 1px solid var(--edge); color: var(--flame-2); display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+    .next b { color: #fff; }
+    form#lead-form { display: grid; gap: 14px; background: var(--ink-2); border: 1px solid var(--edge); border-radius: var(--r); padding: 24px; }
+    .row { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+    form#lead-form label { font-size: 14px; color: #c6cfd9; display: grid; gap: 6px; font-weight: 600; }
+    #form-msg { min-height: 22px; font-weight: 600; }
+    .secure { display: flex; align-items: center; justify-content: center; gap: 8px; color: #8691a0; font-size: 13.5px; }
+    .secure svg { width: 14px; height: 14px; }
+
+    footer { background: var(--ink); color: #8691a0; padding: 28px 0 calc(96px + env(safe-area-inset-bottom)); font-size: 14px; border-top: 1px solid rgba(255,255,255,.06); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    @media (min-width: 760px) { footer { padding-bottom: 32px; } }
+
+    /* Sticky mobile CTA */
+    .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(15,19,24,.96); border-top: 1px solid rgba(255,255,255,.08); display: flex; gap: 10px; align-items: center; transform: translateY(110%); transition: transform .25s ease; }
+    .sticky.on { transform: none; }
+    .sticky .txt { color: #fff; font-weight: 700; font-size: 15px; line-height: 1.2; flex: 1; }
+    .sticky .txt small { display: block; color: var(--soft); font-weight: 600; font-size: 12.5px; }
+    .sticky .btn { min-height: 46px; padding: 0 18px; font-size: 16px; }
+    @media (min-width: 760px) { .sticky { display: none; } }
+
     .ab-wait .hero h1, .ab-wait .hero .lead { visibility: hidden; }
-    .card .pick { margin-top: 14px; width: 100%; }
+    :focus-visible { outline: 3px solid var(--flame-2); outline-offset: 2px; }
   </style>
 </head>
 <body>
-  <nav>
+  <nav class="top">
     <div class="wrap">
-      <a class="brand cond" href="#"><i></i>AutoLeadHQ</a>
-      <a class="btn" href="#demo">Try the demo</a>
+      <a class="brand" href="#top" aria-label="AutoLeadHQ home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e8590c"/><path d="M10 9.5c0-.8.7-1.5 1.5-1.5h9c.8 0 1.5.7 1.5 1.5v9c0 .8-.7 1.5-1.5 1.5H15l-4 3.5V20.6c-.6-.2-1-.8-1-1.4z" fill="#fff"/><path d="M13.5 14.2l2 2 3.5-4" stroke="#e8590c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        AutoLeadHQ
+      </a>
+      <div class="links"><a href="#how">How it works</a><a href="#cost">Cost of missed calls</a><a href="#demo">Live demo</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+      <a class="btn" href="#get-started">Get started</a>
     </div>
   </nav>
 
-  <header class="hero">
+  <header class="hero dark" id="top">
     <div class="wrap">
-      <h1 class="cond" id="hero-h">Missed the call?<br /><em>Don't miss the job.</em></h1>
-      <p class="lead" id="hero-sub">When your shop can't pick up (tech on a roof, office closed, line busy), AutoLeadHQ texts the customer back within seconds, finds out what's wrong and where, and sends you the details. They don't call the next shop on Google.</p>
-      <div class="cta">
-        <a class="btn" id="hero-cta" href="#demo">Try it yourself (30 sec)</a>
-        <a class="btn ghost" href="#get-started">Get started</a>
+      <div>
+        <div class="pill"><b>$149/MO</b> No setup fee · month to month</div>
+        <h1 id="hero-h">Missed the call?<em>Don't lose the job.</em></h1>
+        <p class="lead" id="hero-sub">When nobody can pick up (tech on a roof, office closed, line busy), AutoLeadHQ texts the caller back from your shop within seconds, gets the problem and the address, and sends the job to your cell. They stop calling the next shop on Google.</p>
+        <div class="cta-row">
+          <a class="btn" id="hero-cta" href="#demo">Try the live demo <span class="arr">→</span></a>
+          <a class="btn ghost" href="#pricing">See pricing</a>
+        </div>
+        <ul class="checks">
+          <li>Keep your number</li><li>We set it up for you</li><li>No setup fee</li><li>Cancel anytime</li>
+        </ul>
       </div>
-      <p class="note">Built for HVAC, plumbing and mechanical contractors. Keep your number. Nothing to install.</p>
 
-      <div class="phone" aria-label="Example text conversation">
-        <div class="missed">Missed call · (319) 555-0148 · 7:42 PM</div>
-        <div class="msg out"><small>Your shop · seconds later</small>Hi, this is [Your Shop] Heating &amp; Air. Sorry we missed your call, we're probably on a job. What's going on, and what's the address?</div>
-        <div class="msg in"><small>Customer</small>Furnace quit an hour ago, house is at 58. 1412 2nd Ave SE</div>
-        <div class="msg out"><small>Your shop</small>Sorry to hear it. What's a good number and time for the tech to call you back tonight?</div>
-        <div class="msg in"><small>Customer</small>This number, anytime</div>
+      <div>
+        <div class="phone" role="img" aria-label="Example: a homeowner's missed call gets an automatic text back from the shop, and the job details go to the owner">
+          <div class="screen">
+            <div class="sbar"><span>7:42</span><span>●●● 5G</span></div>
+            <div class="chead"><div class="avatar">SH</div><div style="font-weight:700;font-size:14px">Smith Heating &amp; Air</div><small>Example shop</small></div>
+            <div class="thread anim">
+              <div class="missed">✕ Missed call · 7:42 PM</div>
+              <div class="stamp">8 seconds later</div>
+              <div class="b us">Hi, this is Smith Heating &amp; Air. Sorry we missed you, we're probably on a job. What's going on, and what's the address?</div>
+              <div class="b them">Furnace quit, house is at 58. 1412 2nd Ave SE</div>
+              <div class="b us">Sorry to hear it. A tech will call you back tonight. Is this the best number?</div>
+              <div class="b them">Yes, thank you!!</div>
+              <div class="alert"><strong>🔔 New job · sent to owner</strong>No heat, house at 58°F · 1412 2nd Ave SE · call back tonight at this number</div>
+            </div>
+          </div>
+        </div>
+        <p class="phone-cap">Example conversation. Your texts use your shop's name and wording.</p>
       </div>
     </div>
   </header>
 
-  <section class="pain">
+  <div class="band">
     <div class="wrap">
-      <h2 class="cond">Every missed call is a coin flip</h2>
-      <p class="sub">A homeowner with no heat or water on the floor doesn't leave a voicemail. They call the next contractor on the list, and whoever answers first gets the job.</p>
-      <ul>
-        <li>Your techs are under a house or on a roof, not by the phone.</li>
-        <li>Calls after 5pm and on weekends hit voicemail, and that's when a lot of emergencies happen.</li>
-        <li>One lost no-heat call can be a repair, a maintenance customer for years, or a full system replacement.</li>
-      </ul>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><path d="M15 3l6 6M21 3l-6 6"/></svg>A homeowner with no heat or water on the floor rarely leaves a voicemail.</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>They call the next shop on the list, and whoever gets back first usually gets the job.</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>One lost no-heat call can be a repair, a maintenance customer for years, or a new system.</div>
     </div>
-  </section>
+  </div>
 
   <section id="how">
     <div class="wrap">
-      <h2 class="cond">How it works</h2>
-      <p class="sub">You keep your business number. We set the rest up for you.</p>
-      <div class="grid3">
-        <div class="card"><div class="num">01</div><h3>A call goes unanswered</h3><p>Your line forwards unanswered and busy calls to your AutoLeadHQ number. It takes one setting on your phone, and we walk you through it.</p></div>
-        <div class="card"><div class="num">02</div><h3>The customer gets a text in seconds</h3><p>From your shop's name. It asks what's wrong and where, so they talk to you instead of calling around.</p></div>
-        <div class="card"><div class="num">03</div><h3>You get the job details</h3><p>Every reply comes straight to your cell: the problem, the address, a good callback time. You call back and book it.</p></div>
+      <span class="kicker">What happens when you can't pick up</span>
+      <h2>Your shop answers first. Even when you can't.</h2>
+      <p class="sub">No app to learn and nothing to install. It runs on the phone line you already have.</p>
+      <div class="tl">
+        <div class="card"><div class="t">0 sec</div><h3>A call goes unanswered</h3><p>Busy, after hours, or everyone's on a job. Your line forwards the missed call to your AutoLeadHQ number.</p></div>
+        <div class="card"><div class="t">Seconds</div><h3>The caller gets a text</h3><p>From your shop's name, asking what's wrong and where. Now they're talking to you, not dialing the next shop.</p></div>
+        <div class="card"><div class="t">1–2 min</div><h3>It gets the details</h3><p>A short, polite back-and-forth: the problem, the address, the best time to call. It never quotes prices or promises a time.</p></div>
+        <div class="card"><div class="t">Done</div><h3>The job lands on your cell</h3><p>Every reply comes straight to your phone. You call back when you're off the roof and book it.</p></div>
       </div>
     </div>
   </section>
 
-
-  <section id="demo" class="pain">
+  <section id="cost" class="dark">
     <div class="wrap">
-      <h2 class="cond">Try it right now</h2>
-      <p class="sub">Pretend you're a homeowner who just called your shop and nobody picked up. This is the real system: text it like a customer and watch how it answers for your shop.</p>
+      <span class="kicker">Run your own numbers</span>
+      <h2>What are missed calls costing you?</h2>
+      <p class="sub">Move the sliders to match your shop. It's your numbers, not ours, so it's only as good as your guess.</p>
+      <div class="calc">
+        <div class="card">
+          <div class="field"><div class="top"><label for="c-missed">Calls you miss in a week</label><output id="o-missed">5</output></div><input type="range" id="c-missed" min="1" max="40" step="1" value="5" /></div>
+          <div class="field"><div class="top"><label for="c-new">Share that are new jobs (not spam or existing customers)</label><output id="o-new">50%</output></div><input type="range" id="c-new" min="10" max="100" step="5" value="50" /></div>
+          <div class="field"><div class="top"><label for="c-book">Of those, how many you'd normally book</label><output id="o-book">40%</output></div><input type="range" id="c-book" min="10" max="90" step="5" value="40" /></div>
+          <div class="field"><div class="top"><label for="c-ticket">Average ticket</label><output id="o-ticket">$350</output></div><input type="range" id="c-ticket" min="100" max="3000" step="50" value="350" /></div>
+        </div>
+        <div class="card result">
+          <div class="lbl">Work walking out the door</div>
+          <div class="big" id="r-month">$1,516</div>
+          <div class="yr"><span id="r-jobs">4.3</span> jobs a month · <span id="r-year">$18,190</span> a year</div>
+          <div class="vs" id="r-vs">Starter is $149 a month. If the text-back saves even one of those jobs a month, it pays for itself.</div>
+          <p class="fine">Math: missed calls × 4.33 weeks × share that are new jobs × booking rate × ticket. A rough estimate, not a promise. Not every missed caller will text back.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="setup">
+    <div class="wrap">
+      <span class="kicker">Done for you</span>
+      <h2>We set it up. You do one thing.</h2>
+      <p class="sub">We handle the number, the wording and the phone-carrier paperwork. Your part takes about 2 minutes.</p>
+      <div class="grid3">
+        <div class="card step"><div class="n">1</div><h3>Sign up (2 min)</h3><p>Pick a plan and pay securely with Stripe. Then tell us how your texts should introduce your shop and your hours.</p></div>
+        <div class="card step"><div class="n">2</div><h3>We build it</h3><p>We set up a local number for your shop, write your texts in your wording, and file the carrier texting registration for you.</p></div>
+        <div class="card step"><div class="n">3</div><h3>Flip on forwarding</h3><p>We text you the exact steps for your phone or carrier to forward unanswered calls. Call your own line, let it ring out, and watch it work.</p></div>
+      </div>
+      <div class="youdo"><span><b>You keep:</b> your number, your phone, your carrier</span><span><b>You don't need:</b> an app, a login, a new phone system</span></div>
+    </div>
+  </section>
+
+  <section id="demo" class="dark">
+    <div class="wrap demo-grid">
+      <div>
+        <span class="kicker">Live demo · no sign-up</span>
+        <h2>Text it like a customer</h2>
+        <p class="sub">Pretend you just called your shop and nobody picked up. This is the real system answering for your shop. Type your shop's name, then text back.</p>
+        <ul class="tries" aria-label="Try one of these">
+          <li><button type="button" data-try="Furnace stopped working, house is getting cold">"Furnace stopped working, house is getting cold"</button></li>
+          <li><button type="button" data-try="Water heater is leaking all over the basement">"Water heater is leaking all over the basement"</button></li>
+          <li><button type="button" data-try="Is this a real person?">"Is this a real person?"</button></li>
+        </ul>
+      </div>
       <div class="demo">
         <label class="dl">Your shop's name<input id="d-shop" placeholder="e.g. Smith Heating &amp; Air" maxlength="60" /></label>
         <div class="dphone">
-          <div class="missed">Missed call · you · just now</div>
-          <div id="d-log"></div>
+          <div class="missed" style="margin:0 auto 6px;width:max-content">✕ Missed call · you · just now</div>
+          <div id="d-log" aria-live="polite"></div>
           <form id="d-form" class="dform">
-            <input id="d-msg" placeholder="Text back like a customer, e.g. furnace quit, house is cold" maxlength="300" autocomplete="off" />
+            <input id="d-msg" placeholder="Text back like a customer…" maxlength="300" autocomplete="off" aria-label="Your text message" />
             <button class="btn" type="submit">Send</button>
           </form>
         </div>
-        <p class="note2">Try a no-heat call, a water heater leak, or ask if it's a real person.</p>
       </div>
     </div>
   </section>
 
-  <section id="pricing">
+  <section id="compare">
     <div class="wrap">
-      <h2 class="cond">Pricing</h2>
-      <p class="sub">Month to month, cancel anytime. We set up your number and texts for you after you sign up.</p>
+      <span class="kicker">Your options</span>
+      <h2>Voicemail loses them. Answering services cost a lot.</h2>
+      <p class="sub">Here's how a missed-call text-back stacks up against what most shops do today.</p>
+      <div class="scroll-x">
+        <table class="cmp">
+          <thead><tr><th></th><th class="us">AutoLeadHQ</th><th>Voicemail</th><th>Live answering service</th></tr></thead>
+          <tbody>
+            <tr><td>Caller hears back</td><td class="us"><span class="y">Within seconds, by text</span></td><td><span class="no">When you get to it</span></td><td><span class="y">Right away</span></td></tr>
+            <tr><td>Gets problem + address</td><td class="us"><span class="y">Yes, sent to your cell</span></td><td><span class="meh">If they leave a message</span></td><td><span class="y">Yes</span></td></tr>
+            <tr><td>After hours &amp; weekends</td><td class="us"><span class="y">24/7</span></td><td><span class="meh">Voicemail</span></td><td><span class="y">Usually</span></td></tr>
+            <tr><td>Cost</td><td class="us">Flat $149/mo, no setup fee</td><td>Free</td><td>Usually billed per minute or per call, and adds up in a busy season</td></tr>
+            <tr><td>Contract</td><td class="us">Month to month</td><td>None</td><td>Often</td></tr>
+            <tr><td>Keeps your number</td><td class="us">Yes</td><td>Yes</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="swipe">Swipe the table to compare →</p>
+    </div>
+  </section>
+
+  <section id="pricing" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="center">
+        <span class="kicker">Simple pricing</span>
+        <h2>One flat price. No setup fee.</h2>
+        <p class="sub">Month to month, cancel anytime. No per-text fees or per-call charges.</p>
+      </div>
+      <div class="plans">
+        <div class="card plan best">
+          <span class="tag">Most shops</span>
+          <h3>Starter</h3><p class="for">For a shop with one main line</p>
+          <div class="price">$149<span>/month</span></div><div class="nofee">$0 setup</div>
+          <ul><li>1 business line</li><li>Text-back within seconds of a missed call</li><li>Follow-up texts to get the problem, address and callback time</li><li>Every job sent to your cell</li><li>Set up for you, in your shop's wording</li><li>Carrier texting registration filed for you</li></ul>
+          <button class="btn pick" data-plan="starter" type="button">Start with Starter</button>
+        </div>
+        <div class="card plan">
+          <h3>Growth</h3><p class="for">For shops with a few lines or locations</p>
+          <div class="price">$297<span>/month</span></div><div class="nofee">$0 setup</div>
+          <ul><li>Everything in Starter</li><li>Up to 3 lines or locations</li></ul>
+          <button class="btn pick" data-plan="growth" type="button">Choose Growth</button>
+        </div>
+        <div class="card plan">
+          <h3>Scale</h3><p class="for">For multi-location shops</p>
+          <div class="price">$597<span>/month</span></div><div class="nofee">$0 setup</div>
+          <ul><li>Everything in Growth</li><li>Multiple locations</li><li>Custom text wording per location</li></ul>
+          <button class="btn pick" data-plan="scale" type="button">Choose Scale</button>
+        </div>
+      </div>
+      <div class="terms"><span>✓ Month to month</span><span>✓ Cancel anytime from your billing page</span><span>✓ Secure checkout with Stripe</span></div>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div class="wrap">
+      <span class="kicker">Built for the trades</span>
+      <h2>It sounds like your shop, and it knows its limits.</h2>
+      <p class="sub">Your customers are having a bad day. The texts are short, polite and careful.</p>
       <div class="grid3">
-        <div class="card"><h3>Starter</h3><div class="price">$149<span>/mo</span></div><p>No setup fee<br />1 business line, text-back in seconds, AI follow-up to get the problem, address and callback time, every reply sent to your cell.</p><button class="btn pick" data-plan="starter" type="button">Choose Starter</button></div>
-        <div class="card"><h3>Growth</h3><div class="price">$297<span>/mo</span></div><p>No setup fee<br />Everything in Starter for up to 3 lines or locations.</p><button class="btn pick" data-plan="growth" type="button">Choose Growth</button></div>
-        <div class="card"><h3>Scale</h3><div class="price">$597<span>/mo</span></div><p>No setup fee<br />Everything in Growth for multi-location shops, with custom text wording per location.</p><button class="btn pick" data-plan="scale" type="button">Choose Scale</button></div>
+        <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Your name, your words</h3><p>Texts come from your shop's name, in your wording. If a customer asks, it says it's your shop's text assistant. It never pretends to be a person.</p></div>
+        <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Safety first</h3><p>If a customer mentions a gas smell, a CO alarm or flooding, the text tells them to call 911 or the gas company right away.</p></div>
+        <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>You stay in charge</h3><p>It never quotes prices or promises an arrival time. That stays your call. If you answer the phone, it does nothing at all.</p></div>
+      </div>
+      <div class="origin">
+        <div>
+          <h3>Built by someone in the pipe trades</h3>
+          <p>AutoLeadHQ was started in Iowa by a union pipe-trades apprentice who sees the same thing every day: the shop that calls back first gets the job. It's built for shops where everyone is on a job and nobody's at a desk.</p>
+        </div>
+        <div class="promise"><b>Our promise</b>No contracts, no setup fee, no hidden per-text charges. If it isn't bringing you jobs, cancel anytime from your billing page.</div>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap grid3">
-      <div class="card"><h3>Done for you</h3><p>We set up your number and messages for you. You turn on one forwarding setting on your phone. Nothing to log into.</p></div>
-      <div class="card"><h3>Sounds like your shop</h3><p>The texts use your business name and your wording. It never quotes prices or promises a time. That stays your call.</p></div>
-      <div class="card"><h3>Safety first</h3><p>If a customer mentions a gas smell, a CO alarm or flooding, the text tells them to call 911 or the gas company right away.</p></div>
+  <section class="faq" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <span class="kicker">Questions</span>
+      <h2>Straight answers</h2>
+      <div class="faq-grid">
+        <div>
+          <details><summary>Do I have to change my phone number?</summary><p>No. Your number stays the same. You turn on "forward when busy or unanswered" to your AutoLeadHQ number. We text you the exact steps for your carrier once your number is ready, usually within 1 business day. It takes about 2 minutes.</p></details>
+          <details><summary>What if I answer the call?</summary><p>Then nothing happens. AutoLeadHQ only steps in when a call isn't picked up.</p></details>
+          <details><summary>Does it work with my phone system?</summary><p>It works with most cell carriers, landlines and office phone systems that can forward unanswered calls. Tell us who provides your line when you sign up and we'll send the steps for it. Not sure about yours? Email us before you sign up and we'll check.</p></details>
+          <details><summary>Will customers know it's automated?</summary><p>The texts come from your shop's name and read like someone at your shop. If a customer asks, it says it's your shop's text assistant. It never pretends to be a person.</p></details>
+        </div>
+        <div>
+          <details><summary>What's the "carrier registration"?</summary><p>US phone carriers require every business that texts customers to register first. We file it for you with the details you give us after sign-up. It usually takes a few business days.</p></details>
+          <details><summary>Is there a contract or setup fee?</summary><p>No and no. It's month to month with no setup fee. Cancel anytime from your billing page.</p></details>
+          <details><summary>Are there per-text or per-call fees?</summary><p>No. You pay the flat monthly price for your plan.</p></details>
+          <details><summary>Who do I talk to if something's off?</summary><p>Reply to any of our texts or email <a href="mailto:support@autoleadhq.com">support@autoleadhq.com</a>.</p></details>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap founder">
+  <section id="get-started" class="dark">
+    <div class="wrap signup">
       <div>
-        <h2 class="cond">Built by someone in the trade</h2>
-        <p class="sub" style="margin-bottom:0">I'm Max Ferin, a union pipe-trades apprentice in Cedar Rapids, Iowa. I see it every day: the shop that calls back first gets the job. AutoLeadHQ makes sure that's your shop, even when nobody can get to the phone.</p>
+        <span class="kicker">Get started</span>
+        <h2>Stop handing jobs to the shop down the road.</h2>
+        <p class="sub">Two minutes now. Your missed-call number usually arrives by text within 1 business day.</p>
+        <ol class="next">
+          <li><span><b>Fill this in and pay securely with Stripe.</b> $149/mo for Starter, no setup fee.</span></li>
+          <li><span><b>Tell us about your shop</b> on the next page: the name your texts use and your hours.</span></li>
+          <li><span><b>Get your number by text</b> with the 2-minute forwarding steps for your phone.</span></li>
+        </ol>
       </div>
-      <div class="card">
-        <h3>What you get</h3>
-        <p>A local number for your shop, missed-call forwarding set up, a text-back within seconds, a short text conversation to get the job details, and every reply sent to your cell.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="faq">
-    <div class="wrap">
-      <h2 class="cond">Questions</h2>
-      <details><summary>Do I have to change my phone number?</summary><p>No. Your number stays the same. You turn on "forward when busy or unanswered" to your AutoLeadHQ number. You get the exact steps by text when your number is ready (usually within 1 business day), and it takes about 2 minutes.</p></details>
-      <details><summary>What if I answer the call?</summary><p>Then nothing happens. AutoLeadHQ only steps in when the call isn't picked up.</p></details>
-      <details><summary>Will customers know it's automated?</summary><p>The texts come from your shop's name and read like a person at your shop. If a customer asks, it says it's your shop's text assistant. It never pretends to be a person.</p></details>
-      <details><summary>Is there a contract?</summary><p>Month to month. If it isn't bringing you jobs, cancel.</p></details>
-    </div>
-  </section>
-
-  <section id="get-started">
-    <div class="wrap">
-      <h2 class="cond">Get started</h2>
-      <p class="sub">Two minutes. Pay securely with Stripe. Your missed-call number arrives by text with the 2-minute forwarding steps, usually within 1 business day.</p>
       <form id="lead-form">
         <div class="row">
           <label>Your name<input name="name" required autocomplete="name" /></label>
           <label>Shop name<input name="company" required autocomplete="organization" /></label>
         </div>
         <div class="row">
-          <label>Cell phone (where alerts go)<input name="phone" type="tel" required autocomplete="tel" /></label>
+          <label>Cell phone (where jobs get sent)<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" /></label>
           <label>Email<input name="email" type="email" required autocomplete="email" /></label>
         </div>
         <div class="row">
@@ -232,30 +526,30 @@
           <select name="plan"><option value="starter">Starter: $149/mo, no setup fee</option><option value="growth">Growth: $297/mo, no setup fee</option><option value="scale">Scale: $597/mo, no setup fee</option></select>
         </label>
         <label class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
-        <button class="btn" type="submit">Continue to secure checkout</button>
+        <button class="btn" type="submit">Continue to secure checkout <span class="arr">→</span></button>
+        <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Payments by Stripe. Cancel anytime.</div>
         <div id="form-msg" aria-live="polite"></div>
       </form>
     </div>
   </section>
 
   <footer>
-    <div class="wrap">AutoLeadHQ · Cedar Rapids, Iowa · <a href="mailto:support@autoleadhq.com">support@autoleadhq.com</a></div>
+    <div class="wrap"><span>© 2026 AutoLeadHQ · Missed-call text-back for trade contractors · Iowa</span><a href="mailto:support@autoleadhq.com">support@autoleadhq.com</a></div>
   </footer>
+
+  <div class="sticky" id="sticky" aria-hidden="true">
+    <div class="txt">Don't lose the next job<small>$149/mo · no setup fee · cancel anytime</small></div>
+    <a class="btn" href="#get-started" tabindex="-1">Get started</a>
+  </div>
 
   <script>
     const API = 'https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1';
     const qs = new URLSearchParams(location.search);
     const ref = qs.get('r') || '';
     const promo = qs.get('promo') || '';
-    if (promo) {
-      const n = document.createElement('p'); n.className = 'sub'; n.style.color = '#ff7a2f'; n.style.fontWeight = '700';
-      n.textContent = 'No setup fee. You only pay the monthly price.';
-      document.querySelector('#get-started .sub').after(n);
-    }
-
     const T = (e, p) => { try { window.alhq && alhq.track(e, p); } catch {} };
 
-    // A/B tests: headline, subtext, button, section order (see exp_arms in the database)
+    // A/B tests: headline, subtext, button, section order (rows in exp_arms, experiments site_hero + site_layout)
     if (window.alhq) alhq.ready.then((a) => {
       const hero = a.site_hero && a.site_hero.config;
       if (hero) {
@@ -264,22 +558,56 @@
         if (hero.cta) document.getElementById('hero-cta').textContent = hero.cta;
       }
       const lay = a.site_layout && a.site_layout.config && a.site_layout.config.order;
-      const after = document.querySelector('header.hero');
+      const after = document.querySelector('.band');
       if (lay === 'demo_first') after.after(document.getElementById('demo'));
       if (lay === 'pricing_first') after.after(document.getElementById('pricing'));
     });
 
+    // Missed-call cost calculator
+    const C = (id) => document.getElementById(id);
+    const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
+    let calcTracked = false;
+    function calc(e) {
+      const m = +C('c-missed').value, nw = +C('c-new').value / 100, bk = +C('c-book').value / 100, tk = +C('c-ticket').value;
+      C('o-missed').textContent = m; C('o-new').textContent = Math.round(nw * 100) + '%'; C('o-book').textContent = Math.round(bk * 100) + '%'; C('o-ticket').textContent = money(tk);
+      const jobs = m * 4.33 * nw * bk, month = jobs * tk;
+      C('r-month').textContent = money(month); C('r-year').textContent = money(month * 12); C('r-jobs').textContent = jobs.toFixed(1);
+      const cover = 149 / tk;
+      C('r-vs').textContent = cover < 1
+        ? 'Starter is $149 a month. If the text-back saves even one of those jobs a month, it pays for itself.'
+        : 'Starter is $149 a month, so it takes about ' + cover.toFixed(1) + ' saved jobs a month to pay for itself at that ticket.';
+      document.querySelectorAll('#cost input[type=range]').forEach((r) => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'));
+      if (e && !calcTracked) { calcTracked = true; T('calc_use', {}); }
+    }
+    document.querySelectorAll('#cost input[type=range]').forEach((r) => r.addEventListener('input', calc));
+    document.querySelectorAll('#cost input[type=range]').forEach((r) => r.addEventListener('change', () => T('calc_set', { missed: +C('c-missed').value, ticket: +C('c-ticket').value, monthly: Math.round(+C('r-month').textContent.replace(/\D/g, '')) })));
+    calc();
+
+    // Sticky mobile CTA: shows after the hero, hides at the sign-up form
+    const sticky = C('sticky');
+    if ('IntersectionObserver' in window) {
+      let pastHero = false, atForm = false;
+      const upd = () => sticky.classList.toggle('on', pastHero && !atForm);
+      new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; upd(); }).observe(document.querySelector('header.hero'));
+      new IntersectionObserver(([e]) => { atForm = e.isIntersecting; upd(); }, { threshold: 0.05 }).observe(C('get-started'));
+    }
+
     // Plan buttons fill in the form
+    const form = C('lead-form');
+    const msg = C('form-msg');
+    if (promo) {
+      const n = document.createElement('p'); n.className = 'sub'; n.style.color = '#ff7a2f'; n.style.fontWeight = '700';
+      n.textContent = 'No setup fee. You only pay the monthly price.';
+      document.querySelector('#get-started .sub').after(n);
+    }
     document.querySelectorAll('.pick').forEach((b) => b.addEventListener('click', () => {
       form.plan.value = b.dataset.plan;
       T('plan_click', { plan: b.dataset.plan });
-      document.getElementById('get-started').scrollIntoView({ behavior: 'smooth' });
+      C('get-started').scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => form.name.focus({ preventScroll: true }), 600);
     }));
 
     // Sign-up -> Stripe Checkout
-    const form = document.getElementById('lead-form');
-    const msg = document.getElementById('form-msg');
     let formStarted = false;
     form.addEventListener('focusin', () => { if (!formStarted) { formStarted = true; T('form_start', {}); } });
     form.plan.addEventListener('change', () => T('plan_click', { plan: form.plan.value, via: 'select' }));
@@ -302,10 +630,10 @@
     });
 
     // Live demo
-    const log = document.getElementById('d-log');
-    const shopIn = document.getElementById('d-shop');
-    const dForm = document.getElementById('d-form');
-    const dMsg = document.getElementById('d-msg');
+    const log = C('d-log');
+    const shopIn = C('d-shop');
+    const dForm = C('d-form');
+    const dMsg = C('d-msg');
     const session = (crypto.randomUUID && crypto.randomUUID()) || String(Math.random()).slice(2);
     let started = false;
     const shopName = () => shopIn.value.trim() || 'your shop';
@@ -320,6 +648,11 @@
     }
     opener();
     shopIn.addEventListener('input', () => { if (!started) opener(); });
+    document.querySelectorAll('[data-try]').forEach((b) => b.addEventListener('click', () => {
+      dMsg.value = b.dataset.try; T('demo_try', { text: b.dataset.try.slice(0, 30) });
+      if (window.matchMedia('(max-width: 899px)').matches) dForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      dMsg.focus({ preventScroll: true });
+    }));
     dForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const t = dMsg.value.trim(); if (!t) return;
