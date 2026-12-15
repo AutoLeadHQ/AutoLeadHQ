@@ -252,6 +252,8 @@
     footer { background: var(--ink); color: #8691a0; padding: 28px 0 calc(96px + env(safe-area-inset-bottom)); font-size: 14px; border-top: 1px solid rgba(255,255,255,.06); }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
     @media (min-width: 760px) { footer { padding-bottom: 32px; } }
+    footer .ftools { margin-top: 10px; font-size: 13px; display: block; line-height: 1.6; }
+    footer .ftools a { color: #b7c0cc; }
 
     /* Sticky mobile CTA */
     .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(15,19,24,.96); border-top: 1px solid rgba(255,255,255,.08); display: flex; gap: 10px; align-items: center; transform: translateY(110%); transition: transform .25s ease; }
@@ -536,6 +538,7 @@
 
   <footer>
     <div class="wrap"><span>© 2026 AutoLeadHQ · Missed-call text-back for trade contractors · Iowa</span><span class="flinks"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="mailto:support@autoleadhq.com">support@autoleadhq.com</a></span></div>
+    <div class="wrap ftools">Free tools: <a href="https://tools.ai-systems.cc/missed-call-text-back-demo/">missed-call text-back demo</a> · <a href="https://tools.ai-systems.cc/missed-call-text-back-examples/">missed-call text examples</a> · <a href="https://tools.ai-systems.cc/google-review-qr-code/">Google review link generator</a></div>
   </footer>
 
   <div class="sticky" id="sticky" aria-hidden="true">
