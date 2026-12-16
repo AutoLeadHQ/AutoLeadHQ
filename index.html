@@ -245,6 +245,7 @@
     .row { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
     @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
     form#lead-form label { font-size: 14px; color: #c6cfd9; display: grid; gap: 6px; font-weight: 600; }
+    form#lead-form .nocharge { font-size: 13px; color: #c6cfd9; margin: 0; text-align: center; }
     #form-msg { min-height: 22px; font-weight: 600; }
     .secure { display: flex; align-items: center; justify-content: center; gap: 8px; color: #8691a0; font-size: 13.5px; }
     .secure svg { width: 14px; height: 14px; }
@@ -517,18 +518,19 @@
           <label>Email<input name="email" type="email" required autocomplete="email" /></label>
         </div>
         <div class="row">
-          <label>Trade
-            <select name="trade" required>
+          <label>Trade (optional)
+            <select name="trade">
               <option value="">Choose one</option><option>HVAC</option><option>Plumbing</option><option>Mechanical</option><option>Electrical</option><option>Other trade</option>
             </select>
           </label>
-          <label>City<input name="city" required autocomplete="address-level2" /></label>
+          <label>City (optional)<input name="city" autocomplete="address-level2" /></label>
         </div>
         <label>Plan
           <select name="plan"><option value="starter">Starter: $149/mo, no setup fee</option><option value="growth">Growth: $297/mo, no setup fee</option><option value="scale">Scale: $597/mo, no setup fee</option></select>
         </label>
         <label class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
         <button class="btn" type="submit">Continue to secure checkout <span class="arr">→</span></button>
+        <p class="secure nocharge">Nothing is charged yet. Stripe shows your total first, and you only pay if you confirm there.</p>
         <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Payments by Stripe. Cancel anytime.</div>
         <p class="secure" style="font-size:13px;opacity:.8">By continuing you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>
         <div id="form-msg" aria-live="polite"></div>
