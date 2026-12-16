@@ -49,8 +49,20 @@
 
   ready.then(function () {
     track('pageview', { utm_source: qs.get('utm_source'), utm_campaign: qs.get('utm_campaign'), promo: qs.get('promo') ? 1 : 0,
-      w: window.innerWidth, from_email: ref ? 1 : 0 });
+      w: window.innerWidth, from_email: ref ? 1 : 0, src: (qs.get('ref') || qs.get('src') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 24) || null });
   });
+
+  // Real-person check. Email security scanners open every link seconds after a send, scroll the page and
+  // fast-forward its timers, but never touch it. A person taps, clicks, types or moves the mouse, so the first
+  // trusted input sends one 'human' event; sessions without it are not counted as real visits.
+  var human = false;
+  function onHuman(e) {
+    if (human || !e.isTrusted) return;
+    human = true;
+    ['pointerdown', 'touchstart', 'keydown', 'mousemove', 'wheel'].forEach(function (t) { removeEventListener(t, onHuman, true); });
+    track('human', { via: e.type, ms: Math.round(performance.now()) });
+  }
+  ['pointerdown', 'touchstart', 'keydown', 'mousemove', 'wheel'].forEach(function (t) { addEventListener(t, onHuman, { capture: true, passive: true }); });
 
   // Scroll depth, time on page, sections seen, button clicks, FAQ opens.
   var marks = {};
