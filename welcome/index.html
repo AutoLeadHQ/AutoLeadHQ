@@ -84,10 +84,12 @@
   const sId = new URLSearchParams(location.search).get('s') || '';
   const f = document.getElementById('ob'), msg = document.getElementById('msg');
   const T = (e, p) => { try { window.alhq && alhq.track(e, p); } catch {} };
-  T('onboard_view', {});
+  const isPilot = new URLSearchParams(location.search).get('pilot') === '1';
+  if (isPilot) document.getElementById('who').textContent = 'Your free pilot is on.';
+  T('onboard_view', { pilot: isPilot ? 1 : 0 });
   if (sId) fetch(API + '?route=onboard_get&s=' + encodeURIComponent(sId)).then(r => r.json()).then(j => {
     if (j.error) return;
-    if (j.shop) { f.text_name.value = j.shop; document.getElementById('who').textContent = 'Welcome, ' + (j.name || j.shop) + '.'; }
+    if (j.shop) { f.text_name.value = j.shop; document.getElementById('who').textContent = 'Welcome, ' + (j.name || j.shop) + '.' + (isPilot ? ' Your free pilot is on.' : ''); }
     if (j.cell) f.alert_cell.value = j.cell.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3');
     if (j.done) msg.textContent = 'We already have your details. Saving again updates them.';
   }).catch(() => {});

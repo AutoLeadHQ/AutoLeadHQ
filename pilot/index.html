@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>14-day free pilot | AutoLeadHQ</title><meta name="robots" content="noindex" />
+<meta name="description" content="Try AutoLeadHQ missed-call text-back free for 14 days. We set it up for you. Cancel before day 14 and you pay nothing." />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script src="/a.js"></script>
+<style>
+  :root { --ink:#12161c; --flame:#e8590c; --flame-2:#ff7a2f; --mute:#5b6470; --line:#e3ded3; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Barlow","Segoe UI",system-ui,sans-serif; background:#f7f5f0; color:#161a20; font-size:17px; line-height:1.5; }
+  header { background:var(--ink); color:#fff; padding:36px 0 30px; }
+  .wrap { width:min(680px, calc(100% - 32px)); margin:0 auto; }
+  .logo { color:#fff; text-decoration:none; font-weight:800; letter-spacing:.02em; display:inline-block; margin-bottom:18px; }
+  h1 { font-family:"Barlow Condensed","Arial Narrow",sans-serif; text-transform:uppercase; font-size:42px; line-height:1; margin:0 0 10px; }
+  h1 em { color:var(--flame-2); font-style:normal; }
+  header p { color:#c9d1db; margin:0; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 22px; margin-top:22px; }
+  .box ul, .box ol { margin:6px 0 0; padding-left:20px; }
+  form { background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px; margin:22px 0 40px; }
+  label { display:block; font-weight:600; font-size:15px; margin:12px 0 0; }
+  input, select { width:100%; font:inherit; font-size:16px; padding:11px 12px; border:1px solid #cfc8ba; border-radius:10px; margin-top:5px; background:#fff; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:560px) { .row { grid-template-columns:1fr; } h1 { font-size:36px; } }
+  button { margin-top:20px; width:100%; height:52px; border:0; border-radius:12px; background:var(--flame); color:#fff; font-weight:700; font-size:17px; cursor:pointer; }
+  .fine { color:var(--mute); font-size:14px; margin-top:10px; }
+  #msg { margin-top:12px; font-weight:600; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="/">AutoLeadHQ</a>
+  <h1>Try it free<br /><em>for <span class="days">14</span> days.</em></h1>
+  <p>Missed-call text-back for your shop, set up for you. Cancel before day <span class="days">14</span> and you pay nothing.</p>
+</div></header>
+<main class="wrap">
+  <div id="off" class="box" hidden>
+    <strong>The free pilot isn't open right now.</strong>
+    <p>You can still start AutoLeadHQ month to month, no setup fee, cancel any time.</p>
+    <p><a href="/#get-started">See plans and sign up</a></p>
+  </div>
+  <div id="on">
+    <div class="box"><strong>How the pilot works</strong>
+      <ol>
+        <li>Fill this in and add a card at checkout. Nothing is charged today.</li>
+        <li>We set up your missed-call number and send you the 2-minute call-forwarding step.</li>
+        <li>For <span class="days">14</span> days, every call you miss gets a text back in seconds, and the job details come to your cell.</li>
+        <li>Keep it and the plan you pick starts on day <span class="days">14</span>. Cancel before then in one click from your billing link and you pay nothing.</li>
+      </ol>
+      <p class="fine">Heads up: phone carriers approve every business that texts customers. We file that for you; it usually takes a few business days, so some of the pilot can pass before your texts go live.</p>
+    </div>
+    <form id="pilot-form">
+      <div class="row">
+        <label>Your name<input name="name" required autocomplete="name" /></label>
+        <label>Shop name<input name="company" required autocomplete="organization" /></label>
+      </div>
+      <div class="row">
+        <label>Cell phone (where jobs get sent)<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" /></label>
+        <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+      </div>
+      <div class="row">
+        <label>Trade
+          <select name="trade"><option>HVAC</option><option>Plumbing</option><option>Electrical</option><option>Roofing</option><option>Garage doors</option><option>Other</option></select></label>
+        <label>City (optional)<input name="city" autocomplete="address-level2" /></label>
+      </div>
+      <label>Plan after the pilot
+        <select name="plan"><option value="starter">Starter: $149/mo</option><option value="growth">Growth: $297/mo</option><option value="scale">Scale: $597/mo</option></select></label>
+      <label class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+      <button type="submit">Start my free <span class="days">14</span>-day pilot</button>
+      <p class="fine">Secure checkout by Stripe. No charge today. Month to month after the pilot, cancel any time.</p>
+      <div id="msg" aria-live="polite"></div>
+    </form>
+  </div>
+</main>
+<script>
+  const API = 'https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1';
+  const qs = new URLSearchParams(location.search);
+  const ref = qs.get('r') || '';
+  const T = (e, p) => { try { window.alhq && alhq.track(e, p); } catch {} };
+  const on = document.getElementById('on'), off = document.getElementById('off');
+  const form = document.getElementById('pilot-form'), msg = document.getElementById('msg');
+  on.hidden = true;
+  fetch(API + '/alhq-onboard?route=pilot_status').then(r => r.json()).then(j => {
+    if (j && j.enabled) {
+      document.querySelectorAll('.days').forEach(s => s.textContent = j.days);
+      on.hidden = false; T('pilot_view', { days: j.days });
+    } else { off.hidden = false; T('pilot_view_off', {}); }
+  }).catch(() => { off.hidden = false; });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button'); btn.disabled = true; msg.textContent = 'One moment...';
+    try {
+      const body = Object.fromEntries(new FormData(form)); body.t = Math.round(performance.now()); body.pilot = '1';
+      body.ref = ref || (window.alhq && alhq.ref) || ''; body.visitor_id = window.alhq ? alhq.vid : '';
+      T('pilot_submit', { plan: body.plan, trade: body.trade });
+      const r = await fetch(API + '/alhq-onboard?route=signup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json();
+      if (j.url) { T('checkout_redirect', { plan: body.plan, pilot: 1 }); if (window.alhq) alhq.flush(); location.href = j.url; return; }
+      if (j.ok) { form.reset(); msg.textContent = "Thanks, you're on the list. Your secure checkout link is coming by email shortly."; }
+      else msg.textContent = j.error || 'Something went wrong. Please try again.';
+    } catch { msg.textContent = 'Something went wrong. Email support@autoleadhq.com.'; }
+    btn.disabled = false;
+  });
+</script>
+</body>
+</html>
