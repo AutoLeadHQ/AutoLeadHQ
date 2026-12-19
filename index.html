@@ -231,6 +231,15 @@
     .origin p { color: #c6cfd9; margin: 0; }
     .origin .promise { background: var(--ink-3); border-radius: 14px; padding: 18px 20px; }
     .origin .promise b { display: block; color: var(--flame-2); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; }
+    .straight { margin-top: 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 26px; }
+    @media (min-width: 860px) { .straight { padding: 34px 40px; } }
+    .straight h3 { margin: 0 0 8px; font-size: 22px; }
+    .straight > p { margin: 0 0 14px; color: var(--mute); }
+    .straight ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    @media (min-width: 860px) { .straight ul { grid-template-columns: 1fr 1fr; } }
+    .straight li { padding-left: 26px; position: relative; }
+    .straight li::before { content: "✓"; position: absolute; left: 0; color: var(--flame); font-weight: 800; }
+    .straight a { color: inherit; font-weight: 700; }
 
     /* FAQ */
     .faq-grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
@@ -486,6 +495,17 @@
           <p>AutoLeadHQ was started in Iowa by a union pipe-trades apprentice who sees the same thing every day: the shop that calls back first gets the job. It's built for shops where everyone is on a job and nobody's at a desk.</p>
         </div>
         <div class="promise"><b>Our promise</b>No contracts, no setup fee, no hidden per-text charges. If it isn't bringing you jobs, cancel anytime from your billing page.</div>
+      </div>
+      <div class="straight" id="straight">
+        <h3>We're new. Here's what we can honestly show you.</h3>
+        <p>AutoLeadHQ just opened, so there are no customer reviews or logos on this page yet, and we won't make any up. Instead of taking our word for it:</p>
+        <ul>
+          <li><a href="#demo">Try the live demo</a>. It's the real system that answers your callers, running right on this page. Text it like a customer and see what they'd get.</li>
+          <li>30-day promise: if it doesn't text back a single missed caller in your first 30 days, we refund the month.</li>
+          <li>Month to month, no setup fee. Cancel anytime from your billing page, no call needed.</li>
+          <li>Questions first? Email <a href="mailto:support@autoleadhq.com">support@autoleadhq.com</a> and you'll get a straight answer before you pay anything.</li>
+        </ul>
+        <!-- Real shop quote slot: add one here only after a real paying shop agrees, in their own words. Never invent one. -->
       </div>
     </div>
   </section>
