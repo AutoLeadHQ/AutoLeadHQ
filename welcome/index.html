@@ -6,10 +6,11 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <script src="/a.js"></script>
 <style>
+  @font-face{font-family:'Barlow';font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/barlow-400.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:600;font-style:normal;font-display:swap;src:url(/fonts/barlow-600.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/barlow-700.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/barlowcondensed-700.woff2) format('woff2')}
   :root { --ink:#12161c; --flame:#e8590c; --flame-2:#ff7a2f; --mute:#5b6470; --line:#e3ded3; }
   * { box-sizing: border-box; }
   body { margin:0; font-family:"Barlow","Segoe UI",system-ui,sans-serif; background:#f7f5f0; color:#161a20; font-size:17px; line-height:1.5; }
-  header { background:var(--ink); color:#fff; padding:36px 0 30px; }
+  header { background:var(--ink); color:#fff; padding:22px 0 30px; }
   .wrap { width:min(680px, calc(100% - 32px)); margin:0 auto; }
   h1 { font-family:"Barlow Condensed","Arial Narrow",sans-serif; text-transform:uppercase; font-size:42px; line-height:1; margin:0 0 10px; }
   h1 em { color:var(--flame-2); font-style:normal; }
@@ -31,16 +32,18 @@
 </head>
 <body>
 <header><div class="wrap">
+  <a href="/" style="display:inline-flex;align-items:center;gap:9px;color:#fff;font-weight:700;font-size:19px;text-decoration:none;margin-bottom:22px"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e8590c"/><path d="M10 9.5c0-.8.7-1.5 1.5-1.5h9c.8 0 1.5.7 1.5 1.5v9c0 .8-.7 1.5-1.5 1.5H15l-4 3.5V20.6c-.6-.2-1-.8-1-1.4z" fill="#fff"/><path d="M13.5 14.2l2 2 3.5-4" stroke="#e8590c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>AutoLeadHQ</a>
   <h1>You're in.<br /><em id="who">Payment received.</em></h1>
   <p>2 minutes: tell us about your shop so your texts sound like you. Everything here is optional except the name your texts use.</p>
 </div></header>
 <main class="wrap">
   <div class="steps"><strong>What happens next</strong>
     <ol>
-      <li>We set up your shop's missed-call number. It arrives by text, usually within 1 business day, with the 2-minute call-forwarding step.</li>
-      <li>The phone carriers approve every business that texts customers. We file that for you with the details below; it usually takes a few business days.</li>
-      <li>Test it: call your shop line from another phone, let it ring out, and watch the text come in.</li>
+      <li>We set up your shop's missed-call number. It arrives by email and text, usually within 1 business day, with the 2-minute call-forwarding step.</li>
+      <li>The phone carriers approve every business that texts customers. We file that for you with the details below. Texts can't go out until they approve it: usually a few business days, sometimes up to 2-3 weeks. The legal name and address below help us file it right away.</li>
+      <li>We tell you the day your texts go live. Then test it: call your shop line from another phone, let it ring out, and watch the text come in.</li>
     </ol>
+    <p style="margin:12px 0 0;font-size:15px">Receipts, card changes and cancelling are on your <a href="https://billing.stripe.com/p/login/aFa8wO9wEefu0Nf4DCdQQ00">billing page</a>. Questions: <a href="mailto:team@autoleadhq.com">team@autoleadhq.com</a>.</p>
   </div>
   <form id="ob">
     <h2>How your texts introduce you</h2>
@@ -103,7 +106,7 @@
       const j = await r.json();
       if (j.ok) { T('onboard_submit', { provider: body.phone_provider || '', ein: body.ein ? 1 : 0 }); location.href = '/thanks/'; return; }
       msg.textContent = j.error || 'Something went wrong. Please try again.';
-    } catch { msg.textContent = 'Something went wrong. Email support@autoleadhq.com.'; }
+    } catch { msg.textContent = 'Something went wrong. Email team@autoleadhq.com.'; }
     b.disabled = false;
   });
 </script>
