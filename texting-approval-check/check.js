@@ -37,10 +37,12 @@ const plainNo = (s) => s.replace(/\bnot limited to\b/gi, 'including');
 const halves = (s) => s.split(/\s*;\s*|,?\s*\b(?:but|however|although|though|yet|while|and(?= (?:we|may|will|do|can)\b))\b\s*/i);
 const MOBILE_NUMBER = /\b(mobile|cell|cellular|phone|telephone)( phone)? (numbers?|information|info|data)\b|\b(sms|text(ing)?|opt[- ]?in)( messag\w*)? (consent|opt[- ]?in|data|information)\b/i;
 const FOR_ADS = /\b(market|promot|advertis|offer|sell)/i;
+// "..., except mobile numbers" or "mobile numbers are excluded". Leaving out only some customers doesn't count.
+const KEEPS_MOBILE_OUT = /\b(except|exclud\w*|other than|apart from)\b[^.]*\b(mobile|cell|phone|text|sms|opt[- ]?in)\b|\b(mobile|cell|phone|text|sms|opt[- ]?in)\b[^.]*\b(is|are) excluded\b/i;
 // A plain statement that mobile numbers go to others: for ads, or with no reason given ("... with affiliates."). Passing them to a payment or phone company is fine.
 export const sharesMobile = (text) => sentences(text).find((raw) => halves(plainNo(raw)).some((h) => {
   const to = h.match(OUTSIDERS) ?? h.match(/\bpartners?\b/i);
-  return to && MOBILE_NUMBER.test(h) && PASSES_ON.test(h) && !NOT_SHARED.test(h) && !/\b(except|exclud|other than|only (with|if|when|to))/i.test(h)
+  return to && MOBILE_NUMBER.test(h) && PASSES_ON.test(h) && !NOT_SHARED.test(h) && !KEEPS_MOBILE_OUT.test(h)
     && (FOR_ADS.test(h) || !/\b(to|for|who|that|which|as|if|when|under|in order)\b/i.test(h.slice(to.index + to[0].length)));
 })) || null;
 
@@ -130,7 +132,7 @@ export function checkSite({ shop = {}, home = {}, privacy = {}, terms = {} } = {
     else if (!hasT) add('terms', 'ask', "We couldn't read your terms page", { how: 'Paste its text and check again.', doc: err(30882) });
     else add('terms', 'ok', terms.both ? 'There are terms (on the same page as your privacy policy)' : 'There is a terms page');
     if (hasT && !(any(RATES, t) && STOP.test(t))) add('terms-texting', 'fix', "The terms don't cover your texts", { why: 'Reviewers can ask for it: what you text about, how often, rates, STOP and HELP.', how: 'Add the text-message part of the terms below.', doc: err(30924) });
-    const mob = hasT && !terms.both && (sharesMobile(t) || sentences(t).find((s) => halves(plainNo(s)).some((h) => MOBILE.test(h) && PASSES_ON.test(h) && OUTSIDERS.test(h) && !NOT_SHARED.test(h))));
+    const mob = hasT && !terms.both && sharesMobile(t);
     if (mob) add('terms-shared', 'stop', 'The terms say mobile numbers can be shared', { quote: short(mob), why: 'One sentence like this undoes a good privacy page.', how: 'Delete it.', doc: err(30932) });
   }
 
