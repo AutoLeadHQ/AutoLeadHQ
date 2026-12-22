@@ -21,3 +21,9 @@ test('card page: a whole link goes to our own function, a broken one says so', a
   assert.match(readFileSync(new URL('card/index.html', ROOT), 'utf8'), /functions\/v1\/alhq-onboard\?route=card&s='/);
 });
 test('the form tells the backend what it promised', () => assert.match(readFileSync(new URL('index.html', ROOT), 'utf8'), /body\.terms = 'golive'/));
+test('no page promises a text to a caller who was not asked first', () => {
+  for (const d of ['', ...readdirSync(ROOT, { withFileTypes: true }).filter((x) => x.isDirectory() && !x.name.startsWith('.') && x.name !== 'pilot').map((x) => x.name + '/')]) {
+    let t; try { t = readFileSync(new URL(d + 'index.html', ROOT), 'utf8'); } catch { continue; }
+    assert.equal(/the caller gets one text in your shop's name within seconds|texts (them back|that caller) within seconds in your/i.exec(t)?.[0], undefined, d || 'home');
+  }
+});

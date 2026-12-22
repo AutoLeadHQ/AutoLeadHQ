@@ -7,7 +7,7 @@ const ME = { name: 'Pat Test', company: 'Test Heating & Air', phone: '(319) 555-
 const CHECKOUT = 'https://checkout.stripe.test/pay/1';
 const good = () => ({ body: { ok: true, url: CHECKOUT } });
 const GO = '#lead-form button[type=submit]';
-async function fill(p, x = {}) { for (const [k, v] of Object.entries({ ...ME, ...x })) await p.fill(`#lead-form [name=${k}]`, v); await p.selectOption('#lead-form [name=trade]', 'Plumbing'); }
+async function fill(p, x = {}) { if (await p.isVisible('#more')) await p.click('#more'); for (const [k, v] of Object.entries({ ...ME, ...x })) await p.fill(`#lead-form [name=${k}]`, v); await p.selectOption('#lead-form [name=trade]', 'Plumbing'); }
 const has = async (p, x = {}) => { for (const [k, v] of Object.entries({ ...ME, ...x })) assert.equal(await p.inputValue(`#lead-form [name=${k}]`), v, k); };
 const msg = (p) => p.textContent('#form-msg');
 const clean = (w) => { assert.deepEqual(w.leaks, []); assert.deepEqual(w.errors, []); };
