@@ -48,7 +48,9 @@ test('ring time: AT&T needs their own voicemail number, Verizon gets no made-up 
 
 const N = '3195550100';
 for (const [k, want] of Object.entries({ vz: ['*71' + N, '*73'], tm: [`**61*1${N}#`, `**67*1${N}#`, `**62*1${N}#`, '##004#'], xm: ['*71' + N, '*73'],
-  ap: [`*92${N}#`, `*90${N}#`, '*93#', '*91#'], vh: ['*92' + N, '*90' + N, '*93', '*91'], fr: ['*92' + N, '*90' + N, '*93', '*91'],
+  ap: [`*92${N}#`, `*90${N}#`, '*93#', '*91#'], 
+  // Older landlines: the phone company sets the number, so the code must never carry one (Frontier's guide, pages 9 and 10).
+  vh: ['(319) 555-0100', '*92', '*93'], fr: ['(319) 555-0100', '*92', '*93'],
   att: ['(319) 555-0100'], ao: ['(319) 555-0100'], xv: ['(319) 555-0100'], gv: ['(319) 555-0100'], no: ['(319) 555-0100'] })) test(`forwarding: ${k}`, async () => {
   const w = await site.phone(), p = await w.open('/call-forwarding-codes/'); await p.selectOption('#c', k);
   assert.deepEqual(await codes(p), []); await p.fill('#v', '(319) 555-0100'); assert.deepEqual(await codes(p), want);
