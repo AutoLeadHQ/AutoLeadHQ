@@ -55,6 +55,7 @@ for (const [k, want] of Object.entries({ vz: ['*71' + N, '*73'], tm: [`**61*1${N
   const w = await site.phone(), p = await w.open('/call-forwarding-codes/'); await p.selectOption('#c', k);
   assert.deepEqual(await codes(p), []); await p.fill('#v', '(319) 555-0100'); assert.deepEqual(await codes(p), want);
   assert.doesNotMatch((await codes(p)).join(' '), /\*72|\*\*21/, 'never forwards every call');
+  if (k === 'gv') assert.match(await p.textContent('#o'), /both phones ring at the same time.*ring along with/); else assert.match(await p.textContent('#o'), /should ring next/);
   await p.fill('#v', '911'); assert.deepEqual(await codes(p), []); assert.equal(await p.isVisible('#e'), true); assert.deepEqual(w.errors, []);
 });
 test('forwarding: every company in the list is tested, and Copy copies the code', async () => {

@@ -79,7 +79,7 @@ footer{border-top:1px solid #2a313b;padding:16px 0;align-items:center;color:#9aa
 <li><b>It can cost minutes.</b> Verizon bills forwarded calls to plans without unlimited minutes (<a href="https://www.verizon.com/support/call-forwarding-faqs/" rel="nofollow noopener" target="_blank">Verizon</a>). AT&amp;T cell charges for the length of the call (<a href="https://www.att.com/support/article/wireless/KM1011513/" rel="nofollow noopener" target="_blank">AT&amp;T</a>).</li>
 </ul>
 <h2>What we could not confirm</h2>
-<p>Comcast Business and Spectrum's help pages would not load for us, so we don't list a code for them. Ask support for "call forwarding, no answer". Google says forwarding from a Google Voice number to an <a href="https://support.google.com/voice/answer/165221" rel="nofollow noopener" target="_blank">automated system is unsupported</a>.</p>
+<p>Comcast Business and Spectrum's help pages would not load for us, so we don't list a code for them. Ask support for "call forwarding, no answer". Google Voice rings linked phones together, not one after the other, and Google says forwarding from it to an <a href="https://support.google.com/voice/answer/165221" rel="nofollow noopener" target="_blank">automated system is unsupported</a>.</p>
 <p class="muted">Each company name in the table links to the page the code came from. Read December 22, 2026. We did not dial these codes ourselves, so make the test call. Found a wrong one? Email team@autoleadhq.com.</p>
 <p class="muted">Also free: <a href="/rings-before-voicemail/">Ring longer before voicemail</a> · <a href="/on-call-pay-calculator/">On-call pay calculator</a></p>
 <div class="sell"><p>We sell missed-call text-back: when your shop can't pick up, the caller gets a text and their answer goes to your phone, for $149 a month. <a href="/try/?src=tool-forward-codes">See what your caller would get</a></p></div>
@@ -98,7 +98,7 @@ fr:{say:['Ask Frontier to set up "Call Forwarding - Don\'t Answer" on the line. 
 att:{say:['AT&T does not publish a code for unanswered calls on its cell phone page, so we don\'t give you one.','Ask AT&T to turn on call forwarding for no answer to:']},
 ao:{say:['Call AT&T at 800-288-2020. This line has no code for it.','Ask for "Call Forwarding - Don\'t Answer", and "Busy Line" too if you want it, to:']},
 xv:{say:['Open Call Forwarding settings for Xfinity Voice online or in the Xfinity app. There is no code for it on their page.','Use Advanced Call Forwarding and add this number under your own:'],n:'Xfinity says the Unlimited Saver and Local With More plans do not include this.'},
-gv:{say:['In Google Voice settings, link the second phone, so calls can ring there too.','The number to link:'],n:'Google does not support sending calls to an automated system.'},
+gv:{both:1,say:['Google Voice can\'t do "only if nobody answers". If you link the second phone in its settings, both phones ring at the same time.','If that works for you, the number to link:'],n:'Google does not support sending calls to an automated system.'},
 no:{say:['We could not confirm a code for this company, so we don\'t give you one.','Ask their support for "call forwarding, no answer" to:']}};
 function show(){var x=P[$('c').value],o=$('o'),p=phone($('v').value);o.textContent='';$('n').textContent=x.n||'';var bad=!p&&$('v').value.trim();$('e').hidden=!bad;$('e').textContent=bad?'That number needs 10 digits, area code first.':'';
 if(!p){step(o,'Type the number above and the steps show up here.');return}
@@ -107,7 +107,7 @@ if(x.say){if(x.say[1]==='NUM')step(o,x.say[0],nice);else{step(o,x.say[0]);step(o
 step(o,'From the phone your customers call, dial this'+(/^(vz|tm|xm)$/.test($('c').value)?' and press call':'')+'. Wait for the confirmation:',x.on.replace('N',p));
 if(x.busy)step(o,'If you also want calls that come in while you are talking:',x.busy.replace('N',p));
 if(x.away)step(o,'If you also want calls when the phone is off or has no signal:',x.away.replace('N',p));}
-step(o,'Test it: call your shop from a third phone and let it ring. '+nice+' should ring next.');
+step(o,'Test it: call your shop from a third phone and let it ring. '+nice+(x.both?' should ring along with your own phone.':' should ring next.'));
 if(x.off)step(o,'To turn it off:',x.off);if(x.boff)step(o,'To turn off the busy part:',x.boff)}
 ['c','v'].forEach(function(i){$(i).addEventListener('input',show)});$('t').addEventListener('submit',function(e){e.preventDefault()});show()})();
 </script>
