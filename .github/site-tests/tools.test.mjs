@@ -51,16 +51,19 @@ for (const [k, want] of Object.entries({ vz: ['*71' + N, '*73'], tm: [`**61*1${N
   ap: [`*92${N}#`, `*90${N}#`, '*93#', '*91#'], 
   // Older landlines: the phone company sets the number, so the code must never carry one (Frontier's guide, pages 9 and 10).
   vh: ['(319) 555-0100', '*92', '*93'], fr: ['(319) 555-0100', '*92', '*93'],
+  // Spectrum's sheet gives the code only; Comcast's VoiceEdge guides give code, then number as a second step.
+  sb: ['(319) 555-0100', '*92', '*93'], ce: ['*92', N, '*93'],
   att: ['(319) 555-0100'], ao: ['(319) 555-0100'], xv: ['(319) 555-0100'], gv: ['(319) 555-0100'], no: ['(319) 555-0100'] })) test(`forwarding: ${k}`, async () => {
   const w = await site.phone(), p = await w.open('/call-forwarding-codes/'); await p.selectOption('#c', k);
   assert.deepEqual(await codes(p), []); await p.fill('#v', '(319) 555-0100'); assert.deepEqual(await codes(p), want);
   assert.doesNotMatch((await codes(p)).join(' '), /\*72|\*\*21/, 'never forwards every call');
   if (k === 'gv' || k === 'xv') assert.match(await p.textContent('#o'), /(both phones ring at the same time|rings your phones together).*ring along with/); else assert.match(await p.textContent('#o'), /should ring next/);
+  if (k === 'sb') assert.match(await p.textContent('#o'), /First turn on Call Forwarding No Answer in Spectrum's online voice portal/); // footnote 1 on its sheet
   await p.fill('#v', '911'); assert.deepEqual(await codes(p), []); assert.equal(await p.isVisible('#e'), true); assert.deepEqual(w.errors, []);
 });
 test('forwarding: every company in the list is tested, and Copy copies the code', async () => {
   const w = await site.phone(); await w.ctx.grantPermissions(['clipboard-read', 'clipboard-write']);
-  const p = await w.open('/call-forwarding-codes/'); assert.equal(await p.locator('#c option').count(), 11);
+  const p = await w.open('/call-forwarding-codes/'); assert.equal(await p.locator('#c option').count(), 13);
   await p.fill('#v', N); await p.locator('#o button').first().click(); assert.equal(await p.evaluate(() => navigator.clipboard.readText()), '*71' + N);
 });
 
