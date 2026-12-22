@@ -30,7 +30,9 @@ test('prices follow the plan cards, and the 25% example is 25% of the Starter pr
   const w = await site.phone(), p = await w.open('/'), price = async (k) => (await p.locator(`.plan:has([data-plan=${k}]) .price`).textContent()).split('/')[0].trim();
   const one = await price('starter'), three = await price('growth'), page = await words(w, '/agencies/');
   assert.ok(page.includes(`${one} a month for one phone line`)); assert.ok(page.includes(`Up to 3 lines or locations is ${three}.`));
-  assert.ok(page.includes(`$${(Number(one.slice(1)) / 4).toFixed(2)} a month for a ${one} shop`)); assert.ok(page.includes(`You pay ${one} a month per shop`));
+  assert.ok(page.includes(`$${(Number(one.slice(1)) / 4).toFixed(2)} a month for a ${one} shop`)); assert.ok(page.includes(`pay ${one} a month per shop`));
+  // Never more than we take in: a share of money we received and kept, 25% only, and not on top of a resold shop.
+  assert.deepEqual([...new Set(page.match(/\d+(\.\d+)?%/g))], ['25%']); assert.match(page, /25% of each monthly payment we receive/); assert.match(page, /If we refund a payment, there is no share of it/); assert.match(page, /no 25% on a shop you resell/); assert.doesNotMatch(page, /every payment|lifetime|guarantee/i);
   assert.deepEqual([...new Set(page.match(/\$[\d.,]*\d/g))].sort(), [one, three, `$${Number(one.slice(1)) / 4}`].sort());
 });
 test("a partner's id goes along to the demo page; anything else is dropped", async () => {

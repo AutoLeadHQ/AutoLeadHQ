@@ -54,14 +54,14 @@
     <label>Hours someone can call customers back<small>e.g. Mon-Fri 7-5, emergencies 24/7</small><input name="hours" maxlength="200" /></label>
     <div class="row">
       <label>Service area<small>Towns or radius</small><input name="service_area" maxlength="200" /></label>
-      <label>Website<input name="website" maxlength="200" placeholder="https://" /></label>
+      <label>Website<small>The carriers look at it before they approve you</small><input name="website" maxlength="200" placeholder="https://" /></label>
     </div>
     <label>What you do (and don't do)<small>e.g. furnaces, AC, water heaters; no commercial</small><textarea name="services" maxlength="400"></textarea></label>
     <label>Anything the texts should never say<small>We already never quote prices or promise a time.</small><textarea name="never_say" maxlength="400" placeholder="e.g. don't promise same-day service"></textarea></label>
 
     <h2>Alerts</h2>
     <div class="row">
-      <label>Cell for job alerts<input name="alert_cell" type="tel" maxlength="30" /></label>
+      <label>Cell for job alerts<small>We text your job alerts here. Message frequency varies with your missed calls. Message and data rates may apply. Reply STOP to stop, HELP for help.</small><input name="alert_cell" type="tel" maxlength="30" /></label>
     </div>
 
     <h2>Your phone line</h2>
@@ -75,6 +75,7 @@
     <label>Shop number(s) customers call<input name="phone_numbers" maxlength="120" placeholder="(319) 555-0100" /></label>
 
     <h2>For carrier texting approval</h2>
+    <p style="margin:0">The carriers also check your website. A missing privacy page, or one missing sentence, can get you turned down. <a href="/texting-approval-check/" target="_blank" rel="noopener">Check yours in 5 minutes</a> (opens in a new tab) and copy the text that is missing.</p>
     <label>Legal business name<small>Exactly as on your IRS letter, or the approval can bounce</small><input name="legal_name" maxlength="120" /></label>
     <div class="row">
       <label>EIN<small>The 9-digit tax ID on your IRS letter. If your business has one, the carriers require it. No EIN? Leave it blank and we'll email you about the other way to register. We only use it for your carrier registration and account.</small><input name="ein" maxlength="20" inputmode="numeric" placeholder="12-3456789" /></label>
