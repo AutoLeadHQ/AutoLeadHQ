@@ -65,9 +65,10 @@
     <label>Who provides your shop's phone line?<small>So we send the exact forwarding steps for it</small>
       <select name="phone_provider">
         <option value="">Not sure</option><option>Verizon</option><option>AT&amp;T</option><option>T-Mobile</option>
-        <option>Comcast Business / Xfinity</option><option>Spectrum</option><option>RingCentral</option><option>Google Voice</option>
+        <option>Comcast Business / Xfinity</option><option>Spectrum</option><option>RingCentral</option><option>Grasshopper</option><option>Google Voice</option>
         <option>Other office phone system (VoIP)</option><option>Other landline</option>
       </select></label>
+    <p id="gvnote" class="note" hidden>Google doesn't support forwarding Google Voice calls to an automated number like ours. Save this form, then email <a href="mailto:team@autoleadhq.com?subject=Google%20Voice%20line">team@autoleadhq.com</a> so we can look at other ways to cover your line.</p>
     <label>Shop number(s) customers call<input name="phone_numbers" maxlength="120" placeholder="(319) 555-0100" /></label>
 
     <h2>For carrier texting approval</h2>
@@ -95,6 +96,7 @@
     if (j.cell) f.alert_cell.value = j.cell.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3');
     if (j.done) msg.textContent = 'We already have your details. Saving again updates them.';
   }).catch(() => {});
+  f.phone_provider.addEventListener('change', () => { document.getElementById('gvnote').hidden = f.phone_provider.value !== 'Google Voice'; });
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!sId) { msg.textContent = 'This page needs the link from your email. Email team@autoleadhq.com and we\'ll send it again.'; return; }
