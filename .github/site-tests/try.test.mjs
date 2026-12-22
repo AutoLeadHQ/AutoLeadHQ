@@ -88,6 +88,7 @@ test('the video is not fetched until it is tapped, then plays in the page and is
   assert.deepEqual([...new Set(hit())], [VIDEO.replace('.mp4', '.jpg'), VIDEO]); assert.equal(await p.isVisible('#watch'), false); assert.match(p.url(), /\/try\/\?/);
   const v = await p.locator('video').evaluate((x) => [x.controls, x.muted, x.playsInline, x.clientHeight > x.clientWidth, x === document.activeElement]); assert.deepEqual(v, [true, true, true, true, true]);
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  const at = await p.locator('video').boundingBox(), bar = await p.locator('.go').boundingBox(); assert.ok(at.y >= 0 && at.y + at.height <= bar.y, 'all of it is on the screen');
   await p.evaluate(() => alhq.flush()); await p.waitForTimeout(200);
   const ev = w.sent.flatMap((x) => x.body.events); assert.equal(ev.filter((e) => e.event === 'cta_click' && e.props.href === VIDEO).length, 1);
   assert.doesNotMatch(JSON.stringify(w.sent), /zebra/i); assert.deepEqual(w.errors, []); assert.deepEqual(w.leaks, []);
@@ -96,6 +97,9 @@ test('a browser that cannot play it, or has scripts off, gets a plain link to th
   const w = await site.phone(), p = await w.ctx.newPage(); await p.addInitScript(() => { HTMLMediaElement.prototype.canPlayType = () => ''; });
   await p.goto(site.base + '/try/'); await p.evaluate(() => addEventListener('click', (e) => { window.kept = !e.defaultPrevented; e.preventDefault(); }));
   await p.click('#watch'); assert.equal(await p.evaluate(() => kept), true); assert.equal(await p.locator('video').count(), 0); assert.ok((await p.locator('#watch').boundingBox()).height >= 44);
+});
+test('the video tells the same story as the page: demo-2 is the one where the greeting asks first', () => {
+  assert.equal(VIDEO, /<h1>[^<]*offer a text/.test(html) ? '/try/demo-2.mp4' : '/try/demo-1.mp4');
 });
 test('the video file is small, silent, upright, starts before it has fully arrived, and is as long as the page says', () => {
   const b = readFileSync(new URL('../..' + VIDEO, import.meta.url)), at = (x) => b.indexOf(x);
