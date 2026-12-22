@@ -265,7 +265,9 @@
     @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
     form#lead-form label { font-size: 14px; color: #c6cfd9; display: grid; gap: 6px; font-weight: 600; }
     form#lead-form .nocharge { font-size: 13px; color: #c6cfd9; margin: 0; text-align: center; }
-    #form-msg { min-height: 22px; font-weight: 600; }
+    #form-msg { font-weight: 600; }
+    #form-msg.bad, .dnote { color: #ffc9c9; }
+    .dnote { font-size: 14px; line-height: 1.45; padding: 6px 4px; text-align: center; }
     .secure { display: flex; align-items: center; justify-content: center; gap: 8px; color: #8691a0; font-size: 13.5px; }
     .secure svg { width: 14px; height: 14px; }
 
@@ -581,11 +583,11 @@
         </label>
         <label class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
         <button class="btn" type="submit">Continue to secure checkout <span class="arr">→</span></button>
+        <div id="form-msg" aria-live="polite"></div>
         <p class="secure nocharge">Nothing is charged yet. Stripe shows your total first, and you only pay if you confirm there.</p>
         <p class="secure nocharge">30-day promise: if it doesn't text back a single missed caller in your first 30 days, we refund the month.</p>
         <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Payments by Stripe. Cancel anytime.</div>
         <p class="secure" style="display:block;text-align:center;font-size:13px;opacity:.8">By continuing you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>
-        <div id="form-msg" aria-live="polite"></div>
       </form>
     </div>
   </section>
@@ -669,6 +671,23 @@
       setTimeout(() => form.name.focus({ preventScroll: true }), 600);
     }));
 
+    // Send a form. Returns the backend's own answer, or throws if it is down, too slow or not making sense.
+    async function send(url, body, ms) {
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), ms);
+      try {
+        const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: stop.signal });
+        const j = await r.json();
+        if (r.status >= 500 || !j || !(j.ok || j.url || j.reply || typeof j.error === 'string')) throw new Error('backend ' + r.status);
+        return j;
+      } finally { clearTimeout(timer); }
+    }
+    // Backend down: say so plainly and offer an email that is already filled in.
+    function sayDown(el, before, link, after, subject, lines) {
+      const a = document.createElement('a');
+      a.href = 'mailto:team@autoleadhq.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.filter(Boolean).join('\n'));
+      a.textContent = link; el.classList.add('bad'); el.replaceChildren(before + ' ', a, ' ' + after);
+    }
+
     // Sign-up -> Stripe Checkout
     let formStarted = false;
     form.addEventListener('focusin', () => { if (!formStarted) { formStarted = true; T('form_start', {}); } });
@@ -676,18 +695,22 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = form.querySelector('button'); btn.disabled = true;
-      msg.textContent = 'One moment...';
+      msg.classList.remove('bad'); msg.textContent = 'One moment...';
+      const slow = setTimeout(() => { msg.textContent = 'Still working. This is taking longer than usual...'; }, 6000);
       try {
         const body = Object.fromEntries(new FormData(form)); body.t = Math.round(performance.now()); body.ref = ref || (window.alhq && alhq.ref) || ''; body.promo = promo;
         body.visitor_id = window.alhq ? alhq.vid : '';
         T('signup_submit', { plan: body.plan, trade: body.trade });
-        const r = await fetch(API + '/alhq-onboard?route=signup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-        const j = await r.json();
+        const j = await send(API + '/alhq-onboard?route=signup', body, 25000);
         if (j.url) { T('checkout_redirect', { plan: body.plan }); if (window.alhq) alhq.flush(); location.href = j.url; return; }
         if (!j.ok) T('signup_error', { error: String(j.error || '').slice(0, 80) });
         if (j.ok) { form.reset(); msg.textContent = "Thanks, you're on the list. Your secure checkout link is coming by email shortly."; }
-        else msg.textContent = j.error || 'Something went wrong. Please try again.';
-      } catch { msg.textContent = 'Something went wrong. Email team@autoleadhq.com.'; }
+        else { msg.classList.add('bad'); msg.textContent = j.error || 'Something went wrong. Please try again.'; }
+      } catch {
+        T('signup_error', { error: 'backend down' });
+        sayDown(msg, "Our sign-up isn't answering right now. Nothing was charged, and what you typed is still here. Try again in a few minutes, or", 'email us your details', "and we'll send your checkout link.",
+          'Sign me up for AutoLeadHQ', ['The sign-up form was not working. Please send me a checkout link.', '', 'Name: ' + form.name.value, 'Shop: ' + form.company.value, 'Cell: ' + form.phone.value, 'Email: ' + form.email.value, 'Plan: ' + form.plan.value, form.trade.value && 'Trade: ' + form.trade.value, form.city.value && 'City: ' + form.city.value]);
+      } finally { clearTimeout(slow); }
       btn.disabled = false;
     });
 
@@ -697,12 +720,16 @@
     const dForm = C('d-form');
     const dMsg = C('d-msg');
     const session = (crypto.randomUUID && crypto.randomUUID()) || String(Math.random()).slice(2);
-    let started = false;
+    let started = false, answered = false;
     const shopName = () => shopIn.value.trim() || 'your shop';
     function bubble(text, who) {
       const d = document.createElement('div'); d.className = 'msg ' + (who === 'me' ? 'in' : 'out');
       const sm = document.createElement('small'); sm.textContent = who === 'me' ? 'You (customer)' : shopName();
       d.appendChild(sm); d.appendChild(document.createTextNode(text)); log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+    }
+    // Messages about the demo itself, so they never look like a text from the shop
+    function note(text) {
+      const d = document.createElement('div'); d.className = 'dnote'; d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight;
     }
     function opener() {
       log.innerHTML = '';
@@ -721,14 +748,22 @@
       if (!started) T('demo_start', { shop_named: shopIn.value.trim() ? 1 : 0 });
       T('demo_message', { len: t.length });
       started = true; shopIn.disabled = true; dMsg.value = '';
-      bubble(t, 'me');
+      log.querySelectorAll('.dnote').forEach((n) => n.remove());
+      const mine = bubble(t, 'me');
       const typing = bubble('typing...', 'shop'); typing.classList.add('typing');
+      const sendBtn = dForm.querySelector('button'); sendBtn.disabled = true;
       try {
-        const r = await fetch(API + '/alhq-twilio?route=webdemo', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ session, shop: shopIn.value, ref, message: t }) });
-        const j = await r.json();
-        typing.remove(); bubble(j.reply || j.error || 'Demo is busy, try again in a minute.', 'shop');
+        const j = await send(API + '/alhq-twilio?route=webdemo', { session, shop: shopIn.value, ref, message: t }, 30000);
+        typing.remove();
+        if (j.reply) { answered = true; bubble(j.reply, 'shop'); } else note(j.error || 'Demo is busy, try again in a minute.');
         if (j.done) { dMsg.disabled = true; T('demo_done', {}); }
-      } catch { typing.remove(); bubble('Demo is busy, try again in a minute.', 'shop'); }
+      } catch {
+        typing.remove(); mine.remove(); T('demo_error', {});
+        if (!dMsg.value) dMsg.value = t;
+        if (!answered) { started = false; shopIn.disabled = false; }
+        note("The demo isn't answering right now. This is our website, not a text your customers would get. Your message is back in the box, so try again in a few minutes. The phone at the top of this page shows a full example.");
+      }
+      sendBtn.disabled = false;
     });
   </script>
 </body>
