@@ -112,6 +112,16 @@
     .anim > :nth-child(4) { animation-delay: 2.6s } .anim > :nth-child(5) { animation-delay: 3.7s } .anim > :nth-child(6) { animation-delay: 4.6s } .anim > :nth-child(7) { animation-delay: 5.6s }
     @keyframes pop { to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .anim > * { animation: none; opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+    .ex2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin-top: 18px; }
+    .ex2 h3 { margin: 0 0 12px; }
+    .ex2 ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .ex2 .tm { font-size: 13px; color: #5b6470; margin-top: 6px; }
+    .ex2 .say, .ex2 .got { font-size: 15px; line-height: 1.4; border-radius: 14px; padding: 10px 13px; max-width: 88%; }
+    .ex2 .say { background: #1f5fd0; color: #fff; border-bottom-left-radius: 5px; }
+    .ex2 .me { background: #e7e9ec; color: #161a20; align-self: flex-end; border-bottom-right-radius: 5px; border-bottom-left-radius: 14px; }
+    .ex2 .got { background: #f6f4ef; border: 1px solid var(--line); max-width: 100%; overflow-wrap: anywhere; }
+    .ex2 .own { background: #fff4ec; border-color: #f3c7a8; }
+    @media (max-width: 760px) { .ex2 { grid-template-columns: 1fr; } }
     .phone-cap { text-align: center; color: #7f8a97; font-size: 13px; margin-top: 14px; }
 
     /* Sections */
@@ -362,6 +372,46 @@
         <div class="card"><div class="t">1–2 min</div><h3>It gets the details</h3><p>A short, polite back-and-forth: the problem, the address, the best time to call. It never quotes prices or promises a time.</p></div>
         <div class="card"><div class="t">Done</div><h3>The job lands on your cell</h3><p>Every reply comes straight to your phone. You call back when you're off the roof and book it.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section id="example">
+    <div class="wrap">
+      <span class="kicker">Example</span>
+      <h2>One missed call, start to finish</h2>
+      <p class="sub">The same few minutes on both phones. The shop and the customer are made up.</p>
+      <div class="ex2">
+        <div class="card">
+          <h3>What your customer sees</h3>
+          <ol>
+            <li class="tm">1:42 PM · Calls your shop. Nobody picks up.</li>
+            <li class="say">Hi, this is Smith Heating. Sorry we missed your call - we're probably on a job. What's going on, and what's the address? We'll get back to you. If anyone's in danger, call 911. Reply STOP to opt out.</li>
+            <li class="tm">1:43 PM</li>
+            <li class="say me">Water heater is making a loud banging noise. Still have hot water</li>
+            <li class="say">Banging in the water heater, got it. What's the address?</li>
+            <li class="say me">1420 Example St</li>
+            <li class="say">Thanks. When's a good time for the shop to call you back?</li>
+            <li class="tm">1:44 PM</li>
+            <li class="say me">After 3 is good</li>
+            <li class="say">Got it. Smith Heating has your details and will call you back.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>What you see on your cell</h3>
+          <ol>
+            <li class="tm">1:42 PM · You're on another job.</li>
+            <li class="got">Missed call from (319) 555&#8209;0111. AutoLeadHQ texted them back. Their replies will come to you here.</li>
+            <li class="tm">1:43 PM</li>
+            <li class="got">Text from (319) 555&#8209;0111: Water heater is making a loud banging noise. Still have hot water</li>
+            <li class="got">Text from (319) 555&#8209;0111: 1420 Example St</li>
+            <li class="tm">1:44 PM</li>
+            <li class="got">Text from (319) 555&#8209;0111: After 3 is good</li>
+            <li class="tm">3:14 PM</li>
+            <li class="got own"><b>This part is you.</b> You call them from your own phone, already knowing the problem and the address, and agree on Thursday at 9. AutoLeadHQ never books the job or promises a time for you.</li>
+          </ol>
+        </div>
+      </div>
+      <p style="font-size:14px;line-height:1.55;color:#4b5563;margin:14px 0 0">This is an example acted out on our test system, not a real customer. The follow-up questions are sample replies: the text assistant writes them fresh each time, so yours will read a little differently. Not every missed caller texts back.</p>
     </div>
   </section>
 

@@ -75,12 +75,20 @@
     <label>Shop number(s) customers call<input name="phone_numbers" maxlength="120" placeholder="(319) 555-0100" /></label>
 
     <h2>For carrier texting approval</h2>
-    <label>Legal business name<small>As registered with the IRS / state</small><input name="legal_name" maxlength="120" /></label>
+    <label>Legal business name<small>Exactly as on your IRS letter, or the approval can bounce</small><input name="legal_name" maxlength="120" /></label>
     <div class="row">
-      <label>EIN (optional)<small>The 9-digit tax ID on your IRS letter. Have one? Add it, it helps with approval. No EIN? Leave it blank and we'll email you. We only use it for your carrier registration and account.</small><input name="ein" maxlength="20" inputmode="numeric" placeholder="12-3456789" /></label>
+      <label>EIN<small>The 9-digit tax ID on your IRS letter. If your business has one, the carriers require it. No EIN? Leave it blank and we'll email you about the other way to register. We only use it for your carrier registration and account.</small><input name="ein" maxlength="20" inputmode="numeric" placeholder="12-3456789" /></label>
       <label>Business address<input name="address" maxlength="200" /></label>
     </div>
-    <label>Anything else we should know<textarea name="notes" maxlength="800"></textarea></label>
+    <div class="row">
+      <label>How is the business set up?
+        <select id="setup">
+          <option value="">Not sure</option><option>LLC</option><option>Corporation</option><option>Partnership</option><option>Just me, no LLC (sole proprietor)</option>
+        </select></label>
+      <label>Your title<input id="title" maxlength="40" placeholder="Owner" /></label>
+    </div>
+    <label>Work email<small>The carriers can turn down Gmail, Yahoo and similar. Only have one of those? Leave this blank and we'll email you.</small><input id="workmail" type="email" maxlength="100" placeholder="you@yourshop.com" /></label>
+    <label>Anything else we should know<textarea name="notes" maxlength="600"></textarea></label>
     <button type="submit">Save my shop details</button>
     <div id="msg" aria-live="polite"></div>
   </form>
@@ -124,6 +132,9 @@
     const slow = setTimeout(() => { msg.textContent = 'Still saving. This is taking longer than usual...'; }, 6000);
     try {
       const body = Object.fromEntries(new FormData(f)); body.s = sId;
+      // The saved form has no fields of its own for these three, so they go on top of the notes (800 characters at most).
+      const extra = [['Business type', f.querySelector('#setup').value], ['Title', f.querySelector('#title').value], ['Work email', f.querySelector('#workmail').value]].filter((x) => x[1].trim());
+      if (extra.length) body.notes = (extra.map(([k, v]) => k + ': ' + v.trim()).join('. ') + '.\n' + body.notes).trim();
       const j = await send(API + '?route=onboard', body, 25000);
       if (j.ok) { T('onboard_submit', { provider: body.phone_provider || '', ein: body.ein ? 1 : 0 }); location.href = '/thanks/'; return; }
       msg.classList.add('bad'); msg.textContent = j.error || 'Something went wrong. Please try again.';
