@@ -17,7 +17,7 @@ test('all filled in: saved, then the plain thank-you page', async () => {
 });
 test('legal name or address skipped: the thank-you page says so and links back', async () => {
   const w = await site.phone({ onboard_get: known(), onboard: good }), p = await w.open(URL_); await fill(p, { hours: '7-5' }); await p.click(SAVE); await p.waitForURL('**/thanks/?need=legal*');
-  assert.equal(await p.isVisible('#need'), true); assert.doesNotMatch(await p.innerText('main'), /done for today/); await p.click('#need a'); await p.waitForURL('**' + URL_);
+  assert.equal(await p.isVisible('#need'), true); assert.doesNotMatch(await p.innerText('main'), /done for today|all set/i); await p.click('#need a'); await p.waitForURL('**' + URL_);
 });
 test('details sent before: no false "missing" note', async () => {
   const w = await site.phone({ onboard_get: known({ done: true }), onboard: good }), p = await w.open(URL_); await until(p, /leave empty stays/); await p.click(SAVE); await p.waitForURL('**/thanks/');
