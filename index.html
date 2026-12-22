@@ -268,7 +268,8 @@
     #get-started { position: relative; overflow: hidden; }
     #get-started::before { content: ""; position: absolute; inset: 0; background: radial-gradient(700px 400px at 100% 0%, rgba(232,89,12,.18), transparent 60%); pointer-events: none; }
     .signup { position: relative; display: grid; gap: 32px; grid-template-columns: 1fr; }
-    @media (min-width: 960px) { .signup { grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; } }
+    .signup .steps h3 { margin: 0 0 14px; color: #fff; }
+    @media (min-width: 960px) { .signup { grid-template-columns: .9fr 1.1fr; grid-template-rows: auto 1fr; gap: 28px 56px; align-items: start; } .signup form { grid-area: 1 / 2 / span 2; } .signup .steps { grid-area: 2 / 1; } }
     .next { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: n; }
     .next li { display: flex; gap: 14px; color: #c6cfd9; counter-increment: n; }
     .next li::before { content: counter(n); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--ink-3); border: 1px solid var(--edge); color: var(--flame-2); display: grid; place-items: center; font-weight: 800; font-size: 15px; }
@@ -288,6 +289,8 @@
     #lead-form .nocharge a { display: inline-block; padding: 12px 4px; margin: -8px 0; color: #fff; }
     .after-demo { margin: 14px 0 0; padding: 14px 16px; border: 1px solid var(--edge); border-radius: 14px; background: var(--ink-2); color: #d5dce4; font-size: 15.5px; }
     .after-demo .btn { margin-top: 10px; width: 100%; }
+    #extra[hidden] { display: none; }
+    #lead-form .more { justify-self: start; min-height: 44px; padding: 0; background: none; border: 0; color: #fff; font: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; cursor: pointer; }
     #kept { margin: 0; font-size: 14px; color: #c6cfd9; }
     #form-msg.bad, .dnote { color: #ffc9c9; }
     .dnote { font-size: 14px; line-height: 1.45; padding: 6px 4px; text-align: center; }
@@ -620,12 +623,7 @@
       <div>
         <span class="kicker">Get started</span>
         <h2>Stop handing jobs to the shop down the road.</h2>
-        <p class="sub">Two minutes now. We do the setup and the carrier paperwork.</p>
-        <ol class="next">
-          <li><span><b>Fill this in and save a card with Stripe. You pay $0 today.</b> <span id="step-price">$149/mo for Starter</span>, no setup fee.</span></li>
-          <li><span><b>Tell us about your shop</b> on the next page: the name your texts use, your hours, and your legal business name, address and EIN if you have one. The phone carriers ask for those to approve your texts.</span></li>
-          <li><span><b>Get your number</b> within about 1 business day. The 2-minute forwarding steps come the day the carriers approve your texts: usually a few business days, sometimes up to 2-3 weeks.</span></li>
-        </ol>
+        <p class="sub">Two minutes now. We do the setup and the carrier paperwork. Your texts start when the phone carriers approve them: usually a few business days, sometimes up to 2-3 weeks.</p>
       </div>
       <form id="lead-form">
         <p id="kept" hidden>We kept what you typed last time. <button type="button">Clear it</button></p>
@@ -637,7 +635,8 @@
           <label>Cell phone (where jobs get sent)<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" /></label>
           <label>Email<input name="email" type="email" required autocomplete="email" /></label>
         </div>
-        <div class="row">
+        <button type="button" class="more" id="more" aria-expanded="false" aria-controls="extra">Add your trade and city (optional)</button>
+        <div class="row" id="extra" hidden>
           <label>Trade (optional)
             <select name="trade">
               <option value="">Choose one</option><option>HVAC</option><option>Plumbing</option><option>Mechanical</option><option>Electrical</option><option>Garage door</option><option>Other trade</option>
@@ -658,13 +657,21 @@
         <p class="secure nocharge who">You're buying from AutoLeadHQ in Solon, Iowa. <a href="/about/">Who we are</a> <a href="mailto:team@autoleadhq.com?subject=Question%20before%20I%20sign%20up">Ask a question first</a></p>
         <p class="secure" style="display:block;text-align:center;font-size:13px;opacity:.8">By continuing you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>
       </form>
+      <div class="steps">
+        <h3>What happens next</h3>
+        <ol class="next">
+          <li><span><b>Fill this in and save a card with Stripe. You pay $0 today.</b> <span id="step-price">$149/mo for Starter</span>, no setup fee.</span></li>
+          <li><span><b>Tell us about your shop</b> on the next page: the name your texts use, your hours, and your legal business name, address and EIN if you have one. The phone carriers ask for those to approve your texts.</span></li>
+          <li><span><b>Get your number</b> within about 1 business day. The 2-minute forwarding steps come the day the carriers approve your texts: usually a few business days, sometimes up to 2-3 weeks.</span></li>
+        </ol>
+      </div>
     </div>
   </section>
 
   </main>
 
   <footer>
-    <div class="wrap"><span>© 2026 AutoLeadHQ · Missed-call text-back for trade contractors · 223 South Market Street, Solon, IA 52333</span><span class="flinks"><a href="/about/">About us</a> · <a href="/hvac-no-heat-calls/">No-heat calls in cold states</a> · <a href="/plumbing-companies/">Plumbers</a> · <a href="/electrical-contractors/">Electricians</a> · <a href="/garage-door-repair/">Garage door shops</a> · <a href="/commercial-hvac-service/">Commercial HVAC</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="https://billing.stripe.com/p/login/aFa8wO9wEefu0Nf4DCdQQ00">Billing and cancel</a> · <a href="mailto:team@autoleadhq.com">team@autoleadhq.com</a></span></div>
+    <div class="wrap"><span>© 2026 AutoLeadHQ · Missed-call text-back for trade contractors · 223 South Market Street, Solon, IA 52333</span><span class="flinks"><a href="/about/">About us</a> · <a href="/hvac-no-heat-calls/">No-heat calls in cold states</a> · <a href="/plumbing-companies/">Plumbers</a> · <a href="/electrical-contractors/">Electricians</a> · <a href="/garage-door-repair/">Garage door shops</a> · <a href="/commercial-hvac-service/">Commercial HVAC</a> · <a href="/roofing-companies/">Roofers</a> · <a href="/water-damage-restoration/">Water damage</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="https://billing.stripe.com/p/login/aFa8wO9wEefu0Nf4DCdQQ00">Billing and cancel</a> · <a href="mailto:team@autoleadhq.com">team@autoleadhq.com</a></span></div>
     <div class="wrap ftools">Free tools: <a href="/on-call-pay-calculator/">on-call pay calculator</a> · <a href="/call-forwarding-codes/">missed-call forwarding codes</a> · <a href="/rings-before-voicemail/">ring longer before voicemail</a> · <a href="/texting-approval-check/">business texting check</a> · <a href="/after-hours-call-sheet/">after-hours call sheet</a> · <a href="/answering-service-minutes-calculator/">answering service minutes calculator</a> · <a href="https://tools.ai-systems.cc/missed-call-text-back-demo/">missed-call text-back demo</a> · <a href="https://tools.ai-systems.cc/missed-call-text-back-examples/">missed-call text examples</a> · <a href="https://tools.ai-systems.cc/google-review-qr-code/">Google review link generator</a></div>
   </footer>
 
@@ -693,6 +700,20 @@
       if (lay === 'demo_first') after.after(document.getElementById('demo'));
       if (lay === 'pricing_first') after.after(document.getElementById('pricing'));
     });
+
+    // Links in our emails open a section, like /?r=...#demo. On a slow phone the fonts arrive after the jump, the text above
+    // changes height and the visitor ends up past it. Keep the section in place until the page stops moving or they touch it.
+    (() => {
+      const spot = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), nav = performance.getEntriesByType('navigation')[0];
+      if (!spot || !('ResizeObserver' in window) || (nav && nav.type !== 'navigate')) return;
+      const touch = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+      const land = () => spot.scrollIntoView({ behavior: 'instant', block: 'start' });
+      const watch = new ResizeObserver(land); watch.observe(document.body);
+      const stop = () => { watch.disconnect(); touch.forEach((t) => removeEventListener(t, stop, true)); };
+      touch.forEach((t) => addEventListener(t, stop, { capture: true, passive: true }));
+      const settled = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(stop, 1000));
+      if (document.readyState === 'complete') settled(); else addEventListener('load', settled);
+    })();
 
     // Missed-call cost calculator
     const C = (id) => document.getElementById(id);
@@ -773,6 +794,10 @@
       if (!form.plan.value) form.plan.value = 'starter';
       kept.hidden = !['name', 'company', 'phone', 'email', 'city'].some((k) => draft.v[k]);
     }
+    // Trade and city are optional, so they wait behind one tap unless they were filled in before.
+    const showExtra = () => { C('extra').hidden = false; C('more').hidden = true; C('more').setAttribute('aria-expanded', 'true'); };
+    C('more').addEventListener('click', () => { showExtra(); form.trade.focus(); });
+    if (form.trade.value || form.city.value) showExtra();
     function keep() { draft = { at: Date.now(), first: draft ? draft.first : Date.now(), v: typed() }; write('localStorage', DRAFT, draft); }
     form.addEventListener('input', keep); form.addEventListener('change', keep);
     document.querySelectorAll('.pick').forEach((b) => b.addEventListener('click', keep));
