@@ -77,3 +77,30 @@ test('the picture for text messages is there and the size it says', () => {
   const b = readFileSync(new URL('../../try/preview.png', import.meta.url));
   assert.deepEqual([b.readUInt32BE(16), b.readUInt32BE(20)], [1200, 630]); assert.ok(b.length < 100000); assert.match(html, /og:image" content="https:\/\/autoleadhq\.com\/try\/preview\.png"/);
 });
+const VIDEO = html.match(/id="watch" href="([^"]+)"/)[1];
+test('the video is not fetched until it is tapped, then plays in the page and is counted without the shop name', async () => {
+  const w = await site.phone({ track: () => ({ body: { ok: true } }) }), p = await w.ctx.newPage(), got = [], hit = () => got.filter((x) => /demo-/.test(x)).sort();
+  p.on('pageerror', (e) => w.errors.push(e.message)); p.on('request', (r) => got.push(new URL(r.url()).pathname));
+  await p.addInitScript(() => { HTMLMediaElement.prototype.canPlayType = () => 'maybe'; });
+  await p.goto(site.base + '/try/?shop=Zebra+Heating&src=t9'); await p.locator('footer').scrollIntoViewIfNeeded(); await p.waitForTimeout(300);
+  assert.deepEqual(hit(), []); assert.equal(await p.locator('video').count(), 0);
+  await p.click('#watch'); await p.waitForSelector('video'); await p.waitForTimeout(300);
+  assert.deepEqual([...new Set(hit())], [VIDEO.replace('.mp4', '.jpg'), VIDEO]); assert.equal(await p.isVisible('#watch'), false); assert.match(p.url(), /\/try\/\?/);
+  const v = await p.locator('video').evaluate((x) => [x.controls, x.muted, x.playsInline, x.clientHeight > x.clientWidth, x === document.activeElement]); assert.deepEqual(v, [true, true, true, true, true]);
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await p.evaluate(() => alhq.flush()); await p.waitForTimeout(200);
+  const ev = w.sent.flatMap((x) => x.body.events); assert.equal(ev.filter((e) => e.event === 'cta_click' && e.props.href === VIDEO).length, 1);
+  assert.doesNotMatch(JSON.stringify(w.sent), /zebra/i); assert.deepEqual(w.errors, []); assert.deepEqual(w.leaks, []);
+});
+test('a browser that cannot play it, or has scripts off, gets a plain link to the video', async () => {
+  const w = await site.phone(), p = await w.ctx.newPage(); await p.addInitScript(() => { HTMLMediaElement.prototype.canPlayType = () => ''; });
+  await p.goto(site.base + '/try/'); await p.evaluate(() => addEventListener('click', (e) => { window.kept = !e.defaultPrevented; e.preventDefault(); }));
+  await p.click('#watch'); assert.equal(await p.evaluate(() => kept), true); assert.equal(await p.locator('video').count(), 0); assert.ok((await p.locator('#watch').boundingBox()).height >= 44);
+});
+test('the video file is small, silent, upright, starts before it has fully arrived, and is as long as the page says', () => {
+  const b = readFileSync(new URL('../..' + VIDEO, import.meta.url)), at = (x) => b.indexOf(x);
+  assert.ok(b.length < 3e6); assert.ok(at('moov') > 0 && at('moov') < at('mdat')); assert.ok(at('vide') > 0); assert.equal(at('soun'), -1);
+  const h = at('mvhd'), secs = b.readUInt32BE(h + 20) / b.readUInt32BE(h + 16); assert.equal(Math.round(secs), Number(html.match(/(\d+) seconds, no sound/)[1]));
+  const k = at('tkhd'); assert.deepEqual([b.readUInt32BE(k + 80) >> 16, b.readUInt32BE(k + 84) >> 16], [720, 1280]);
+  assert.ok(readFileSync(new URL('../..' + VIDEO.replace('.mp4', '.jpg'), import.meta.url)).length < 100000);
+});
