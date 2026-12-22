@@ -10,7 +10,10 @@ const TYPE = { html: 'text/html', js: 'text/javascript', svg: 'image/svg+xml', w
 const BACKEND = /https:\/\/[a-z]+\.supabase\.co/g;
 
 export async function start() {
+  const late = [];
   const server = http.createServer((q, a) => {
+    // Tracking sent while a page closes skips the browser's request hooks and lands here.
+    if (q.method === 'POST' && q.url.startsWith('/__api')) { let t = ''; q.on('data', (d) => { t += d; }).on('end', () => { try { late.push(JSON.parse(t)); } catch {} a.writeHead(204); a.end(); }); return; }
     let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
     const f = join(ROOT, p);
     if (!f.startsWith(ROOT) || !existsSync(f) || statSync(f).isDirectory()) { a.writeHead(404); return a.end(); }
@@ -40,5 +43,5 @@ export async function start() {
     w.signups = () => w.sent.filter((x) => x.route === 'signup');
     return w;
   }
-  return { base, phone, stop: async () => { await browser.close(); server.close(); } };
+  return { base, phone, late, stop: async () => { await browser.close(); server.close(); } };
 }
