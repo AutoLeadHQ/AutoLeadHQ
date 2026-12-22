@@ -44,6 +44,10 @@ test("a partner's id goes along to the demo page; anything else is dropped", asy
     for (const a of await q.locator('a[data-ref]').all()) assert.equal(await a.getAttribute('href'), '/?src=agencies#demo');
   }
 });
+test("a partner's id also survives the plain links, and a bad one is never kept", async () => {
+  const w = await site.phone(), p = await w.open(`/agencies/?r=${ID}`); await p.click('header a'); await p.waitForURL((u) => u.pathname === '/'); assert.equal(await p.evaluate(() => window.alhq.ref), ID);
+  const q = await (await site.phone()).open('/agencies/?r=abc'); assert.equal(await q.evaluate(() => localStorage.getItem('alhq_r')), null);
+});
 test('it fits a phone, taps are big enough, links work and it calls no backend', async () => {
   const w = await site.phone(), p = await w.open('/agencies/');
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
