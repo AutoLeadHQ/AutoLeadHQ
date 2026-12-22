@@ -7,14 +7,14 @@ const due = (p) => p.textContent('#due');
 
 test('the price by the button and in step 1 follows the plan, and matches the plan cards', async () => {
   const w = await site.phone(), p = await w.open('/');
-  assert.match(await due(p), /^Starter: \$149 today, then \$149 a month/);
+  assert.match(await due(p), /^Starter: \$0 today\. \$149 the day your texts go live, then \$149 a month/);
   for (const [k, name] of [['growth', 'Growth'], ['scale', 'Scale'], ['starter', 'Starter']]) {
     const card = (await p.locator(`.plan:has([data-plan=${k}]) .price`).textContent()).split('/')[0];
     await p.click(`[data-plan=${k}]`);
-    assert.equal(await due(p), `${name}: ${card} today, then ${card} a month until you cancel. No setup fee, no contract.`); assert.equal(await p.textContent('#step-price'), `${card}/mo for ${name}`);
+    assert.equal(await due(p), `${name}: $0 today. ${card} the day your texts go live, then ${card} a month until you cancel. No setup fee, no contract.`); assert.equal(await p.textContent('#step-price'), `${card}/mo for ${name}`);
     assert.ok((await p.locator(`#lead-form option[value=${k}]`).textContent()).includes(card + '/mo'));
   }
-  await p.selectOption('[name=plan]', 'growth'); await p.reload(); assert.match(await due(p), /^Growth: \$297/);
+  await p.selectOption('[name=plan]', 'growth'); await p.reload(); assert.match(await due(p), /^Growth: \$0 today\. \$297/);
   assert.deepEqual(w.errors, []);
 });
 test('who sells it, how refunds work and how to ask are one tap from the button', async () => {
