@@ -26,6 +26,8 @@
   @media (max-width:560px) { .row { grid-template-columns:1fr; } }
   button { margin-top:20px; width:100%; height:52px; border:0; border-radius:12px; background:#c2410c; color:#fff; font-weight:700; font-size:17px; cursor:pointer; }
   #msg { margin-top:12px; font-weight:600; }
+  #msg.bad, .nolink { color:#a61e1e; }
+  .nolink { font-weight:600; margin:0 0 14px; }
   .steps { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 22px; margin-top:22px; }
   .steps ol { margin:6px 0 0; padding-left:20px; }
 </style>
@@ -46,6 +48,7 @@
     <p style="margin:12px 0 0;font-size:15px">Receipts, card changes and cancelling are on your <a href="https://billing.stripe.com/p/login/aFa8wO9wEefu0Nf4DCdQQ00">billing page</a>. Questions: <a href="mailto:team@autoleadhq.com">team@autoleadhq.com</a>.</p>
   </div>
   <form id="ob">
+    <p class="nolink" id="nolink" hidden>This page needs the link from your welcome email, or this form can't be saved. Can't find it? Email <a href="mailto:team@autoleadhq.com?subject=Please%20resend%20my%20setup%20link">team@autoleadhq.com</a> and we'll send it again.</p>
     <h2>How your texts introduce you</h2>
     <label>Name your texts use *<small>e.g. "Smith Heating &amp; Air"</small><input name="text_name" required maxlength="60" /></label>
     <label>Hours someone can call customers back<small>e.g. Mon-Fri 7-5, emergencies 24/7</small><input name="hours" maxlength="200" /></label>
@@ -87,8 +90,25 @@
   const sId = new URLSearchParams(location.search).get('s') || '';
   const f = document.getElementById('ob'), msg = document.getElementById('msg');
   const T = (e, p) => { try { window.alhq && alhq.track(e, p); } catch {} };
+  // Send a form. Returns the backend's own answer, or throws if it is down, too slow or not making sense.
+  async function send(url, body, ms) {
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), ms);
+    try {
+      const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: stop.signal });
+      const j = await r.json();
+      if (r.status >= 500 || !j || !(j.ok || j.url || j.reply || typeof j.error === 'string')) throw new Error('backend ' + r.status);
+      return j;
+    } finally { clearTimeout(timer); }
+  }
+  // Backend down: say so plainly and offer an email that is already filled in.
+  function sayDown(el, before, link, after, subject, lines) {
+    const a = document.createElement('a');
+    a.href = 'mailto:team@autoleadhq.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.filter(Boolean).join('\n'));
+    a.textContent = link; el.classList.add('bad'); el.replaceChildren(before + ' ', a, ' ' + after);
+  }
   const isPilot = new URLSearchParams(location.search).get('pilot') === '1';
   if (isPilot) document.getElementById('who').textContent = 'Your free pilot is on.';
+  if (!sId) document.getElementById('nolink').hidden = false;
   T('onboard_view', { pilot: isPilot ? 1 : 0 });
   if (sId) fetch(API + '?route=onboard_get&s=' + encodeURIComponent(sId)).then(r => r.json()).then(j => {
     if (j.error) return;
@@ -99,15 +119,18 @@
   f.phone_provider.addEventListener('change', () => { document.getElementById('gvnote').hidden = f.phone_provider.value !== 'Google Voice'; });
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!sId) { msg.textContent = 'This page needs the link from your email. Email team@autoleadhq.com and we\'ll send it again.'; return; }
-    const b = f.querySelector('button'); b.disabled = true; msg.textContent = 'Saving...';
+    if (!sId) { msg.classList.add('bad'); msg.textContent = 'This page needs the link from your email. Email team@autoleadhq.com and we\'ll send it again.'; return; }
+    const b = f.querySelector('button'); b.disabled = true; msg.classList.remove('bad'); msg.textContent = 'Saving...';
+    const slow = setTimeout(() => { msg.textContent = 'Still saving. This is taking longer than usual...'; }, 6000);
     try {
       const body = Object.fromEntries(new FormData(f)); body.s = sId;
-      const r = await fetch(API + '?route=onboard', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-      const j = await r.json();
+      const j = await send(API + '?route=onboard', body, 25000);
       if (j.ok) { T('onboard_submit', { provider: body.phone_provider || '', ein: body.ein ? 1 : 0 }); location.href = '/thanks/'; return; }
-      msg.textContent = j.error || 'Something went wrong. Please try again.';
-    } catch { msg.textContent = 'Something went wrong. Email team@autoleadhq.com.'; }
+      msg.classList.add('bad'); msg.textContent = j.error || 'Something went wrong. Please try again.';
+    } catch {
+      sayDown(msg, "We couldn't save this right now. Your payment is not affected, and what you typed is still here. Leave this page open and press Save again in a few minutes. Still not working?", 'Email us', "and we'll sort it out. Please don't put your EIN in the email.",
+        'My shop details form did not save', ['The shop details form was not saving.', '', 'Shop: ' + f.text_name.value]);
+    } finally { clearTimeout(slow); }
     b.disabled = false;
   });
 </script>
