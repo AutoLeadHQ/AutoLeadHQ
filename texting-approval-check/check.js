@@ -98,7 +98,7 @@ export function checkSite({ shop = {}, home = {}, privacy = {}, terms = {} } = {
     const line = notSharedLine(p), ads = sharesForAds(p), said = generalNo(p);
     if (line && !line.unlessConsent) add('not-shared', 'ok', "It says mobile numbers aren't shared", { quote: short(line.text) });
     else if (line) add('not-shared', 'fix', 'It says mobile numbers can be shared if people agree', { quote: short(line.text), why: 'Carriers want a plain no.', how: 'Take out the "without your consent" part, or use the sentence below.', doc: err(30932) });
-    else add('not-shared', 'stop', "It doesn't say that mobile numbers aren't shared", { ...(said ? { quote: short(said) } : {}), why: said ? 'Your page has a general promise, but reviewers look for one that names mobile numbers and texting consent.' : 'This missing sentence is one of the most common reasons for a no.', how: 'Add the text-message section below. It has the sentence.', doc: err(30932) });
+    else add('not-shared', 'stop', "It doesn't say that mobile numbers aren't shared", { ...(said ? { quote: short(said) } : {}), why: said ? 'Your page has a general promise, but reviewers look for one that names mobile numbers and texting consent.' : 'Twilio calls this missing sentence a major reason for a no.', how: 'Add the text-message section below. It has the sentence.', doc: err(30932) });
     if (ads && !line) add('ads', 'stop', 'It says you share information with partners or for ads', { quote: short(ads), why: 'Without an exception for mobile numbers, this reads as if you pass them on.', how: "If it isn't true, delete the sentence. If it is, add: \"This never includes mobile numbers or consent to get texts.\"", doc: err(30932) });
     for (const [id, test, what, how] of [
       ['frequency', any(FREQUENCY, p), 'how often you text', 'Add: "Message frequency varies with your request."'],
@@ -142,12 +142,12 @@ export function checkSite({ shop = {}, home = {}, privacy = {}, terms = {} } = {
 }
 
 // ---------- The missing text ----------
-// theyText, form, askOnCall, missed = the ways people come to get texts. ads = the site uses visitor counters or ads. via = texting company.
+// theyText, form, askOnCall, missedAsk, missed = the ways people come to get texts. ads = the site uses visitor counters or ads. via = texting company.
 const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' or ' + a.at(-1));
 function facts(s) {
   const legal = String(s.legal || s.shown || '[your legal business name]').trim(), shown = String(s.shown || '').trim();
   const contact = [s.phone && `call ${s.phone}`, s.email && `email ${s.email}`].filter(Boolean).join(' or ') || '[your phone number or email]';
-  const start = [s.theyText && 'text us first', s.form && 'tick the box for texts on our website form', s.askOnCall && 'say yes when we ask on the phone', s.missed && "call us and we can't pick up"].filter(Boolean);
+  const start = [s.theyText && 'text us first', s.form && 'tick the box for texts on our website form', s.askOnCall && 'say yes when we ask on the phone', s.missedAsk && 'call us, reach our greeting and say yes or press 1 when our greeting asks', s.missed && "call us and we can't pick up"].filter(Boolean);
   return { legal, who: shown && core(shown) !== core(legal) ? `${legal}, also known as ${shown},` : legal, shown: shown || legal, contact, start: list(start.length ? start : ['agree to get texts from us']), site: hostOf(s.site) || '[your website]' };
 }
 export function textSection(s) {

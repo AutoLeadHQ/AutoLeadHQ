@@ -14,7 +14,7 @@ const shared = (line) => level(checkSite({ ...good(), privacy: { url: 'oakheatin
 
 test('text we write passes our own check, for every way people get texts and every kind of name', () => {
   for (const legal of [shop.legal, 'A1 Doors Inc', 'Müller Plumbing LLC', 'JOSÉ GARCIA', '24/7 Heating & Air, LLC'])
-    for (const how of [{}, { theyText: 1 }, { form: 1, askOnCall: 1 }, { missed: 1, theyText: 1, form: 1, ads: 1 }])
+    for (const how of [{}, { theyText: 1 }, { form: 1, askOnCall: 1 }, { missed: 1, theyText: 1, form: 1, ads: 1 }, { missedAsk: 1 }, { missedAsk: 1, missed: 1, theyText: 1, form: 1, askOnCall: 1 }])
       for (const bits of [{}, { phone: '', email: '' }, { address: '' }]) {
         const s = { ...shop, theyText: 0, legal, ...how, ...bits }, full = { ...good(), shop: { ...s, email: shop.email }, home: { ...home, text: home.text + '\n' + legal } };
         full.privacy.text = privacyPage(s); full.terms.text = termsPage(s); if (bits.phone === '') { assert.match(full.privacy.text, /\[your phone number or email\]/); continue; }
@@ -58,6 +58,17 @@ test('one page can hold both policies, and odd addresses do not break it', () =>
   assert.equal(hostOf('WWW.Oak.com/x'), 'oak.com'); assert.equal(hostOf('not a site'), ''); assert.equal(sameDomain('shop.oak.com', 'oak.com'), true); assert.equal(sameDomain('a.wixsite.com', 'b.wixsite.com'), false);
   assert.equal(level(checkSite({ ...good(), shop: { ...shop, site: 'facebook.com/oak' } }), 'own-site'), 'fix'); assert.equal(level(checkSite({ shop: { legal: 'X' } }), 'opens'), 'stop'); checkSite(); 
   const t = Date.now(); checkSite({ ...good(), privacy: { url: 'x.com', text: 'we do not share text '.repeat(20000) } }); assert.ok(Date.now() - t < 3000);
+});
+test('missed calls: the text says how that shop does it, and only texting without asking gets the warning', async () => {
+  assert.match(textSection({ ...shop, theyText: 0, missedAsk: 1 }), /only if you call us, reach our greeting and say yes or press 1 when our greeting asks\./);
+  assert.match(textSection({ ...shop, theyText: 0, missed: 1 }), /only if you call us and we can't pick up\./);
+  const p = await (await site.phone()).open('/texting-approval-check/'); await p.fill('[name=legal]', shop.legal); await p.fill('[name=site]', shop.site);
+  await p.check('[name=missedAsk]'); await p.click('button[type=submit]'); assert.equal(await p.isVisible('#missnote'), false); assert.match((await p.locator('#texts pre').allTextContents())[0], /press 1 when our greeting asks/);
+  await p.check('[name=missed]'); await p.click('button[type=submit]'); assert.equal(await p.isVisible('#missnote'), true);
+});
+test('nothing about our own service depends on how our greeting works', async () => {
+  const p = await (await site.phone()).open('/texting-approval-check/'), who = await p.locator('main section:last-of-type').textContent();
+  assert.match(who, /helps shops answer missed calls by text/); assert.doesNotMatch(who, /within seconds|every (missed )?call|texts back/);
 });
 test('on a phone: no shop pages yet, then the fixed text is pasted back and passes; nothing is sent', async () => {
   const w = await site.phone(), p = await w.open('/texting-approval-check/'), reqs = []; p.on('request', (r) => reqs.push(r.url()));

@@ -89,7 +89,8 @@
       <label class="tick"><input type="checkbox" name="theyText" /><span>They text us first</span></label>
       <label class="tick"><input type="checkbox" name="form" /><span>They tick a box for texts on our website form</span></label>
       <label class="tick"><input type="checkbox" name="askOnCall" /><span>We ask on the phone and they say yes</span></label>
-      <label class="tick"><input type="checkbox" name="missed" /><span>We text people back when we miss their call</span></label>
+      <label class="tick"><input type="checkbox" name="missedAsk" /><span>We miss their call, our greeting asks if we may text, and they say yes or press 1</span></label>
+      <label class="tick"><input type="checkbox" name="missed" /><span>We miss their call and text them without asking first</span></label>
       <label class="tick"><input type="checkbox" name="ads" /><span>Our website uses Google Analytics, a Facebook pixel or ads</span></label>
     </fieldset>
     <button type="submit">Check my website</button>
@@ -101,7 +102,7 @@
   <section class="box" id="text" hidden>
     <h2>Text you can use</h2>
     <p>Read it before you post it. Every sentence has to be true for your shop, so change what isn't. This is a starting point, not legal advice.</p>
-    <p id="missnote" hidden><strong>About missed calls:</strong> <a href="https://www.twilio.com/en-us/legal/messaging-policy">Twilio's rules</a> ask for a clear yes before you text someone, and a call may not count as one. It is safer if your phone greeting asks, for example: "Want us to text you about this? Press 1."</p>
+    <p id="missnote" hidden><strong>About missed calls:</strong> <a href="https://www.twilio.com/en-us/legal/messaging-policy">Twilio's rules</a> ask for a clear yes before you text someone, and nothing in them says a missed call counts as one. Some shops text anyway, but the carriers can turn that down. It is safer if your phone greeting asks first, for example: "Can we text you at this number about your call? Say yes or press 1." You then have to <a href="https://www.twilio.com/docs/api/errors/30979">give the carriers those exact words</a>.</p>
     <div id="texts"></div>
     <h2>How to put it on your site</h2>
     <p>Make one page called "Privacy Policy" and one called "Terms and Conditions", then link both at the bottom of every page. Button names can differ a little.</p>
@@ -114,7 +115,7 @@
   </section>
 
   <section class="box"><h2>Who made this</h2>
-    <p>AutoLeadHQ texts back the callers a shop misses and sends the job to the owner's cell. We file the carrier registration for each shop that signs up, so we needed this list ourselves. <a href="/">See how it works</a>.</p>
+    <p>AutoLeadHQ helps shops answer missed calls by text and sends the job to the owner's cell. We file the carrier registration for each shop that signs up, so we needed this list ourselves. <a href="/">See how it works</a>.</p>
     <p>The rules come from <a href="https://www.twilio.com/docs/messaging/compliance/a2p-10dlc/collect-business-info">Twilio's pages</a>, read on December 22, 2026. The carriers decide, so passing this check is not a promise. Something wrong here? <a href="mailto:team@autoleadhq.com">team@autoleadhq.com</a></p></section>
 </main>
 <footer><div class="wrap">© 2026 AutoLeadHQ · 223 South Market Street, Solon, IA 52333<br /><a href="/">Home</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div></footer>
@@ -140,7 +141,7 @@
     e.preventDefault(); const msg = $('msg'); msg.className = ''; msg.textContent = '';
     for (const [n, say, ok] of [['legal', 'Please fill in your legal business name.', v('legal')], ['site', 'Please fill in your website, like yourshop.com.', /\.[a-z]{2,}$/i.test(hostOf(v('site')))]]) if (!ok) { msg.className = 'bad'; msg.textContent = say; f.elements[n].focus(); return; }
     const shop = {}; for (const n of ['legal', 'shown', 'site', 'email', 'phone', 'address']) shop[n] = v(n);
-    for (const n of ['theyText', 'form', 'askOnCall', 'missed', 'ads']) shop[n] = on(n);
+    for (const n of ['theyText', 'form', 'askOnCall', 'missedAsk', 'missed', 'ads']) shop[n] = on(n);
     const home = { opened: { yes: true, no: false }[v('opens')] ?? null, text: ['Home page', on('h_legal') && shop.legal, on('h_phone') && '319-555-0100', on('h_address') && '52333'].filter(Boolean).join('\n') };
     const r = checkSite({ shop, home, privacy: page('p'), terms: page('t') });
     $('sum').textContent = { stop: r.stops === 1 ? '1 thing would likely get you turned down' : r.stops + ' things would likely get you turned down', ask: 'Nothing bad found, but some things are still open', fix: 'Nothing that should stop you, but there are weak spots', ok: 'We found nothing to fix' }[r.verdict];
