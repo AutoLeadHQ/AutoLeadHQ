@@ -1,6 +1,8 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
 import { start } from './lib.mjs';
+const ROOT = new URL('../../', import.meta.url);
 
 let site; before(async () => { site = await start(); }); after(() => site.stop());
 const due = (p) => p.textContent('#due');
@@ -30,4 +32,16 @@ test('the demo shows the next step after a real answer, not before and not when 
   assert.equal(await p.isVisible('#after-demo'), false); await send("isn't answering"); assert.equal(await p.isVisible('#after-demo'), false);
   w.api.webdemo = () => ({ body: { reply: 'What is the address?' } }); await send('What is the address'); assert.equal(await p.isVisible('#after-demo'), true);
   await p.click('#after-demo a'); assert.equal(await p.evaluate(() => location.hash), '#pricing');
+});
+test('the total, the first charge and how to cancel stand in one place, and every page that sells links to it', async () => {
+  const w = await site.phone(), p = await w.open('/#what-you-pay'), t = (await p.textContent('#what-you-pay')).replace(/\s+/g, ' ');
+  for (const re of [/\$149 a month for Starter, \$297 for Growth, \$597 for Scale/, /First charge\s*The day you sign up/, /How to cancel\s*On your billing page/, /up to 2-3 weeks/, /first 30 days, we refund the month/]) assert.match(t, re);
+  assert.equal(await p.locator('#what-you-pay a[href^="https://billing.stripe.com/"]').count(), 1);
+  for (const x of ['commercial-hvac-service', 'electrical-contractors', 'garage-door-repair', 'plumbing-companies', 'roofing-companies', 'water-damage-restoration', 'hvac-no-heat-calls', 'agencies', 'try']) { await p.goto(`${site.base}/${x}/`); assert.ok(await p.locator('a[href="/#what-you-pay"]').count(), x); }
+});
+test('no page calls our price cheap', () => {
+  for (const d of ['', ...readdirSync(ROOT, { withFileTypes: true }).filter((x) => x.isDirectory() && !x.name.startsWith('.')).map((x) => x.name + '/')]) {
+    let t; try { t = readFileSync(new URL(d + 'index.html', ROOT), 'utf8').replace(/<[^>]+>/g, ''); } catch { continue; }
+    assert.doesNotMatch(t, /affordable|bargain|inexpensive|low (price|cost)|pays for itself|(only|just) \$\d|\bcheap\b/i, d || 'home');
+  }
 });
