@@ -1,0 +1,65 @@
+// Every page tells the same story as the terms: price, refund, waiting time, how to reach us. And every page can be found.
+import { after, before, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { start } from './lib.mjs';
+
+const ROOT = new URL('../../', import.meta.url).pathname, read = (p) => readFileSync(ROOT + p, 'utf8');
+const PAGES = ['', ...readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(`${ROOT}${d.name}/index.html`)).map((d) => d.name + '/')];
+const html = Object.fromEntries(PAGES.map((p) => [p, read(p + 'index.html')]));
+const plain = (h) => h.replace(/<script(?! type="application\/ld)[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#8209;|‑/g, '-').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+const hidden = (p) => /name="robots" content="noindex/.test(html[p]);
+let site; before(async () => { site = await start(); }); after(() => site.stop());
+
+test('a price for our plans is one of the three in the terms', () => {
+  const ours = [...plain(html['terms/']).matchAll(/(?:Starter|Growth|Scale) (\$\d+)/g)].map((m) => m[1]); assert.equal(ours.length, 3);
+  for (const p of PAGES) for (const m of plain(html[p]).matchAll(/(?:Starter|Growth|Scale)(?: is|:| at)? (\$\d+)|(\$\d+)(?:\/mo\b| a month for (?:Starter|one (?:phone|business) line))/g)) assert.ok(ours.includes(m[1] || m[2]) || m[1] === '$0' && /we save your card and charge nothing/.test(plain(html['terms/'])), `${p}: ${m[0]}`);
+});
+test('waiting times and refund use the numbers in the terms', () => {
+  for (const p of PAGES) {
+    const t = plain(html[p]);
+    for (const m of t.matchAll(/up to [^.,;]{0,12}weeks/g)) assert.match(m[0], /^up to (2-)?3 weeks$/, p);
+    assert.doesNotMatch(t, /within a minute|1 to 2 weeks|live (today|within a day|in a day|in 24 hours)|money.back guarantee/i, p);
+    for (const m of t.matchAll(/(\d+)[ -]days?\b[^.]{0,60}refund|refund[^.]{0,60}?(\d+)[ -]days?\b/g)) assert.equal(m[1] || m[2], '30', `${p}: ${m[0]}`);
+  }
+});
+test('no page sends people to a reply nobody reads, or offers a phone line', () => {
+  // alhq-twilio drops texts that come from the owner's cell. The terms still name that route; that is on the list.
+  for (const p of PAGES.filter((x) => x !== 'terms/')) assert.doesNotMatch(plain(html[p]), /repl(y|ies) to any of our texts|by email and text(?!,)/i, p || 'home');
+});
+test('titles and descriptions are there, short enough and not used twice', () => {
+  const seen = new Map();
+  for (const p of PAGES.filter((x) => !hidden(x))) {
+    const de = (s) => s.replace(/&amp;/g, '&'), t = de(html[p].match(/<title>(.*?)<\/title>/)[1]), d = de(html[p].match(/name="description" content="(.*?)"/)[1]);
+    assert.ok(t.length <= 65, `${p} title ${t.length}`); assert.ok(d.length >= 80 && d.length <= 165, `${p} description ${d.length}`);
+    for (const x of [t, d]) { assert.ok(!seen.has(x), `${p} and ${seen.get(x)}`); seen.set(x, p); }
+    assert.ok(html[p].includes(`<link rel="canonical" href="https://autoleadhq.com/${p}"`), p); assert.equal(html[p].match(/<h1[\s>]/g).length, 1, p);
+  }
+});
+test('the sitemap lists every public page and nothing else, and each one is linked from another page', () => {
+  const map = [...read('sitemap.xml').matchAll(/<loc>https:\/\/autoleadhq\.com\/(.*?)<\/loc>/g)].map((m) => m[1]).sort();
+  assert.deepEqual(map, PAGES.filter((p) => !hidden(p)).sort());
+  for (const p of map) assert.ok(PAGES.some((o) => o !== p && !hidden(o) && html[o].includes(`href="/${p}"`)), `nothing links to /${p}`);
+});
+test('every link inside the site goes to a page and a spot that exist', () => {
+  for (const [p, h] of [...Object.entries(html), ['404', read('404.html')]]) for (const [, to] of h.replace(/<script(?! type)[\s\S]*?<\/script>/g, '').matchAll(/href="((?:\/|#)[^"]*)"/g)) {
+    const u = new URL(to, 'https://x.y/' + (p === '404' ? '' : p)), f = u.pathname.slice(1);
+    assert.ok(existsSync(ROOT + f + (u.pathname.endsWith('/') ? 'index.html' : '')), `${p}: ${to}`);
+    if (u.hash && u.pathname.endsWith('/')) assert.ok(html[f].includes(`id="${u.hash.slice(1)}"`), `${p}: ${to}`);
+  }
+});
+test('the question list for Google is word for word the one on the page', () => {
+  const words = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+  let n = 0;
+  for (const p of PAGES) for (const [, j] of html[p].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) for (const q of JSON.parse(j).mainEntity || []) {
+    const t = words(html[p].replace(/<script[\s\S]*?<\/script>/g, ' ')); n++;
+    assert.ok(t.includes(words(q.name)) && t.includes(words(q.acceptedAnswer.text)), `${p}: ${q.name}`);
+  }
+  assert.ok(n > 40);
+});
+test('headings never skip a level, on any page', async () => {
+  for (const p of PAGES.filter((x) => x !== 'get-started/')) {
+    const w = await site.phone(), h = await (await w.open('/' + p)).$$eval('h1,h2,h3,h4', (x) => x.filter((e) => e.offsetParent).map((e) => +e.tagName[1]));
+    assert.equal(h[0], 1, p); h.forEach((x, i) => assert.ok(!i || x - h[i - 1] <= 1, `${p} heading ${i}`)); await w.ctx.close();
+  }
+});

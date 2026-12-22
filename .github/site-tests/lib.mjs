@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { chromium } from 'playwright';
 
 const ROOT = resolve(process.env.SITE || join(import.meta.dirname, '../..'));
-const TYPE = { html: 'text/html', js: 'text/javascript', svg: 'image/svg+xml', woff2: 'font/woff2', png: 'image/png', ico: 'image/x-icon' };
+const TYPE = { html: 'text/html', js: 'text/javascript', svg: 'image/svg+xml', woff2: 'font/woff2', png: 'image/png', ico: 'image/x-icon', jpg: 'image/jpeg', mp4: 'video/mp4' };
 const BACKEND = /https:\/\/[a-z]+\.supabase\.co/g;
 
 export async function start() {

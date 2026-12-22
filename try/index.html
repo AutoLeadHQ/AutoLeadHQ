@@ -38,6 +38,9 @@ input{display:block;width:100%;height:48px;margin-top:6px;padding:0 14px;font:in
 .a{background:#1f5fd0;color:#fff}.b{background:#e7e9ec;align-self:flex-end}
 .ph .o{background:#fff4ec;border:1px solid #f3c7a8;max-width:100%}
 .ph+.ph{margin-top:10px}
+.v{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:10px;border:1px solid #d9d2c3;border-radius:16px;background:#fff;color:inherit;text-decoration:none}
+.v svg{width:88px;height:88px;flex:none;border-radius:10px}.v b{display:block;font-size:19px;line-height:1.25}.v small{font-size:15px;color:#4b535e}
+video{display:block;scroll-margin-top:8px;width:100%;max-width:380px;aspect-ratio:9/16;margin:0 auto 18px;border-radius:16px;background:#0f1318}
 .s{font-size:15px;color:#4b535e;margin:10px 0 8px}
 .l{margin:0;padding:0 0 0 22px}.l li{margin:0 0 9px;padding-left:4px}.l+p{margin-top:14px}
 .go{position:sticky;bottom:0;margin-top:18px;background:#0f1318;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
@@ -61,6 +64,8 @@ footer p{margin:0 0 6px}footer a{color:#d5dce4;display:inline-block;padding:11px
 <main>
   <section id="example"><div class="w">
     <h2>A missed call at <span data-shop>Smith Heating</span></h2>
+    <!-- The video is only fetched after a tap. Without scripts this is a plain link to it. -->
+    <a class="v" id="watch" href="/try/demo-2.mp4"><svg viewBox="0 0 88 88" aria-hidden="true"><path fill="#f0dfbd" d="M0 0h88v28H0z"/><path fill="#7a5230" d="M0 28h88v7H0z"/><path fill="#2b2522" d="M0 35h88v53H0z"/><circle cx="44" cy="44" r="25" fill="#c2410c"/><path fill="#fff" d="M37 31v26l21-13z"/></svg><span><b>Watch a missed call turn into a job</b> <small>45 seconds, no sound needed. A made up shop.</small></span></a>
     <label id="name" hidden>Put your shop's name in <small>It stays on this page. No sign-up.</small><input id="shop" maxlength="60" autocomplete="organization" autocapitalize="words" enterkeyhint="done" placeholder="Your shop's name" /></label>
     <div class="ph"><h3>Your customer's phone</h3><ol>
       <li class="a">Hi, this is <span data-shop>Smith Heating</span>. Sorry we missed your call - we're probably on a job. What's going on, and what's the address? We'll get back to you. If anyone's in danger, call 911. Reply STOP to opt out.</li>
@@ -81,7 +86,7 @@ footer p{margin:0 0 6px}footer a{color:#d5dce4;display:inline-block;padding:11px
     <h2>How setup works</h2>
     <ol class="l">
       <li><b>You sign up, about 2 minutes.</b> Have your legal business name and address ready, and your EIN if you have one.</li>
-      <li><b>We get your shop approved to text, about 1 to 2 weeks.</b> The phone companies decide. It can take a few days or up to 3 weeks. Until then we text nobody, but you can already forward missed calls to us: you get an email for each one, and voicemails in writing.</li>
+      <li><b>We get your shop approved to text.</b> The phone companies decide: usually a few business days, sometimes up to 2-3 weeks. Plan on the longer wait. Until then we text nobody, but you can already forward missed calls to us: you get an email for each one, and voicemails in writing.</li>
       <li><b>You turn on call forwarding when your number arrives, about 2 minutes.</b> Calls you don't answer then come to us, not your voicemail. You keep your number and can turn it off any time. It works with most lines, but not Google Voice.</li>
     </ol>
   </div></section>
@@ -90,7 +95,7 @@ footer p{margin:0 0 6px}footer a{color:#d5dce4;display:inline-block;padding:11px
     <ul class="l">
       <li><b>No reviews yet.</b> You would be one of our first shops, so try the demo first.</li>
       <li><b>You pay when it's running, not before.</b> We save your card today and charge $149 the day your texts go live. No caller texted in the 30 days after that? You get the $149 back. Once one has been texted, that month isn't refunded.</li>
-      <li><b>No phone support.</b> Help is by email and text.</li>
+      <li><b>No phone support.</b> Help is by email.</li>
       <li><b>You can leave any time.</b> Before your texts are live, email us and you pay nothing. After that, cancel online and it runs to the end of the month you paid for.</li>
     </ul>
     <p>Already have something that texts back your missed calls? Keep it. You don't need this.</p>
@@ -119,6 +124,16 @@ footer p{margin:0 0 6px}footer a{color:#d5dce4;display:inline-block;padding:11px
   box.addEventListener('input', function () {
     show(clean(box.value));
     if (!told && window.alhq) { told = true; alhq.track('demo_try', { on: 'try' }); }
+  });
+  document.getElementById('watch').addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var v = document.createElement('video');
+    if (!v.canPlayType || !v.canPlayType('video/mp4')) return;
+    e.preventDefault();
+    v.controls = v.muted = v.playsInline = true; v.poster = '/try/demo-2.jpg'; v.src = this.href;
+    v.setAttribute('aria-label', 'Example of a missed call, with the words on screen. The text below shows the same story.');
+    this.hidden = true; this.parentNode.insertBefore(v, this); v.focus({ preventScroll: true }); v.scrollIntoView({ block: 'start' });
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
   });
   box.addEventListener('keydown', function (e) { if (e.key === 'Enter') box.blur(); });
 })();
