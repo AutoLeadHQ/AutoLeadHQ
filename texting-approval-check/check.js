@@ -43,10 +43,12 @@ const FOR_THE_WORK = /\b(deliver|provid(e|es|ing) (our|the|you|us|these|this|ser
 const FOR_ADS = /\b(market|promot|advertis|offer|sell)/i;
 // "..., except mobile numbers" or "mobile numbers are excluded". Leaving out only some customers doesn't count.
 const KEEPS_MOBILE_OUT = /\b(except|exclud\w*|other than|apart from)\b[^.]*\b(mobile|cell|phone|text|sms|opt[- ]?in)\b|\b(mobile|cell|phone|text|sms|opt[- ]?in)\b[^.]*\b(is|are) excluded\b/i;
+// "We never share it, except for marketing" is a yes to marketing
+const NO_BUT_ADS = /\b(except|unless|other than|apart from|aside from)\b(?:(?!\b(no|not|never|\w+n't)\b)[^.])*\b(market|promot|advertis|offer)/i;
 // A plain statement that mobile numbers go to others: for ads, for their own use, or with no reason given ("... with affiliates."). Passing them to a payment or phone company is fine.
 export const sharesMobile = (text) => sentences(text).find((raw) => halves(plainNo(raw)).some((h) => {
   const to = h.match(OUTSIDERS) ?? h.match(/\bpartners?\b/i);
-  return to && MOBILE_NUMBER.test(h) && GIVES.test(h) && !NOT_GIVEN.test(h) && !KEEPS_MOBILE_OUT.test(h)
+  return to && MOBILE_NUMBER.test(h) && GIVES.test(h) && (NOT_GIVEN.test(h) ? NO_BUT_ADS.test(h) : !KEEPS_MOBILE_OUT.test(h))
     && (FOR_ADS.test(h) || !FOR_THE_WORK.test(h));
 })) || null;
 
