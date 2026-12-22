@@ -54,7 +54,9 @@ export const sharesMobile = (text) => sentences(text).find((raw) => halves(plain
 
 export function notSharedLine(text) {
   const all = sentences(text).map((s) => [s, plainNo(s)]);
-  const hit = all.find(([raw, s]) => MOBILE.test(s) && OUTSIDERS.test(s) && halves(s).some((h) => NOT_SHARED.test(h)) && !sharesMobile(raw));
+  // The promise itself has to be about mobile numbers, or point back at them: "...; this information will not be shared"
+  const promise = (h, i, hs) => NOT_SHARED.test(h) && OUTSIDERS.test(h) && (MOBILE.test(h) || (i > 0 && MOBILE.test(hs[i - 1]) && /\b(it|them|they|this|these|that|those)\b/i.test(h)));
+  const hit = all.find(([raw, s]) => halves(s).some(promise) && !sharesMobile(raw));
   if (!hit) return null;
   return { text: hit[0], unlessConsent: /\b(without|unless|except with|absent)\b[^.]{0,40}\b(consent|permission|agree\w*)\b/i.test(hit[1].replace(/consent (is|are|will|and)/gi, '')) };
 }
