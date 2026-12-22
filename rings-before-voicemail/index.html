@@ -90,7 +90,7 @@ step(o,'Dial this and press call. Write down the number it shows:','*#61#');step
 step(o,'Open the keypad where you make calls, dial this exactly, and press call:',c==='tmobile'?'**61*1'+p+'**'+s+'#':'**61*+1'+p+'*11*'+s+'#');
 step(o,'Wait for the message that says it worked. If you see an error, ask your carrier to set it for you.');
 step(o,'Call your phone from another one and time it.');
-$('n').textContent=c==='tmobile'?'This is the code T-Mobile publishes.':c==='att'?'AT&T does not publish this code. Customers on its forum report it works.':'This is the AT&T style code. Smaller carriers may or may not accept it.'}
+$('n').textContent=c==='tmobile'?(p===phone(TM)?'This is the code T-Mobile publishes.':'This is T-Mobile\'s code with your number in it. Missed calls will go to '+$('v').value.trim()+'.'):c==='att'?'AT&T does not publish this code. Customers on its forum report it works.':'This is the AT&T style code. Smaller carriers may or may not accept it.'}
 $('c').addEventListener('change',function(){var v=$('v');if($('c').value==='tmobile'){if(!v.value)v.value=TM}else if(v.value===TM)v.value='';show()});
 ['s','v'].forEach(function(i){$(i).addEventListener('input',show)});$('t').addEventListener('submit',function(e){e.preventDefault()});
 if(!$('v').value&&$('c').value==='tmobile')$('v').value=TM;show()})();

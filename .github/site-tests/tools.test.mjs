@@ -43,7 +43,7 @@ test('ring time: AT&T needs their own voicemail number, Verizon gets no made-up 
   for (const v of ['3195550100', '+1 (319) 555-0100', '1.319.555.0100']) { await p.fill('#v', v); assert.deepEqual(await codes(p), ['**61*+13195550100*11*30#'], v); }
   assert.match(await p.textContent('#n'), /does not publish/);
   await p.selectOption('#c', 'verizon'); assert.deepEqual(await codes(p), ['*71', '*73']); assert.equal(await p.isVisible('#v'), false); assert.match(await p.textContent('#o'), /800-922-0204/);
-  await p.selectOption('#c', 'tmobile'); assert.deepEqual(await codes(p), ['**61*13195550100**30#'], 'a number they typed is kept'); assert.deepEqual(w.errors, []);
+  await p.selectOption('#c', 'tmobile'); assert.deepEqual(await codes(p), ['**61*13195550100**30#'], 'a number they typed is kept'); assert.match(await p.textContent('#n'), /will go to 1\.319/); assert.deepEqual(w.errors, []);
 });
 
 const N = '3195550100';
