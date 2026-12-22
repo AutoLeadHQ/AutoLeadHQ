@@ -17,7 +17,8 @@
   function flush() {
     if (!queue.length) return;
     var body = JSON.stringify({ visitor_id: vid, session_id: sid, ref: ref || null, path: location.pathname,
-      referrer: document.referrer || null, events: queue.splice(0, 25) });
+      referrer: document.referrer.split(/[?#]/)[0] || null,  // without the part after "?": it can be someone's private link
+      events: queue.splice(0, 25) });
     var sent = false;
     try { sent = navigator.sendBeacon && navigator.sendBeacon(API + '?route=track', new Blob([body], { type: 'text/plain' })); } catch (e) {}
     if (!sent) { try { fetch(API + '?route=track', { method: 'POST', body: body, keepalive: true, headers: { 'content-type': 'text/plain' } }); } catch (e) {} }
