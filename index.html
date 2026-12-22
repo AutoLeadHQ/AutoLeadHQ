@@ -273,6 +273,11 @@
     #form-msg a { padding: 12px 0; }
     .ferr { color: #ffc9c9; font-size: 14px; font-weight: 600; line-height: 1.4; }
     .dark input[aria-invalid=true] { border-color: #ff8787; }
+    .due { margin: 0; font-size: 15px; line-height: 1.45; color: #e6ebf0; }
+    #lead-form .nocharge { display: block; }
+    #lead-form .nocharge a { display: inline-block; padding: 12px 4px; margin: -8px 0; color: #fff; }
+    .after-demo { margin: 14px 0 0; padding: 14px 16px; border: 1px solid var(--edge); border-radius: 14px; background: var(--ink-2); color: #d5dce4; font-size: 15.5px; }
+    .after-demo .btn { margin-top: 10px; width: 100%; }
     #kept { margin: 0; font-size: 14px; color: #c6cfd9; }
     #form-msg.bad, .dnote { color: #ffc9c9; }
     .dnote { font-size: 14px; line-height: 1.45; padding: 6px 4px; text-align: center; }
@@ -430,6 +435,7 @@
             <button class="btn" type="submit">Send</button>
           </form>
         </div>
+        <div class="after-demo" id="after-demo" hidden>That's what your missed callers would get, with the job sent to your cell. $149/mo for one line, no setup fee.<a class="btn" href="#pricing">See what's included <span class="arr">→</span></a></div>
       </div>
     </div>
   </section>
@@ -566,7 +572,7 @@
         <h2>Stop handing jobs to the shop down the road.</h2>
         <p class="sub">Two minutes now. We do the setup and the carrier paperwork.</p>
         <ol class="next">
-          <li><span><b>Fill this in and pay securely with Stripe.</b> $149/mo for Starter, no setup fee.</span></li>
+          <li><span><b>Fill this in and pay securely with Stripe.</b> <span id="step-price">$149/mo for Starter</span>, no setup fee.</span></li>
           <li><span><b>Tell us about your shop</b> on the next page: the name your texts use, your hours, and your legal business name, address and EIN if you have one. The phone carriers ask for those to approve your texts.</span></li>
           <li><span><b>Get your number</b> within about 1 business day. The 2-minute forwarding steps come the day the carriers approve your texts: usually a few business days, sometimes up to 2-3 weeks.</span></li>
         </ol>
@@ -593,11 +599,13 @@
           <select name="plan"><option value="starter">Starter: $149/mo, no setup fee</option><option value="growth">Growth: $297/mo, no setup fee</option><option value="scale">Scale: $597/mo, no setup fee</option></select>
         </label>
         <label class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Website<input name="website" tabindex="-1" autocomplete="off" readonly data-1p-ignore data-lpignore="true" data-bwignore /></label>
+        <p class="due" id="due" aria-live="polite"><b>Starter: $149 today</b>, then $149 a month until you cancel. No setup fee, no contract.</p>
         <button class="btn" type="submit">Continue to secure checkout <span class="arr">→</span></button>
         <div id="form-msg" aria-live="polite"></div>
         <p class="secure nocharge">Nothing is charged yet. Stripe shows your total first, and you only pay if you confirm there.</p>
-        <p class="secure nocharge">30-day promise: if it doesn't text back a single missed caller in your first 30 days, we refund the month.</p>
+        <p class="secure nocharge">30-day promise: if it doesn't text back a single missed caller in your first 30 days, we refund the month. <a href="/terms/#refund">How refunds work</a></p>
         <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Payments by Stripe. Cancel anytime.</div>
+        <p class="secure nocharge who">You're buying from AutoLeadHQ in Solon, Iowa. <a href="/about/">Who we are</a> <a href="mailto:team@autoleadhq.com?subject=Question%20before%20I%20sign%20up">Ask a question first</a></p>
         <p class="secure" style="display:block;text-align:center;font-size:13px;opacity:.8">By continuing you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>
       </form>
     </div>
@@ -761,6 +769,18 @@
     });
     form.noValidate = true;
 
+    // Price next to the button follows the plan they picked
+    const PLANS = { starter: ['Starter', '$149'], growth: ['Growth', '$297'], scale: ['Scale', '$597'] };
+    function showPrice() {
+      const [name, price] = PLANS[form.plan.value] || PLANS.starter, b = document.createElement('b');
+      b.textContent = `${name}: ${price} today`;
+      C('due').replaceChildren(b, `, then ${price} a month until you cancel. No setup fee, no contract.`);
+      C('step-price').textContent = `${price}/mo for ${name}`;
+    }
+    form.plan.addEventListener('change', showPrice);
+    document.querySelectorAll('.pick').forEach((b) => b.addEventListener('click', showPrice));
+    addEventListener('pageshow', showPrice); form.addEventListener('reset', () => setTimeout(showPrice)); showPrice();
+
     const mailLines = (why) => [why, '', 'Name: ' + form.name.value, 'Shop: ' + form.company.value, 'Cell: ' + form.phone.value, 'Email: ' + form.email.value, 'Plan: ' + form.plan.value, form.trade.value && 'Trade: ' + form.trade.value, form.city.value && 'City: ' + form.city.value];
     const askByMail = (before, after) => sayDown(msg, before, 'email us your details', after, 'Sign me up for AutoLeadHQ', mailLines('The sign-up form was not working. Please send me a checkout link.'));
     function say(text) { msg.classList.remove('bad'); msg.textContent = text; }
@@ -872,7 +892,7 @@
       try {
         const j = await send(API + '/alhq-twilio?route=webdemo', { session, shop: shopIn.value, ref, message: t }, 30000);
         typing.remove();
-        if (j.reply) { answered = true; bubble(j.reply, 'shop'); } else note(j.error || 'Demo is busy, try again in a minute.');
+        if (j.reply) { answered = true; bubble(j.reply, 'shop'); C('after-demo').hidden = false; } else note(j.error || 'Demo is busy, try again in a minute.');
         if (j.done) { dMsg.disabled = true; T('demo_done', {}); }
       } catch {
         typing.remove(); T('demo_error', {});
