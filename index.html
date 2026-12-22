@@ -601,7 +601,7 @@
   <script>
     const API = 'https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1';
     const qs = new URLSearchParams(location.search);
-    const ref = qs.get('r') || '';
+    const ref = qs.get('r') || (window.alhq && alhq.ref) || '';
     const promo = qs.get('promo') || '';
     const T = (e, p) => { try { window.alhq && alhq.track(e, p); } catch {} };
 
