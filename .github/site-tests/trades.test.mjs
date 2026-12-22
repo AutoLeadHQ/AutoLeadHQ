@@ -26,7 +26,7 @@ for (const [slug, facts] of Object.entries(FACTS)) {
     assert.ok(ld.mainEntity.length >= 5); for (const q of ld.mainEntity) { assert.ok(t.includes(q.name), q.name); assert.ok(t.includes(q.acceptedAnswer.text), q.name); }
     assert.match(html, new RegExp(`canonical" href="https://autoleadhq\\.com/${slug}/"`)); assert.match(html, new RegExp(`og:url" content="https://autoleadhq\\.com/${slug}/"`));
     assert.ok(read('sitemap.xml').includes(`/${slug}/</loc>`)); assert.ok(read('index.html').includes(`href="/${slug}/"`)); assert.ok(html.match(/<title>(.*?)<\/title>/)[1].length <= 65);
-    assert.match(t, /up to 2-3 weeks/); assert.match(t, /If it doesn't text back a single missed caller in your first 30 days, we refund the month/);
+    assert.match(t, /up to 2-3 weeks/); assert.match(t, /You pay nothing until your texts are live\. If it doesn't text back a single missed caller in the 30 days after that, we refund the month/);
   });
   test(`${slug}: works on a phone`, async () => {
     const w = await site.phone(), p = await w.open(`/${slug}/`);
