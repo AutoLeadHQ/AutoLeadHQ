@@ -1,0 +1,33 @@
+import { after, before, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { start } from './lib.mjs';
+
+let site; before(async () => { site = await start(); }); after(() => site.stop());
+const due = (p) => p.textContent('#due');
+
+test('the price by the button and in step 1 follows the plan, and matches the plan cards', async () => {
+  const w = await site.phone(), p = await w.open('/');
+  assert.match(await due(p), /^Starter: \$149 today, then \$149 a month/);
+  for (const [k, name] of [['growth', 'Growth'], ['scale', 'Scale'], ['starter', 'Starter']]) {
+    const card = (await p.locator(`.plan:has([data-plan=${k}]) .price`).textContent()).split('/')[0];
+    await p.click(`[data-plan=${k}]`);
+    assert.equal(await due(p), `${name}: ${card} today, then ${card} a month until you cancel. No setup fee, no contract.`); assert.equal(await p.textContent('#step-price'), `${card}/mo for ${name}`);
+    assert.ok((await p.locator(`#lead-form option[value=${k}]`).textContent()).includes(card + '/mo'));
+  }
+  await p.selectOption('[name=plan]', 'growth'); await p.reload(); assert.match(await due(p), /^Growth: \$297/);
+  assert.deepEqual(w.errors, []);
+});
+test('who sells it, how refunds work and how to ask are one tap from the button', async () => {
+  const w = await site.phone(), p = await w.open('/'), f = p.locator('#lead-form');
+  assert.match(await f.innerText(), /buying from AutoLeadHQ in Solon, Iowa/); assert.equal(await f.locator('a[href="/about/"]').count(), 1);
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  for (const a of await f.locator('.nocharge a').all()) assert.ok((await a.boundingBox()).height >= 44);
+  await f.locator('a[href="/terms/#refund"]').click(); await p.waitForURL('**/terms/#refund'); assert.match(await p.textContent('#refund'), /we refund the month/);
+});
+test('the demo shows the next step after a real answer, not before and not when it is down', async () => {
+  const w = await site.phone({ webdemo: () => null }), p = await w.open('/');
+  const send = async (re) => { await p.fill('#d-msg', 'No heat'); await p.click('#d-form button'); await p.waitForFunction((r) => new RegExp(r).test(document.getElementById('d-log').textContent), re); };
+  assert.equal(await p.isVisible('#after-demo'), false); await send("isn't answering"); assert.equal(await p.isVisible('#after-demo'), false);
+  w.api.webdemo = () => ({ body: { reply: 'What is the address?' } }); await send('What is the address'); assert.equal(await p.isVisible('#after-demo'), true);
+  await p.click('#after-demo a'); assert.equal(await p.evaluate(() => location.hash), '#pricing');
+});
