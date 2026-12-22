@@ -70,7 +70,7 @@ for (const [what, answer, says] of [
   ['no connection', () => null, /Nothing was charged.*still here/],
   ['server error', () => ({ status: 500, body: { error: 'x' } }), /Nothing was charged.*still here/],
   ['too many tries', () => ({ status: 429, body: { error: 'Sign-ups are busy right now. Please try again in a few minutes.' } }), /busy right now.*still here/],
-  ['4th try within an hour', () => ({ status: 429, body: { error: 'We already have your sign-up. Check your email, or contact team@autoleadhq.com.' } }), /only charged if you finished paying/],
+  ['4th try within an hour', () => ({ status: 429, body: { error: 'We already have your sign-up. Check your email, or contact team@autoleadhq.com.' } }), /You weren't charged paying/],
   ['Stripe down, sign-up saved', () => ({ body: { ok: true, queued: true } }), /checkout didn't open.*pat@example\.com/],
 ]) test(`${what}: says so, keeps everything, offers a filled-in email, and the next try works`, async () => {
   const w = await site.phone({ signup: answer }), p = await w.open('/');
