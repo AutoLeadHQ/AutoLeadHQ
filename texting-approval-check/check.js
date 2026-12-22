@@ -36,14 +36,18 @@ const plainNo = (s) => s.replace(/\bnot limited to\b/gi, 'including');
 // "We do not sell your data, but we share mobile numbers" is two statements: a "not" counts only in its own half.
 const halves = (s) => s.split(/\s*;\s*|,?\s*\b(?:but|however|although|though|yet|while|and(?= (?:we|may|will|do|can)\b))\b\s*/i);
 const MOBILE_NUMBER = /\b(mobile|cell|cellular|phone|telephone)( phone)? (numbers?|information|info|data)\b|\b(sms|text(ing)?|opt[- ]?in)( messag\w*)? (consent|opt[- ]?in|data|information)\b/i;
+const GIVES = new RegExp(PASSES_ON.source + '|\\b(sell(s|ing)?|sold|rent(s|ed|ing)?|trad(e|es|ed|ing)|giv(e|es|en|ing)|releas(e|es|ed|ing))\\b', 'i');
+const NOT_GIVEN = new RegExp("\\b(no|not|never|nor|neither|cannot|without|\\w+n't)\\b[^.]{0,140}?(" + GIVES.source + ')', 'i');
+// Work a phone, payment or scheduling company does for the shop, or the law
+const FOR_THE_WORK = /\b(deliver|provid(e|es|ing) (our|the|you|us|these|this|services?|support)|process|perform|help|assist|run|send|host|bill|pay|schedul|support|maintain|operat|complet|fulfil|law|legal|court|required|on our behalf|services? (to|for) us|work for us)\w*/i;
 const FOR_ADS = /\b(market|promot|advertis|offer|sell)/i;
 // "..., except mobile numbers" or "mobile numbers are excluded". Leaving out only some customers doesn't count.
 const KEEPS_MOBILE_OUT = /\b(except|exclud\w*|other than|apart from)\b[^.]*\b(mobile|cell|phone|text|sms|opt[- ]?in)\b|\b(mobile|cell|phone|text|sms|opt[- ]?in)\b[^.]*\b(is|are) excluded\b/i;
-// A plain statement that mobile numbers go to others: for ads, or with no reason given ("... with affiliates."). Passing them to a payment or phone company is fine.
+// A plain statement that mobile numbers go to others: for ads, for their own use, or with no reason given ("... with affiliates."). Passing them to a payment or phone company is fine.
 export const sharesMobile = (text) => sentences(text).find((raw) => halves(plainNo(raw)).some((h) => {
   const to = h.match(OUTSIDERS) ?? h.match(/\bpartners?\b/i);
-  return to && MOBILE_NUMBER.test(h) && PASSES_ON.test(h) && !NOT_SHARED.test(h) && !KEEPS_MOBILE_OUT.test(h)
-    && (FOR_ADS.test(h) || !/\b(to|for|who|that|which|as|if|when|under|in order)\b/i.test(h.slice(to.index + to[0].length)));
+  return to && MOBILE_NUMBER.test(h) && GIVES.test(h) && !NOT_GIVEN.test(h) && !KEEPS_MOBILE_OUT.test(h)
+    && (FOR_ADS.test(h) || !FOR_THE_WORK.test(h));
 })) || null;
 
 export function notSharedLine(text) {
