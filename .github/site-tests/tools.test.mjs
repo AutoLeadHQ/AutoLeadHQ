@@ -58,6 +58,7 @@ for (const [k, want] of Object.entries({ vz: ['*71' + N, '*73'], tm: [`**61*1${N
   assert.deepEqual(await codes(p), []); await p.fill('#v', '(319) 555-0100'); assert.deepEqual(await codes(p), want);
   assert.doesNotMatch((await codes(p)).join(' '), /\*72|\*\*21/, 'never forwards every call');
   if (k === 'gv' || k === 'xv') assert.match(await p.textContent('#o'), /(both phones ring at the same time|rings your phones together).*ring along with/); else assert.match(await p.textContent('#o'), /should ring next/);
+  if (k === 'sb') assert.match(await p.textContent('#o'), /First turn on Call Forwarding No Answer in Spectrum's online voice portal/); // footnote 1 on its sheet
   await p.fill('#v', '911'); assert.deepEqual(await codes(p), []); assert.equal(await p.isVisible('#e'), true); assert.deepEqual(w.errors, []);
 });
 test('forwarding: every company in the list is tested, and Copy copies the code', async () => {
