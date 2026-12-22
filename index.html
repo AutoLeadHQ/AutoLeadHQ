@@ -372,10 +372,10 @@
         </div>
         <div class="card result">
           <div class="lbl">With these numbers, work walking out the door</div>
-          <div class="big" id="r-month">$1,516</div>
-          <div class="yr"><span id="r-jobs">4.3</span> jobs a month · <span id="r-year">$18,186</span> a year</div>
-          <div class="vs" id="r-vs">Starter is $149 a month. If the text-back saves even one of those jobs a month, it pays for itself.</div>
-          <p class="fine">Math: missed calls × 4.33 weeks × share that are new jobs × booking rate × ticket. A rough estimate, not a promise. Not every missed caller will text back.</p>
+          <div class="big" id="r-month">$1,517</div>
+          <div class="yr"><span id="r-jobs">4.3</span> jobs a month · <span id="r-year">$18,200</span> a year</div>
+          <div class="vs" id="r-vs">Starter is $149 a month. One saved job at that ticket brings in at least that much.</div>
+          <p class="fine">Math: missed calls a week × 52 ÷ 12 × share that are new jobs × booking rate × ticket. A rough estimate, not a promise. Not every missed caller will text back.</p>
         </div>
       </div>
     </div>
@@ -627,12 +627,14 @@
     function calc(e) {
       const m = +C('c-missed').value, nw = +C('c-new').value / 100, bk = +C('c-book').value / 100, tk = +C('c-ticket').value;
       C('o-missed').textContent = m; C('o-new').textContent = Math.round(nw * 100) + '%'; C('o-book').textContent = Math.round(bk * 100) + '%'; C('o-ticket').textContent = money(tk);
-      const jobs = m * 4.33 * nw * bk, month = jobs * tk;
+      const jobs = m * 52 / 12 * nw * bk, month = jobs * tk;
       C('r-month').textContent = money(month); C('r-year').textContent = money(month * 12); C('r-jobs').textContent = jobs.toFixed(1);
-      const cover = 149 / tk;
-      C('r-vs').textContent = cover < 1
-        ? 'Starter is $149 a month. If the text-back saves even one of those jobs a month, it pays for itself.'
-        : 'Starter is $149 a month, so it takes about ' + cover.toFixed(1) + ' saved jobs a month to pay for itself at that ticket.';
+      const need = Math.ceil(149 / tk);
+      C('r-vs').textContent = month < 149 ? 'Starter is $149 a month. That is more than these numbers say you lose, so you may not need it.'
+        : jobs > 20 ? 'That is about ' + Math.round(jobs) + ' more jobs a month. If that sounds high, try lower numbers.'
+        : jobs < need ? 'That is about ' + Math.round(jobs * 12) + ' jobs a year. Starter is ' + money(149 * 12) + ' a year.'
+        : need === 1 ? 'Starter is $149 a month. One saved job at that ticket brings in at least that much.'
+        : 'Starter is $149 a month. It takes ' + need + ' saved jobs at that ticket to bring in that much.';
       document.querySelectorAll('#cost input[type=range]').forEach((r) => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'));
       if (e && !calcTracked) { calcTracked = true; T('calc_use', {}); }
     }
