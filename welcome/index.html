@@ -112,23 +112,48 @@
   if (isPilot) document.getElementById('who').textContent = 'Your free pilot is on.';
   if (!sId) document.getElementById('nolink').hidden = false;
   T('onboard_view', { pilot: isPilot ? 1 : 0 });
+  // What they type stays in this browser for 7 days, except the EIN, so a closed tab doesn't cost them the form
+  const KEEP = 'alhq_shop_' + sId, boxes = [...f.elements].filter((x) => x.name), kept = {};
+  let sentBefore = false;
+  try {
+    const d = JSON.parse(localStorage.getItem(KEEP));
+    if (d && Date.now() - d.at < 7 * 864e5) boxes.forEach((x) => { if (d.v[x.name]) { x.value = d.v[x.name]; kept[x.name] = 1; } });
+    else localStorage.removeItem(KEEP);
+  } catch {}
+  if (Object.keys(kept).length) msg.textContent = 'We kept what you typed on this device, except the EIN. Press Save when you are done.';
+  const keep = (e) => {
+    if (e && e.target.name) kept[e.target.name] = 1;
+    if (!sId) return;
+    try { localStorage.setItem(KEEP, JSON.stringify({ at: Date.now(), v: Object.fromEntries(boxes.filter((x) => x.name !== 'ein').map((x) => [x.name, x.value])) })); } catch {}
+  };
+  f.addEventListener('input', keep); f.addEventListener('change', keep);
+  addEventListener('pageshow', (e) => { if (e.persisted) { f.querySelector('button').disabled = false; msg.textContent = ''; } });
   if (sId) fetch(API + '?route=onboard_get&s=' + encodeURIComponent(sId)).then(r => r.json()).then(j => {
     if (j.error) return;
-    if (j.shop) { f.text_name.value = j.shop; document.getElementById('who').textContent = 'Welcome, ' + (j.name || j.shop) + '.' + (isPilot ? ' Your free pilot is on.' : ''); }
-    if (j.cell) f.alert_cell.value = j.cell.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3');
-    if (j.done) msg.textContent = 'We already have your details. Saving again updates them.';
+    if (j.shop) { if (!kept.text_name) f.text_name.value = j.shop; document.getElementById('who').textContent = 'Welcome, ' + (j.name || j.shop) + '.' + (isPilot ? ' Your free pilot is on.' : ''); }
+    if (j.cell && !kept.alert_cell) f.alert_cell.value = j.cell.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3');
+    if (j.done) { sentBefore = true; msg.textContent = 'We already have your details. Saving again updates them. A box you leave empty stays as you sent it before.'; }
   }).catch(() => {});
-  f.phone_provider.addEventListener('change', () => { document.getElementById('gvnote').hidden = f.phone_provider.value !== 'Google Voice'; });
+  const gv = () => { document.getElementById('gvnote').hidden = f.phone_provider.value !== 'Google Voice'; };
+  f.phone_provider.addEventListener('change', gv); gv();
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!sId) { msg.classList.add('bad'); msg.textContent = 'This page needs the link from your email. Email team@autoleadhq.com and we\'ll send it again.'; return; }
-    const b = f.querySelector('button'); b.disabled = true; msg.classList.remove('bad'); msg.textContent = 'Saving...';
+    const cell = f.alert_cell.value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+    if (cell && cell.length !== 10) { msg.classList.add('bad'); msg.textContent = 'The cell for job alerts needs 10 digits, like (319) 555-0100.'; f.alert_cell.focus(); return; }
+    const b = f.querySelector('button'); if (b.disabled) return; b.disabled = true; msg.classList.remove('bad'); msg.textContent = 'Saving...';
     const slow = setTimeout(() => { msg.textContent = 'Still saving. This is taking longer than usual...'; }, 6000);
     try {
       const body = Object.fromEntries(new FormData(f)); body.s = sId;
       const j = await send(API + '?route=onboard', body, 25000);
-      if (j.ok) { T('onboard_submit', { provider: body.phone_provider || '', ein: body.ein ? 1 : 0 }); location.href = '/thanks/'; return; }
-      msg.classList.add('bad'); msg.textContent = j.error || 'Something went wrong. Please try again.';
+      if (j.ok) { T('onboard_submit', { provider: body.phone_provider || '', ein: body.ein ? 1 : 0 }); 
+        try { localStorage.removeItem(KEEP); } catch {}
+        const need = !sentBefore && !(f.legal_name.value.trim() && f.address.value.trim());
+        location.href = '/thanks/' + (need ? '?need=legal&s=' + encodeURIComponent(sId) : ''); return;
+      }
+      if (/not found|missing sign-up/i.test(j.error)) sayDown(msg, "We couldn't match this page to your sign-up. What you typed is still here, and your payment is not affected. Please", 'email us', "and we'll fix it. Please don't put your EIN in the email.",
+        'My shop details page is not matched', ['The shop details page could not find my sign-up.', '', 'Shop: ' + f.text_name.value]);
+      else { msg.classList.add('bad'); msg.textContent = j.error || 'Something went wrong. Please try again.'; }
     } catch {
       sayDown(msg, "We couldn't save this right now. Your payment is not affected, and what you typed is still here. Leave this page open and press Save again in a few minutes. Still not working?", 'Email us', "and we'll sort it out. Please don't put your EIN in the email.",
         'My shop details form did not save', ['The shop details form was not saving.', '', 'Shop: ' + f.text_name.value]);
