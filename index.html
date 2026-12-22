@@ -758,10 +758,12 @@
         if (j.reply) { answered = true; bubble(j.reply, 'shop'); } else note(j.error || 'Demo is busy, try again in a minute.');
         if (j.done) { dMsg.disabled = true; T('demo_done', {}); }
       } catch {
-        typing.remove(); mine.remove(); T('demo_error', {});
-        if (!dMsg.value) dMsg.value = t;
+        typing.remove(); T('demo_error', {});
+        // Already typing the next text? Leave both alone, so nothing they wrote is lost.
+        const back = !dMsg.value.trim();
+        if (back) { mine.remove(); dMsg.value = t; }
         if (!answered) { started = false; shopIn.disabled = false; }
-        note("The demo isn't answering right now. This is our website, not a text your customers would get. Your message is back in the box, so try again in a few minutes. The phone at the top of this page shows a full example.");
+        note("The demo isn't answering right now. This is our website, not a text your customers would get. " + (back ? "Your message is back in the box, so try again in a few minutes." : "Your last message was not sent. Try again in a few minutes.") + " The phone at the top of this page shows a full example.");
       }
       sendBtn.disabled = false;
     });
