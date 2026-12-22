@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { start } from './lib.mjs';
 
 let site; before(async () => { site = await start(); }); after(() => site.stop());
-const PAGES = ['rings-before-voicemail', 'call-forwarding-codes', 'on-call-pay-calculator'];
+const PAGES = ['rings-before-voicemail', 'call-forwarding-codes', 'on-call-pay-calculator', 'answering-service-minutes-calculator', 'after-hours-call-sheet'];
 const read = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 const codes = (p) => p.locator('#o code').allTextContents();
 
@@ -86,4 +86,40 @@ test('on-call pay: impossible numbers get a message, not a result', async () => 
   const w = await site.phone(), p = await w.open('/on-call-pay-calculator/');
   for (const x of [{ r: -1 }, { r: 501 }, { h: 160, x: 20 }]) { await set(p, { r: 30, h: 40, x: 5, ...x }); assert.equal(await p.isVisible('#e'), true, JSON.stringify(x)); assert.equal(await p.isVisible('#a'), false); }
   await set(p, { h: 40, x: 5 }); assert.equal(await p.isVisible('#a'), true);
+});
+
+const bill = async (p) => Object.fromEntries((await p.locator('#b tr').all()).length ? await Promise.all((await p.locator('#b tr').all()).map(async (r) => { const [a, b, c] = await r.locator('td').allTextContents(); return [a, [b, c]]; })) : []);
+test("billed minutes: Moneypenny's own example, 1:05, and PATLive's rule", async () => {
+  const w = await site.phone(), p = await w.open('/answering-service-minutes-calculator/');
+  // 12 calls in 365 days is one a month, so the table shows one call.
+  await set(p, { c: Array(12).fill('1:05').join('\n'), d: 365, p: 10, m: 0, x: 1 });
+  assert.deepEqual(await bill(p), { 'By the second': ['1.1', '$11.08'], 'First minute, then 6 seconds': ['1.1', '$11.10'], '30-second steps': ['1.5', '$11.50'], 'Full minutes': ['2.0', '$12.00'] });
+  assert.equal(await text(p, 'gap'), '$0.92');
+  await set(p, { c: Array(12).fill('0:20').join(', ') }); const b = await bill(p);
+  assert.deepEqual([b['First minute, then 6 seconds'][0], b['30-second steps'][0], b['Full minutes'][0]], ['1.0', '0.5', '1.0']);
+  await set(p, { m: 5 }); assert.equal((await bill(p))['Full minutes'][1], '$10.00', 'inside the plan costs the plan'); assert.deepEqual(w.errors, []);
+});
+test('billed minutes: length formats people paste, and unclear ones are asked about', async () => {
+  const w = await site.phone(), p = await w.open('/answering-service-minutes-calculator/'); await set(p, { d: 365, m: 0, x: 1, p: 0 });
+  for (const v of ['2:10', '02:10', '0:02:10', '2m 10s', '2 min 10 sec', '130s']) { await p.fill('#c', Array(12).fill(v).join('\n')); assert.equal((await bill(p))['By the second'][1], '$2.17', v); }
+  for (const v of ['130', 'abc', '1:75', '', '0:00']) { await p.fill('#c', v); assert.equal(await p.isVisible('#e'), true, v); assert.equal(await p.isVisible('#a'), false); }
+  await p.fill('#c', '1:00'); await p.fill('#d', '0'); assert.equal(await p.isVisible('#e'), true); await p.fill('#d', ''); assert.equal(await p.isVisible('#e'), true);
+});
+test('call sheet: choices show on the sheet, stay after a reload, and Start over clears them', async () => {
+  const w = await site.phone(), p = await w.open('/after-hours-call-sheet/'), s = p.locator('#sheet');
+  for (const [k, re] of [['hvac', /CO alarm.*Smells gas/s], ['plumb', /main shutoff/], ['door', /springs or cables/]]) { await p.selectOption('#k', k); assert.match(await s.innerText(), re); }
+  await p.selectOption('#k', 'plumb'); await set(p, { s: '<b>Test</b> & Sons', w: 'Sam 319-555-0100', o: 'Plan members' }); assert.match(await s.innerText(), /<b>Test<\/b> & Sons: after-hours calls/);
+  const under = (h) => p.locator(`#sheet h4:text-is("${h}") + ul li`).allTextContents();
+  assert.ok((await under('Book for the morning')).includes('No hot water')); await p.selectOption('#q label:has-text("No hot water") select', '0');
+  assert.ok((await under('Send someone tonight')).includes('No hot water')); assert.ok(!(await under('Book for the morning')).includes('No hot water')); assert.ok((await under('Send someone tonight')).includes('Plan members'));
+  await p.reload(); assert.equal(await p.inputValue('#k'), 'plumb'); assert.ok((await under('Send someone tonight')).includes('No hot water')); assert.match(await s.innerText(), /Sam 319-555-0100/);
+  await p.click('#r'); assert.ok((await under('Book for the morning')).includes('No hot water')); assert.doesNotMatch(await s.innerText(), /Sam|Plan members/);
+  await p.evaluate(() => { localStorage.alhq_sheet = '{"k":"nope","act":5}'; }); await p.reload(); assert.equal(await p.inputValue('#k'), 'hvac'); assert.deepEqual([w.errors, w.leaks], [[], []]);
+});
+test('call sheet: only the sheet prints, on one page for every trade', async () => {
+  const w = await site.phone(), p = await w.open('/after-hours-call-sheet/');
+  await p.evaluate(() => { window.prints = 0; window.print = () => { prints++; }; }); await p.fill('#s', 'Test'); await p.press('#s', 'Enter'); assert.equal(await p.evaluate(() => prints), 0, 'Enter does not print'); await p.click('#pr'); assert.equal(await p.evaluate(() => prints), 1);
+  await set(p, { w: 'W'.repeat(80), b: 'W'.repeat(80), f: 'W'.repeat(80), o: 'W'.repeat(90) }); await p.emulateMedia({ media: 'print' });
+  for (const id of ['#t', 'h1', 'footer', '.sell']) assert.equal(await p.isVisible(id), false, id); assert.equal(await p.isVisible('#sheet'), true);
+  for (const k of ['hvac', 'plumb', 'door']) { await p.evaluate((v) => { const e = document.getElementById('k'); e.value = v; e.dispatchEvent(new Event('change')); }, k); const pdf = (await p.pdf({ format: 'Letter', margin: { top: '0.5in', bottom: '0.5in', left: '0.5in', right: '0.5in' } })).toString('latin1'); assert.equal((pdf.match(/\/Type\s*\/Page\b/g) || []).length, 1, k); }
 });
