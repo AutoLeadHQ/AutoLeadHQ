@@ -23,9 +23,10 @@ test('waiting times and refund use the numbers in the terms', () => {
     for (const m of t.matchAll(/(\d+)[ -]days?\b[^.]{0,60}refund|refund[^.]{0,60}?(\d+)[ -]days?\b/g)) assert.equal(m[1] || m[2], '30', `${p}: ${m[0]}`);
   }
 });
-test('no page sends people to a reply nobody reads, or offers a phone line', () => {
-  // alhq-twilio drops texts that come from the owner's cell. The terms still name that route; that is on the list.
-  for (const p of PAGES.filter((x) => x !== 'terms/')) assert.doesNotMatch(plain(html[p]), /repl(y|ies) to any of our texts|by email and text(?!,)/i, p || 'home');
+test('no page offers phone support, and the ways to reach us match the terms', () => {
+  // The live alhq-twilio passes an owner's text on to the team. The older copy in the outreach repo's main does not: don't judge by that one.
+  assert.match(plain(html['terms/']), /replying to any of our texts/); assert.match(plain(html['']), /Reply to any of our texts or email/); assert.match(plain(html['about/']), /reply to any of our texts/);
+  for (const p of PAGES) assert.doesNotMatch(plain(html[p]), /call us (at|on)|phone support (is|at)|give us a call/i, p || 'home');
 });
 test('titles and descriptions are there, short enough and not used twice', () => {
   const seen = new Map();
