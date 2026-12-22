@@ -269,6 +269,11 @@
     form#lead-form label { font-size: 14px; color: #c6cfd9; display: grid; gap: 6px; font-weight: 600; }
     form#lead-form .nocharge { font-size: 13px; color: #c6cfd9; margin: 0; text-align: center; }
     #form-msg { font-weight: 600; }
+    #form-msg a, .ferr button, #kept button { color: inherit; font: inherit; text-decoration: underline; background: none; border: 0; padding: 12px 4px; margin: -12px 0; cursor: pointer; }
+    #form-msg a { padding: 12px 0; }
+    .ferr { color: #ffc9c9; font-size: 14px; font-weight: 600; line-height: 1.4; }
+    .dark input[aria-invalid=true] { border-color: #ff8787; }
+    #kept { margin: 0; font-size: 14px; color: #c6cfd9; }
     #form-msg.bad, .dnote { color: #ffc9c9; }
     .dnote { font-size: 14px; line-height: 1.45; padding: 6px 4px; text-align: center; }
     .secure { display: flex; align-items: center; justify-content: center; gap: 8px; color: #8691a0; font-size: 13.5px; }
@@ -567,6 +572,7 @@
         </ol>
       </div>
       <form id="lead-form">
+        <p id="kept" hidden>We kept what you typed last time. <button type="button">Clear it</button></p>
         <div class="row">
           <label>Your name<input name="name" required autocomplete="name" /></label>
           <label>Shop name<input name="company" required autocomplete="organization" /></label>
@@ -586,7 +592,7 @@
         <label>Plan
           <select name="plan"><option value="starter">Starter: $149/mo, no setup fee</option><option value="growth">Growth: $297/mo, no setup fee</option><option value="scale">Scale: $597/mo, no setup fee</option></select>
         </label>
-        <label class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <label class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Website<input name="website" tabindex="-1" autocomplete="off" readonly data-1p-ignore data-lpignore="true" data-bwignore /></label>
         <button class="btn" type="submit">Continue to secure checkout <span class="arr">→</span></button>
         <div id="form-msg" aria-live="polite"></div>
         <p class="secure nocharge">Nothing is charged yet. Stripe shows your total first, and you only pay if you confirm there.</p>
@@ -683,7 +689,7 @@
       const stop = new AbortController(), timer = setTimeout(() => stop.abort(), ms);
       try {
         const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: stop.signal });
-        const j = await r.json();
+        const j = await r.json(); if (j) j.http = r.status;
         if (r.status >= 500 || !j || !(j.ok || j.url || j.reply || typeof j.error === 'string')) throw new Error('backend ' + r.status);
         return j;
       } finally { clearTimeout(timer); }
@@ -695,30 +701,134 @@
       a.textContent = link; el.classList.add('bad'); el.replaceChildren(before + ' ', a, ' ' + after);
     }
 
+    // What they type stays in this browser for 7 days, so a closed tab, a reload or Back never empties the form.
+    // The welcome page removes it after payment.
+    const DRAFT = 'alhq_form', PAY = 'alhq_pay', KEEP = ['name', 'company', 'phone', 'email', 'trade', 'city', 'plan'];
+    const read = (where, key, maxAge) => { try { const x = JSON.parse(window[where].getItem(key)); return x && Date.now() - x.at < maxAge ? x : null; } catch { return null; } };
+    const write = (where, key, x) => { try { x ? window[where].setItem(key, JSON.stringify(x)) : window[where].removeItem(key); } catch {} };
+    const typed = () => Object.fromEntries(KEEP.map((k) => [k, form[k].value.trim()]));
+    const btn = form.querySelector('button[type=submit]'), kept = C('kept');
+    let draft = read('localStorage', DRAFT, 7 * 864e5), busy = false, opening = 0;
+    if (!draft) write('localStorage', DRAFT, null);
+    else {
+      KEEP.forEach((k) => { if (draft.v[k] && (k === 'plan' || !form[k].value)) form[k].value = draft.v[k]; });
+      if (!form.plan.value) form.plan.value = 'starter';
+      kept.hidden = !['name', 'company', 'phone', 'email', 'city'].some((k) => draft.v[k]);
+    }
+    function keep() { draft = { at: Date.now(), first: draft ? draft.first : Date.now(), v: typed() }; write('localStorage', DRAFT, draft); }
+    form.addEventListener('input', keep); form.addEventListener('change', keep);
+    document.querySelectorAll('.pick').forEach((b) => b.addEventListener('click', keep));
+    kept.querySelector('button').addEventListener('click', () => {
+      form.reset(); draft = null; write('localStorage', DRAFT, null); write('sessionStorage', PAY, null);
+      kept.hidden = true; msg.textContent = ''; Object.keys(CHECK).forEach((k) => fieldError(k)); form.name.focus();
+    });
+
+    // Say which box is wrong and why, next to it
+    const CHECK = {
+      name: (v) => v ? '' : 'Your name goes here.',
+      company: (v) => v ? '' : "Your shop's name goes here.",
+      phone: (v) => {
+        const d = v.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+        return !d ? 'Your 10-digit cell number goes here.' : d.length < 10 ? 'That number is too short. Include the area code, like (319) 555-0100.'
+          : d.length > 10 ? 'That number is too long. Use 10 digits, no extension.' : '';
+      },
+      email: (v) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? '' : v ? 'That email is not complete. It should look like name@example.com.' : 'Your email goes here.',
+    };
+    function fieldError(k, text) {
+      const el = form[k], old = el.parentNode.querySelector('.ferr'); if (old) old.remove();
+      if (!text) { el.removeAttribute('aria-invalid'); return null; }
+      const e = document.createElement('span'); e.className = 'ferr'; e.append(text); el.after(e); el.setAttribute('aria-invalid', 'true'); return e;
+    }
+    // Common slips (gmail.con, gmial.com). Our setup steps go to this address, so ask once before going on.
+    function betterEmail(v) {
+      const [user, dom, more] = v.toLowerCase().replace(/,/g, '.').split('@'); if (!user || !dom || more !== undefined) return '';
+      const d = dom.replace(/\.+$/, '').replace(/\.(con|cmo|ocm|comm|vom|xom)$/, '.com').replace(
+        /^(?:(gmail|gmial|gamil|gmal|gnail|gmai|gmil|gmaill)|(yahoo|yaho|yhoo|yahooo)|(hotmail|hotmal|hotmial|hotmai)|(outlook|outlok|outloook)|(icloud|iclod|icoud))(\.(com|co|cm|om))?$/,
+        (all, g, y, h, o) => (g ? 'gmail' : y ? 'yahoo' : h ? 'hotmail' : o ? 'outlook' : 'icloud') + '.com');
+      return d === dom ? '' : v.split('@')[0] + '@' + d;
+    }
+    let askedAbout = '';
+    function offerEmail() {
+      const v = form.email.value.trim(), fix = betterEmail(v); if (!fix) return false;
+      const e = fieldError('email', 'Did you mean '), b = document.createElement('button');
+      b.type = 'button'; b.textContent = fix; e.append(b, '? Tap it to fix.' + (CHECK.email(v) ? '' : ' If yours is right, just continue.'));
+      b.addEventListener('click', (ev) => { ev.preventDefault(); form.email.value = fix; fieldError('email'); keep(); btn.focus(); });
+      return true;
+    }
+    Object.keys(CHECK).forEach((k) => {
+      form[k].addEventListener('input', () => fieldError(k));
+      form[k].addEventListener('change', () => { const v = form[k].value.trim(); if (k === 'email' && offerEmail()) return; if (v) fieldError(k, CHECK[k](v)); });
+    });
+    form.noValidate = true;
+
+    const mailLines = (why) => [why, '', 'Name: ' + form.name.value, 'Shop: ' + form.company.value, 'Cell: ' + form.phone.value, 'Email: ' + form.email.value, 'Plan: ' + form.plan.value, form.trade.value && 'Trade: ' + form.trade.value, form.city.value && 'City: ' + form.city.value];
+    const askByMail = (before, after) => sayDown(msg, before, 'email us your details', after, 'Sign me up for AutoLeadHQ', mailLines('The sign-up form was not working. Please send me a checkout link.'));
+    function say(text) { msg.classList.remove('bad'); msg.textContent = text; }
+    function openCheckout(url) {
+      say("Opening Stripe's secure checkout...");
+      clearTimeout(opening);
+      opening = setTimeout(() => {   // slow or blocked: never leave them with a dead button
+        const a = document.createElement('a'); a.href = url; a.textContent = 'Open it here';
+        msg.replaceChildren('Checkout not opening? ', a, '. Nothing is charged until you pay there.'); btn.disabled = busy = false;
+      }, 8000);
+      location.href = url;
+    }
+    // Back from Stripe: the same page comes back frozen, or it loads again. Either way the form must work.
+    function backFromStripe() {
+      clearTimeout(opening); btn.disabled = busy = false;
+      if (read('sessionStorage', PAY, 12 * 36e5)) say("Back already? Your details are still here. If you didn't finish on Stripe, you weren't charged. Continue when you're ready.");
+      else say('');
+    }
+    addEventListener('pageshow', (e) => { if (e.persisted) backFromStripe(); });
+    if (read('sessionStorage', PAY, 12 * 36e5)) backFromStripe();
+
     // Sign-up -> Stripe Checkout
     let formStarted = false;
     form.addEventListener('focusin', () => { if (!formStarted) { formStarted = true; T('form_start', {}); } });
     form.plan.addEventListener('change', () => T('plan_click', { plan: form.plan.value, via: 'select' }));
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = form.querySelector('button'); btn.disabled = true;
-      msg.classList.remove('bad'); msg.textContent = 'One moment...';
+      if (busy) return;
+      const wrong = Object.keys(CHECK).filter((k) => fieldError(k, CHECK[k](form[k].value.trim())));
+      if (wrong.length) {
+        say(''); if (wrong.includes('email')) offerEmail();
+        T('signup_error', { error: 'check ' + wrong.join(',') });
+        form[wrong[0]].focus({ preventScroll: true }); form[wrong[0]].parentNode.scrollIntoView({ block: 'center' }); return;
+      }
+      if (askedAbout !== form.email.value && offerEmail()) { askedAbout = form.email.value; form.email.parentNode.scrollIntoView({ block: 'center' }); return; }
+      keep();
+      // Same details again (Back, double tap, reload): reopen the checkout they already have instead of making another sign-up.
+      const now = JSON.stringify(typed()), pay = read('sessionStorage', PAY, 12 * 36e5);
+      busy = btn.disabled = true;
+      if (pay && pay.for === now) { T('checkout_redirect', { plan: form.plan.value, again: 1 }); if (window.alhq) alhq.flush(); openCheckout(pay.url); return; }
+      say('One moment...');
       const slow = setTimeout(() => { msg.textContent = 'Still working. This is taking longer than usual...'; }, 6000);
       try {
-        const body = Object.fromEntries(new FormData(form)); body.t = Math.round(performance.now()); body.ref = ref || (window.alhq && alhq.ref) || ''; body.promo = promo;
+        const body = Object.fromEntries(new FormData(form)); body.ref = ref || (window.alhq && alhq.ref) || ''; body.promo = promo;
+        body.t = Math.round(Math.max(performance.now(), Date.now() - draft.first));   // time since they started, also after a reload
         body.visitor_id = window.alhq ? alhq.vid : '';
         T('signup_submit', { plan: body.plan, trade: body.trade });
         const j = await send(API + '/alhq-onboard?route=signup', body, 25000);
-        if (j.url) { T('checkout_redirect', { plan: body.plan }); if (window.alhq) alhq.flush(); location.href = j.url; return; }
-        if (!j.ok) T('signup_error', { error: String(j.error || '').slice(0, 80) });
-        if (j.ok) { form.reset(); msg.textContent = "Thanks, you're on the list. Your secure checkout link is coming by email shortly."; }
-        else { msg.classList.add('bad'); msg.textContent = j.error || 'Something went wrong. Please try again.'; }
+        if (j.url) {
+          T('checkout_redirect', { plan: body.plan }); if (window.alhq) alhq.flush();
+          write('sessionStorage', PAY, { at: Date.now(), url: j.url, for: now });
+          clearTimeout(slow); openCheckout(j.url); return;
+        }
+        if (j.ok) {
+          askByMail("We have your details, but checkout didn't open. You haven't been charged. We'll email your checkout link to " + body.email + '. Nothing after 1 business day? Please', '.');
+          msg.classList.remove('bad');
+        } else {
+          T('signup_error', { error: String(j.error || '').slice(0, 80) });
+          if (/already have your sign-up/i.test(j.error)) askByMail("You've started this sign-up a few times in the last hour, so we paused it. You're only charged if you finished paying on Stripe. Try again in an hour, or", "and we'll finish it with you.");
+          else if (j.http === 429) askByMail(j.error + ' What you typed is still here. You can also', '.');
+          else { msg.classList.add('bad'); msg.textContent = j.error || 'Something went wrong. Please try again.'; }
+        }
       } catch {
         T('signup_error', { error: 'backend down' });
-        sayDown(msg, "Our sign-up isn't answering right now. Nothing was charged, and what you typed is still here. Try again in a few minutes, or", 'email us your details', "and we'll send your checkout link.",
-          'Sign me up for AutoLeadHQ', ['The sign-up form was not working. Please send me a checkout link.', '', 'Name: ' + form.name.value, 'Shop: ' + form.company.value, 'Cell: ' + form.phone.value, 'Email: ' + form.email.value, 'Plan: ' + form.plan.value, form.trade.value && 'Trade: ' + form.trade.value, form.city.value && 'City: ' + form.city.value]);
+        if (navigator.onLine === false) { msg.classList.add('bad'); msg.textContent = "Your phone is offline. Nothing was charged, and what you typed is saved on this phone. Try again when you have signal."; }
+        else askByMail("Our sign-up isn't answering right now. Nothing was charged, and what you typed is still here. Try again in a few minutes, or", "and we'll send your checkout link.");
       } finally { clearTimeout(slow); }
-      btn.disabled = false;
+      btn.disabled = busy = false;
     });
 
     // Live demo

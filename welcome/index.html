@@ -106,6 +106,8 @@
     a.href = 'mailto:team@autoleadhq.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.filter(Boolean).join('\n'));
     a.textContent = link; el.classList.add('bad'); el.replaceChildren(before + ' ', a, ' ' + after);
   }
+  // They paid: the sign-up form no longer needs what it kept in this browser
+  if (sId) { try { localStorage.removeItem('alhq_form'); sessionStorage.removeItem('alhq_pay'); } catch {} }
   const isPilot = new URLSearchParams(location.search).get('pilot') === '1';
   if (isPilot) document.getElementById('who').textContent = 'Your free pilot is on.';
   if (!sId) document.getElementById('nolink').hidden = false;
