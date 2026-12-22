@@ -74,8 +74,8 @@ test('price, refund and setup times match the home page and the terms', async ()
   assert.match(t, /usually a few business days, sometimes up to 2-3 weeks/); assert.match(await p.textContent('body'), /usually takes a few business days, sometimes up to 2-3 weeks/);
 });
 test('the picture for text messages is there and the size it says', () => {
-  const b = readFileSync(new URL('../../try/preview.png', import.meta.url));
-  assert.deepEqual([b.readUInt32BE(16), b.readUInt32BE(20)], [1200, 630]); assert.ok(b.length < 100000); assert.match(html, /og:image" content="https:\/\/autoleadhq\.com\/try\/preview\.png"/);
+  const b = readFileSync(new URL('../../try/preview-2.png', import.meta.url));
+  assert.deepEqual([b.readUInt32BE(16), b.readUInt32BE(20)], [1200, 630]); assert.ok(b.length < 100000); assert.match(html, /og:image" content="https:\/\/autoleadhq\.com\/try\/preview-2\.png"/);
 });
 const VIDEO = html.match(/id="watch" href="([^"]+)"/)[1];
 test('the video is not fetched until it is tapped, then plays in the page and is counted without the shop name', async () => {

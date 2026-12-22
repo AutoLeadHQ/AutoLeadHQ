@@ -17,7 +17,7 @@ test('what the page says about the service is also what the home page or the ter
     [/never quotes a price or promises an arrival time/, /never quotes prices or promises an arrival time/],
     [/it says it's the shop's text assistant/, /it says it's your shop's text assistant/],
     [/No setup fee, no contract, no per-text fees/, /No contracts, no setup fee, no hidden per-text charges/],
-    [/pays nothing until its texts are live\. If it doesn't text back a single missed caller in the 30 days after that, we refund the month/, /You pay nothing until your texts are live\. If it doesn't text back a single missed caller in the 30 days after that, we refund the month/],
+    [/pays nothing until its texts are live\. If it doesn't text back a single missed caller in the 30 days after that, we refund the month/, /You pay nothing until your texts are live\. 30-day promise: if it doesn't text back a single missed caller in the 30 days after that, we refund the month/],
     [/usually a few business days, sometimes up to 2-3 weeks/, /usually a few business days, sometimes up to 2-3 weeks/],
     [/landline can't get the text\. The owner still gets an alert/, /A landline can't receive the text\..{0,120}you still get the alert/],
     [/Google Voice, email us first/, /Google Voice is the exception:.{0,120}email us first/],
@@ -29,7 +29,7 @@ test('what the page says about the service is also what the home page or the ter
 test('prices follow the plan cards, and the 25% example is 25% of the Starter price', async () => {
   const w = await site.phone(), p = await w.open('/'), price = async (k) => (await p.locator(`.plan:has([data-plan=${k}]) .price`).textContent()).split('/')[0].trim();
   const one = await price('starter'), three = await price('growth'), page = await words(w, '/agencies/');
-  assert.ok(page.includes(`${one} a month for one phone line`)); assert.ok(page.includes(`Up to 3 lines or locations is ${three}.`));
+  assert.ok(page.includes(`${one} a month for one phone line`)); assert.ok(page.includes(`Up to 3 lines or locations is ${three} a month.`));
   assert.ok(page.includes(`$${(Number(one.slice(1)) / 4).toFixed(2)} a month for a ${one} shop`)); assert.ok(page.includes(`pay ${one} a month per shop`));
   // Never more than we take in: a share of money we received and kept, 25% only, and not on top of a resold shop.
   assert.deepEqual([...new Set(page.match(/\d+(\.\d+)?%/g))], ['25%']); assert.match(page, /25% of each monthly payment we receive/); assert.match(page, /If we refund a payment, there is no share of it/); assert.match(page, /no 25% on a shop you resell/); assert.doesNotMatch(page, /every payment|lifetime|guarantee/i);
