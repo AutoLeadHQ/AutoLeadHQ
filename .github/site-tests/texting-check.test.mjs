@@ -79,3 +79,8 @@ test('the home page links to it and the sitemap lists it', async () => {
   const p = await (await site.phone()).open('/'); await p.locator('footer a[href="/texting-approval-check/"]').click(); assert.match(await p.title(), /carriers/);
   assert.match(await (await fetch(site.base + '/sitemap.xml')).text(), /texting-approval-check/);
 });
+test('the shop details form points here in a new tab, and says what alert texts are', async () => {
+  const w = await site.phone(), p = await w.open('/welcome/?s=11111111-1111-1111-1111-111111111111');
+  assert.equal(await p.getAttribute('a[href="/texting-approval-check/"]', 'target'), '_blank'); assert.match(await p.locator('label:has([name=alert_cell])').innerText(), /frequency varies.*data rates may apply.*STOP.*HELP/);
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true); assert.deepEqual(w.errors, []);
+});
