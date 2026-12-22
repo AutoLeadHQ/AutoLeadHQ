@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" />
+<title>Add a card | AutoLeadHQ</title><link rel="icon" href="/favicon.svg" />
+<style>body{font:18px/1.5 system-ui,sans-serif;max-width:560px;margin:12vh auto;padding:0 20px;color:#16202b}a{color:#b34700}</style></head>
+<body><h1>AutoLeadHQ</h1><p id="m">Opening Stripe's secure page to add your card...</p>
+<noscript><p>Please email <a href="mailto:team@autoleadhq.com">team@autoleadhq.com</a> and we'll send you a link.</p></noscript>
+<script>
+  const s = new URLSearchParams(location.search).get('s') || '';
+  if (/^[0-9a-f-]{36}$/i.test(s)) location.replace('https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/alhq-onboard?route=card&s=' + s);
+  else document.getElementById('m').textContent = 'This link is not complete. Please open it from your email again, or email team@autoleadhq.com.';
+</script></body></html>

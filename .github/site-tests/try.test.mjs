@@ -69,8 +69,8 @@ test('fits small and large phones, with links big enough to tap', async () => {
 test('price, refund and setup times match the home page and the terms', async () => {
   const w = await site.phone(), p = await w.open('/'), t = html.replace(/<[^>]+>/g, '');
   const price = (await p.locator('.plan:has([data-plan=starter]) .price').textContent()).split('/')[0];
-  assert.deepEqual([...new Set(t.match(/\$\d+/g))], [price]);
-  assert.match(t, /If no missed caller gets a text in your first 30 days, we refund the month/); await p.goto(site.base + '/terms/'); assert.match(await p.textContent('#refund'), /first 30 days, we refund the month/);
+  assert.deepEqual([...new Set(t.match(/\$\d+/g))].sort(), ['$0', price]);
+  assert.match(t, /If no missed caller gets a text in the 30 days after that, we refund the month/); await p.goto(site.base + '/terms/'); assert.match(await p.textContent('#refund'), /first 30 days, we refund the month\. Your first 30 days start on the day of your first payment/);
   assert.match(t, /up to 3 weeks/); assert.match(await p.textContent('body'), /up to 2-3 weeks/);
 });
 test('the picture for text messages is there and the size it says', () => {
