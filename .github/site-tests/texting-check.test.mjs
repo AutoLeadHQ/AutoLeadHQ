@@ -36,6 +36,14 @@ test('sharing for ads is quoted back; an exception for mobile numbers or a clear
   assert.equal(run('We may share your information with partners for marketing.\nMobile numbers are never shared with third parties.'), undefined);
   const t = good(); t.terms.text += '\nWe may share your mobile number with third parties and affiliates.'; assert.equal(level(checkSite(t), 'terms-shared'), 'stop');
 });
+test('a line that gives mobile numbers away is caught, also next to a good one (Codex)', () => {
+  const page = (l, base = privacyPage(shop)) => checkSite({ ...good(), privacy: { url: 'oakheating.com/p', text: base + '\n' + l } }), ads = (l) => level(page(l), 'ads');
+  const both = 'We do not sell your data, but we share mobile numbers with third parties for marketing.';
+  assert.equal(shared(both), 'stop'); assert.equal(level(checkSite({ ...good(), privacy: { url: 'oakheating.com/p', text: withLine(both) } }), 'ads'), 'stop');
+  for (const l of [both, 'We may share your mobile number with third parties for marketing.', 'We share mobile numbers with affiliates.', 'We never sell your email; your phone number may be provided to our partners to offer you deals.', 'We do not sell your name and we may share your cell phone number with other companies to promote their services.']) { assert.equal(ads(l), 'stop', l); assert.equal(page(l).verdict, 'stop'); }
+  for (const l of ['We may share your phone number with third parties who process payments for us.', 'We may share your information with third parties for marketing, except mobile numbers.', 'We do not sell, rent or share your mobile number with third parties.', 'We may share your phone number with third parties to deliver our texts, but never for marketing.', 'We will not sell your mobile number and will not share it with third parties for marketing.', 'Your mobile number is shared only with third parties that send our texts.']) assert.equal(ads(l), undefined, l);
+  const t = good(); t.terms.text += '\nWe do not sell data, but your mobile number may be shared with affiliates.'; assert.equal(level(checkSite(t), 'terms-shared'), 'stop');
+});
 test('one missing thing gives exactly one complaint, with a way to fix it', () => {
   const cases = [
     ['opens', 'stop', (g) => { g.home.opened = false; }], ['opens', 'stop', (g) => { g.home.landed = 'https://other-shop.com/'; }], ['opens', 'stop', (g) => { g.home.text += ' Coming soon'; }], ['opens', 'ask', (g) => { g.home.opened = null; }],

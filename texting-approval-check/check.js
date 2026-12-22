@@ -33,18 +33,27 @@ const NOT_SHARED = /\b(no|not|never|nor|neither|cannot|\w+n't)\b[^.]{0,140}?\b(s
 const OUTSIDERS = /\b(third[- ]part(y|ies)|affiliates?|anyone|any ?one else|other (compan(y|ies)|business(es)?|organi[sz]ations?)|outside (compan|organi[sz]ation|part)\w*|external (organi[sz]ation|compan|part)\w*|lead generators?)\b/i;
 const plainNo = (s) => s.replace(/\bnot limited to\b/gi, 'including');
 
+// "We do not sell your data, but we share mobile numbers" is two statements: a "not" counts only in its own half.
+const halves = (s) => s.split(/\s*;\s*|,?\s*\b(?:but|however|although|though|yet|while|and(?= (?:we|may|will|do|can)\b))\b\s*/i);
+const MOBILE_NUMBER = /\b(mobile|cell|cellular|phone|telephone)( phone)? (numbers?|information|info|data)\b|\b(sms|text(ing)?|opt[- ]?in)( messag\w*)? (consent|opt[- ]?in|data|information)\b/i;
+const FOR_ADS = /\b(market|promot|advertis|offer|sell)/i;
+// A plain statement that mobile numbers go to others: for ads, or with no reason given ("... with affiliates."). Passing them to a payment or phone company is fine.
+export const sharesMobile = (text) => sentences(text).find((raw) => halves(plainNo(raw)).some((h) => {
+  const to = h.match(OUTSIDERS) ?? h.match(/\bpartners?\b/i);
+  return to && MOBILE_NUMBER.test(h) && PASSES_ON.test(h) && !NOT_SHARED.test(h) && !/\b(except|exclud|other than|only (with|if|when|to))/i.test(h)
+    && (FOR_ADS.test(h) || !/\b(to|for|who|that|which|as|if|when|under|in order)\b/i.test(h.slice(to.index + to[0].length)));
+})) || null;
+
 export function notSharedLine(text) {
   const all = sentences(text).map((s) => [s, plainNo(s)]);
-  const hit = all.find(([, s]) => MOBILE.test(s) && NOT_SHARED.test(s) && OUTSIDERS.test(s));
+  const hit = all.find(([raw, s]) => MOBILE.test(s) && OUTSIDERS.test(s) && halves(s).some((h) => NOT_SHARED.test(h)) && !sharesMobile(raw));
   if (!hit) return null;
   return { text: hit[0], unlessConsent: /\b(without|unless|except with|absent)\b[^.]{0,40}\b(consent|permission|agree\w*)\b/i.test(hit[1].replace(/consent (is|are|will|and)/gi, '')) };
 }
 const generalNo = (text) => sentences(text).find((s) => /\b(no|not|never|\w+n't)\b[^.]{0,80}\b(shar|sell|sold|rent|disclos|trade)/i.test(plainNo(s)) && !MOBILE.test(s)) || null;
 // "We may share your information with our partners to offer you promotions"
 export const sharesForAds = (text) => sentences(text).find((raw) => {
-  const s = plainNo(raw);
-  if (!PASSES_ON.test(s) || NOT_SHARED.test(s) || /user content/i.test(s)) return false;
-  return /\b(third[- ]part|partner|affiliate|sponsor|advertiser|other compan|group of compan)/i.test(s) && /\b(market|promot|advertis|offer you|group of compan)/i.test(s) && !/\bexcept\b[^.]*\b(mobile|text|sms|phone)/i.test(s);
+  return halves(plainNo(raw)).some((s) => PASSES_ON.test(s) && !NOT_SHARED.test(s) && !/user content/i.test(s) && /\b(third[- ]part|partner|affiliate|sponsor|advertiser|other compan|group of compan)/i.test(s) && /\b(market|promot|advertis|offer you|group of compan)/i.test(s) && !/\bexcept\b[^.]*\b(mobile|text|sms|phone)/i.test(s));
 }) || null;
 
 const FREQUENCY = [/\b(messag(e|es|ing)|msgs?|texts?|sms)( messag(e|es|ing))? frequency\b/i, /\bfrequency of (our |the |these |your )?(messag|text|sms)/i,
@@ -95,11 +104,13 @@ export function checkSite({ shop = {}, home = {}, privacy = {}, terms = {} } = {
   else add('privacy', 'ok', privacy.both ? 'There is a privacy policy (on the same page as your terms)' : 'There is a privacy page');
   if (hasP) {
     if (![shop.legal, shop.shown].some((n) => n && says(p, n))) add('privacy-name', 'stop', "The privacy page doesn't name your business", { why: 'It has to name the business that registers, not only the company that built the site.', how: `Start it with: "This policy covers ${shop.legal || name}".`, doc: err(30981) });
-    const line = notSharedLine(p), ads = sharesForAds(p), said = generalNo(p);
+    const line = notSharedLine(p), ads = sharesForAds(p), gives = sharesMobile(p), said = generalNo(p);
     if (line && !line.unlessConsent) add('not-shared', 'ok', "It says mobile numbers aren't shared", { quote: short(line.text) });
     else if (line) add('not-shared', 'fix', 'It says mobile numbers can be shared if people agree', { quote: short(line.text), why: 'Carriers want a plain no.', how: 'Take out the "without your consent" part, or use the sentence below.', doc: err(30932) });
     else add('not-shared', 'stop', "It doesn't say that mobile numbers aren't shared", { ...(said ? { quote: short(said) } : {}), why: said ? 'Your page has a general promise, but reviewers look for one that names mobile numbers and texting consent.' : 'Twilio calls this missing sentence a major reason for a no.', how: 'Add the text-message section below. It has the sentence.', doc: err(30932) });
-    if (ads && !line) add('ads', 'stop', 'It says you share information with partners or for ads', { quote: short(ads), why: 'Without an exception for mobile numbers, this reads as if you pass them on.', how: "If it isn't true, delete the sentence. If it is, add: \"This never includes mobile numbers or consent to get texts.\"", doc: err(30932) });
+    // Our own section can't make this right: the old sentence has to go
+    if (gives) add('ads', 'stop', 'It says mobile numbers go to other companies', { quote: short(gives), why: 'One sentence like this undoes a good one somewhere else on the page.', how: "Delete it, if that's not what you do. If you do share numbers for ads, expect a no until you stop.", doc: err(30932) });
+    else if (ads && !line) add('ads', 'stop', 'It says you share information with partners or for ads', { quote: short(ads), why: 'Without an exception for mobile numbers, this reads as if you pass them on.', how: "If it isn't true, delete the sentence. If it is, add: \"This never includes mobile numbers or consent to get texts.\"", doc: err(30932) });
     for (const [id, test, what, how] of [
       ['frequency', any(FREQUENCY, p), 'how often you text', 'Add: "Message frequency varies with your request."'],
       ['rates', any(RATES, p), 'that message and data rates may apply', 'Add: "Message and data rates may apply."'],
@@ -119,7 +130,7 @@ export function checkSite({ shop = {}, home = {}, privacy = {}, terms = {} } = {
     else if (!hasT) add('terms', 'ask', "We couldn't read your terms page", { how: 'Paste its text and check again.', doc: err(30882) });
     else add('terms', 'ok', terms.both ? 'There are terms (on the same page as your privacy policy)' : 'There is a terms page');
     if (hasT && !(any(RATES, t) && STOP.test(t))) add('terms-texting', 'fix', "The terms don't cover your texts", { why: 'Reviewers can ask for it: what you text about, how often, rates, STOP and HELP.', how: 'Add the text-message part of the terms below.', doc: err(30924) });
-    const mob = hasT && !terms.both && sentences(t).find((s) => MOBILE.test(s) && PASSES_ON.test(plainNo(s)) && OUTSIDERS.test(s) && !NOT_SHARED.test(plainNo(s)));
+    const mob = hasT && !terms.both && (sharesMobile(t) || sentences(t).find((s) => halves(plainNo(s)).some((h) => MOBILE.test(h) && PASSES_ON.test(h) && OUTSIDERS.test(h) && !NOT_SHARED.test(h))));
     if (mob) add('terms-shared', 'stop', 'The terms say mobile numbers can be shared', { quote: short(mob), why: 'One sentence like this undoes a good privacy page.', how: 'Delete it.', doc: err(30932) });
   }
 
