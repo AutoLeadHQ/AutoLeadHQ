@@ -47,3 +47,8 @@ test('Back from the thank-you page (frozen page): Save works', async () => {
 test('a wrong alert cell is caught before it is sent', async () => {
   const w = await site.phone({ onboard_get: known(), onboard: good }), p = await w.open(URL_); await fill(p, { ...FULL, alert_cell: '555-0100' }); await p.click(SAVE); await until(p, /10 digits/); assert.equal(w.sent.length, 0);
 });
+test('typing on while it saves: nothing is lost, and Save sends the rest', async () => {
+  const w = await site.phone({ onboard_get: known(), onboard: () => ({ ...good(), delay: 500 }) }), p = await w.open(URL_); await fill(p, { hours: '7-5' }); await p.click(SAVE);
+  await fill(p, { legal_name: FULL.legal_name, address: FULL.address }); await until(p, /changed something while it was saving/); assert.equal(await p.inputValue('[name=legal_name]'), FULL.legal_name);
+  await p.click(SAVE); await p.waitForURL('**/thanks/'); assert.equal(w.sent.at(-1).body.legal_name, FULL.legal_name);
+});

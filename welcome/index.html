@@ -147,8 +147,12 @@
       const body = Object.fromEntries(new FormData(f)); body.s = sId;
       const j = await send(API + '?route=onboard', body, 25000);
       if (j.ok) { T('onboard_submit', { provider: body.phone_provider || '', ein: body.ein ? 1 : 0 }); 
+        if (boxes.some((x) => x.value !== body[x.name])) {   // typed on while it was saving: that part isn't sent yet
+          sentBefore = sentBefore || Boolean(body.legal_name.trim() && body.address.trim());
+          msg.textContent = 'Saved, but you changed something while it was saving. Press Save again to send that too.'; b.disabled = false; return;
+        }
         try { localStorage.removeItem(KEEP); } catch {}
-        const need = !sentBefore && !(f.legal_name.value.trim() && f.address.value.trim());
+        const need = !sentBefore && !(body.legal_name.trim() && body.address.trim());
         location.href = '/thanks/' + (need ? '?need=legal&s=' + encodeURIComponent(sId) : ''); return;
       }
       if (/not found|missing sign-up/i.test(j.error)) sayDown(msg, "We couldn't match this page to your sign-up. What you typed is still here, and your payment is not affected. Please", 'email us', "and we'll fix it. Please don't put your EIN in the email.",
