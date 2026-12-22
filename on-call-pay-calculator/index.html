@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>On-Call Pay Calculator for HVAC and Plumbing Shops</title>
+<meta name="description" content="Enter the hourly rate, on-call pay and hours on calls. See the week's pay with overtime done the federal way, and what on-call costs your shop a year." />
+<link rel="canonical" href="https://autoleadhq.com/on-call-pay-calculator/" />
+<meta property="og:type" content="website" /><meta property="og:url" content="https://autoleadhq.com/on-call-pay-calculator/" /><meta property="og:site_name" content="AutoLeadHQ" />
+<meta property="og:title" content="On-Call Pay Calculator for HVAC and Plumbing Shops" /><meta property="og:description" content="Enter the hourly rate, on-call pay and hours on calls. See the week's pay with overtime done the federal way, and what on-call costs your shop a year." />
+<meta property="og:image" content="https://autoleadhq.com/og.png" /><meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#0f1318" />
+<link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin />
+<!-- No tracking script on purpose: nothing typed here leaves the page. Visits show in Search Console, clicks on /try/ by its src tag. -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "On-call pay calculator for service shops", "url": "https://autoleadhq.com/on-call-pay-calculator/", "description": "Enter the hourly rate, on-call pay and hours on calls. See the week's pay with overtime done the federal way, and what on-call costs your shop a year.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "AutoLeadHQ", "url": "https://autoleadhq.com/"}}</script>
+<style>
+body{margin:0;font-family:"Barlow","Segoe UI",system-ui,sans-serif;background:#12161c;color:#fff;padding:24px}
+@font-face{font-family:"Barlow";src:url(/fonts/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(/fonts/barlow-700.woff2) format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+header,main,footer{max-width:760px;margin:0 auto}
+main{padding:16px 0 40px}
+h1{font-size:38px;text-transform:uppercase;line-height:1.05;margin:0 0 12px}
+h2{font-size:24px;margin:36px 0 8px;color:#ff7a2f}
+h3{font-size:18px;margin:18px 0 6px}
+p,li{color:#c9d1db;font-size:17px;line-height:1.55}
+p{margin:0 0 12px}ul,ol{padding-left:22px}li{margin:0 0 6px}a{color:#ff7a2f}
+.top a{color:#fff;text-decoration:none;font-weight:700;display:inline-block;padding:13px 0}
+.muted{color:#9aa5b2;font-size:15px}
+.lead{font-size:19px;color:#e3e8ee}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid #2a313b;color:#c9d1db}
+th{color:#fff;font-size:14px}
+td b{color:#fff}
+.tool{background:#1a2029;border:1px solid #2a313b;border-radius:12px;padding:18px;margin:16px 0}
+.tool label{display:block;color:#e3e8ee;font-size:16px;margin:0 0 14px}
+.tool label small{display:block;color:#9aa5b2;font-size:14px}
+input,select,textarea{display:block;width:100%;font:inherit;font-size:16px;padding:11px 10px;min-height:46px;margin-top:5px;border-radius:8px;border:1px solid #6b7685;background:#0f1318;color:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:end}
+.out{border-top:1px solid #2a313b;padding-top:14px;overflow-wrap:anywhere}
+.out .big{color:#fff;font-size:18px}.out .big b{color:#ff7a2f;font-size:28px}
+.bad{color:#ffb4a2}
+.code{display:flex;align-items:center;gap:10px;background:#0f1318;border:1px solid #3a4350;border-radius:8px;padding:6px 6px 6px 12px;margin:6px 0 12px}
+.code code{flex:1;font:700 18px/1.3 ui-monospace,Menlo,Consolas,monospace;color:#fff;overflow-wrap:anywhere}
+button{font:inherit;font-weight:700;font-size:16px;background:#ff7a2f;color:#12161c;border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer}
+button.q{background:transparent;color:#fff;border:1px solid #6b7685}
+code{color:#fff;white-space:nowrap}.code code{white-space:normal}
+.sell{border-left:3px solid #ff7a2f;padding:2px 0 2px 14px;margin:36px 0 0}.sell p{margin:0}.sell a{display:inline-block;padding:11px 0}
+footer{border-top:1px solid #2a313b;padding:16px 0;align-items:center;color:#9aa5b2;font-size:14px;display:flex;flex-wrap:wrap;gap:0 14px}footer a{color:#c9d1db;display:inline-block;padding:14px 0;min-width:44px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}[hidden]{display:none!important}
+@media(max-width:520px){body{padding:16px 20px}h1{font-size:30px}.row{grid-template-columns:1fr}.stack thead{display:none}.stack tr{display:block;border-bottom:1px solid #2a313b;padding:10px 0}.stack td{display:block;border:0;padding:3px 0}.stack td[data-l]::before{content:attr(data-l) ": ";color:#fff;font-weight:700}}
+#a td:last-child{color:#fff;font-weight:700;text-align:right;white-space:nowrap}
+</style></head>
+<body><header class="top"><a href="/">AutoLeadHQ</a></header><main>
+<h1>On-call pay calculator for service shops</h1>
+<p class="lead">You pay a tech extra to carry the phone. Under federal rules that money also raises their overtime rate, which is easy to miss. This works out one on-call week.</p>
+<noscript><p class="bad">This tool needs JavaScript. The worked example below shows the same math.</p></noscript>
+<form class="tool" id="t" autocomplete="off">
+<div class="row">
+<label>Hourly rate ($)<input id="r" type="number" inputmode="decimal" min="0" max="500" step="any" value="30" /></label>
+<label>Regular hours worked that week<input id="h" type="number" inputmode="decimal" min="0" max="168" step="any" value="40" /></label>
+<label>On-call pay for the week ($) <small>Flat amount for carrying the phone</small><input id="w" type="number" inputmode="decimal" min="0" max="10000" step="any" value="100" /></label>
+<label>Extra hours worked on calls <small>Include drive time you count as work</small><input id="x" type="number" inputmode="decimal" min="0" max="128" step="any" value="5" /></label>
+<label>Calls gone out on<input id="k" type="number" inputmode="numeric" min="0" max="100" step="1" value="0" /></label>
+<label>Flat bonus per call ($) <small>Leave 0 if you don't pay one</small><input id="b" type="number" inputmode="decimal" min="0" max="5000" step="any" value="0" /></label>
+</div>
+<div class="out" aria-live="polite"><p class="bad" id="e" hidden></p><div id="a"><p class="big">Pay for the week: <b id="tot"></b></p>
+<table><tbody><tr><td>All hours at the hourly rate</td><td id="base"></td></tr><tr><td>On-call pay and call bonuses</td><td id="flat"></td></tr><tr><td>Regular rate, with that pay counted in</td><td id="reg"></td></tr><tr><td>Overtime extra: half the regular rate, <span id="oh"></span> hours</td><td id="ot"></td></tr></tbody></table>
+<p id="miss"></p><p id="yr"></p></div></div>
+</form>
+<p class="muted">The starting numbers are only an example, not a going rate. Before payroll taxes.</p>
+<h2>The four rules behind it</h2>
+<ol>
+<li><b>On-call pay counts toward overtime.</b> Federal rules say it "must therefore be included in the employee's regular rate" (<a href="https://www.law.cornell.edu/cfr/text/29/778.223" rel="nofollow noopener" target="_blank">29 CFR 778.223</a>).</li>
+<li><b>Waiting at home usually isn't work time.</b> A tech who only has to be reachable isn't working while on call. One who has to stay at the shop, or so close they can't use the time for themselves, is (<a href="https://www.law.cornell.edu/cfr/text/29/785.17" rel="nofollow noopener" target="_blank">29 CFR 785.17</a>). If that is your tech, the waiting hours are hours worked and belong in the hours boxes.</li>
+<li><b>A long drive to a night emergency is work time.</b> That covers a tech called back out after going home, who travels a substantial distance to a customer (<a href="https://www.law.cornell.edu/cfr/text/29/785.36" rel="nofollow noopener" target="_blank">29 CFR 785.36</a>). The rule doesn't say how far is substantial.</li>
+<li><b>A flat amount is not overtime pay.</b> Paying a set sum for a night or Sunday call doesn't replace overtime, even when it's generous (<a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay" rel="nofollow noopener" target="_blank">Labor Department Fact Sheet 23</a>).</li>
+</ol>
+<h2>The government's own example</h2>
+<p>A worker earns $12 an hour, works 46 hours and gets a $46 bonus. The bonus lifts the regular rate to $13 an hour, and the week pays $637 (<a href="https://www.law.cornell.edu/cfr/text/29/778.110" rel="nofollow noopener" target="_blank">29 CFR 778.110</a>). Put those numbers in above, with 40 regular hours, 6 extra and $46 on-call pay, and you get the same $637.</p>
+<p><button type="button" class="q" id="ex">Try that example</button></p>
+<h2>When not to use this</h2>
+<ul>
+<li><b>You already pay time and a half for hours on calls.</b> Some of that may count toward the overtime you owe, and this doesn't handle it.</li>
+<li><b>Your state has its own rules.</b> This is federal overtime after 40 hours a week. Some states ask for more, such as overtime by the day. Check with your state labor office.</li>
+<li><b>The tech is on salary, commission or flat rate.</b> The math starts from different numbers.</li>
+</ul>
+<p class="muted">Rules read December 22, 2026. This is a calculator, not legal or payroll advice. Ask your payroll company before you change what you pay.</p>
+<p class="muted">Also free: <a href="/rings-before-voicemail/">Ring longer before voicemail</a> · <a href="/call-forwarding-codes/">Codes to forward missed calls</a></p>
+<div class="sell"><p>We sell missed-call text-back: when your shop can't pick up, the caller gets a text and their answer goes to your phone, for $149 a month. <a href="/try/?src=tool-oncall-pay">See what your caller would get</a></p></div>
+</main><footer><span>© 2026 AutoLeadHQ · 223 South Market Street, Solon, IA 52333</span><a href="/">Home</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:team@autoleadhq.com">team@autoleadhq.com</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},M=function(n){return'$'+(Math.round((n+1e-9)*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+function pay(r,h,flat){var ot=Math.max(0,h-40),reg=h?(r*h+flat)/h:0;return{base:r*h,flat:flat,reg:reg,oh:ot,ot:ot*reg/2,tot:r*h+flat+ot*reg/2}}
+window.onCallPay=pay;
+function show(){var bad='',g=function(i){var e=$(i),n=+e.value;if(!bad&&(e.validity.badInput||!isFinite(n)||n<0||n>+e.max))bad=e.parentNode.firstChild.textContent.trim()+' must be between 0 and '+(+e.max).toLocaleString('en-US')+'.';return n},r=g('r'),h=g('h'),w=g('w'),x=g('x'),k=g('k'),b=g('b');
+if(!bad&&h+x>168)bad='A week has 168 hours. Check the two hours boxes.';
+$('e').hidden=!bad;$('e').textContent=bad;$('a').hidden=!!bad;if(bad)return;
+var p=pay(r,h+x,w+k*b),no=pay(r,h,0),short=p.oh*(p.reg-r)/2,add=p.tot-no.tot;
+$('tot').textContent=M(p.tot);$('base').textContent=M(p.base);$('flat').textContent=M(p.flat);$('reg').textContent=h+x?M(p.reg)+' an hour':'No hours';$('oh').textContent=+p.oh.toFixed(2);$('ot').textContent=M(p.ot);
+$('miss').textContent=short>=.005?'If you figured overtime on the hourly rate alone, the check would be '+M(short)+' short.':p.oh?'':'No overtime this week, so on-call pay adds nothing to the overtime rate.';
+$('yr').textContent='Being on call added '+M(add)+' to this week. If every week looked like this, that is '+M(add*52)+' a year for the one on-call spot, whoever has the phone.'}
+['r','h','w','x','k','b'].forEach(function(i){$(i).addEventListener('input',show)});$('t').addEventListener('submit',function(e){e.preventDefault()});
+$('ex').addEventListener('click',function(){var v={r:12,h:40,w:46,x:6,k:0,b:0};for(var i in v)$(i).value=v[i];show();$('t').scrollIntoView()});show()})();
+</script>
+</body></html>
