@@ -829,9 +829,10 @@
       phone: (v) => {
         const d = v.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
         return !d ? 'Your 10-digit cell number goes here.' : d.length < 10 ? 'That number is too short. Include the area code, like (319) 555-0100.'
-          : d.length > 10 ? 'That number is too long. Use 10 digits, no extension.' : '';
+          : d.length > 10 ? 'That number is too long. Use 10 digits, no extension.'
+          : !/^[2-9]\d\d[2-9]/.test(d) ? "That isn't a US phone number. Check the area code and the 3 digits after it." : '';   // same rule as the backend
       },
-      email: (v) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? '' : v ? 'That email is not complete. It should look like name@example.com.' : 'Your email goes here.',
+      email: (v) => /^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$/.test(v) ? '' : v ? 'That email is not complete. It should look like name@example.com.' : 'Your email goes here.',
     };
     function fieldError(k, text) {
       const el = form[k], old = el.parentNode.querySelector('.ferr'); if (old) old.remove();
