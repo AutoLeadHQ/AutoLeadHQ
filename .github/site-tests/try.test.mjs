@@ -71,7 +71,7 @@ test('price, refund and setup times match the home page and the terms', async ()
   const price = (await p.locator('.plan:has([data-plan=starter]) .price').textContent()).split('/')[0];
   assert.deepEqual([...new Set(t.match(/\$\d+/g))], [price]);
   assert.match(t, /If no missed caller gets a text in your first 30 days, we refund the month/); await p.goto(site.base + '/terms/'); assert.match(await p.textContent('#refund'), /first 30 days, we refund the month/);
-  assert.match(t, /usually a few business days, sometimes up to 2-3 weeks/); assert.match(await p.textContent('body'), /usually takes a few business days, sometimes up to 2-3 weeks/);
+  assert.match(t, /sometimes in a few business days, but plan on up to 2-3 weeks/); assert.match(await p.textContent('body'), /can take a few business days, but plan on up to 2-3 weeks/);
 });
 test('the picture for text messages is there and the size it says', () => {
   const b = readFileSync(new URL('../../try/preview.png', import.meta.url));

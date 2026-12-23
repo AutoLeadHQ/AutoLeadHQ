@@ -18,7 +18,7 @@ test('what the page says about the service is also what the home page or the ter
     [/it says it's the shop's text assistant/, /it says it's your shop's text assistant/],
     [/No setup fee, no contract, no per-text fees/, /No contracts, no setup fee, no hidden per-text charges/],
     [/doesn't text back a single missed caller in the first 30 days, we refund the month/, /doesn't text back a single missed caller in your first 30 days, we refund the month/],
-    [/usually a few business days, sometimes up to 2-3 weeks/, /usually a few business days, sometimes up to 2-3 weeks/],
+    [/sometimes in a few business days, but plan on up to 2-3 weeks/, /sometimes in a few business days, but plan on up to 2-3 weeks/],
     [/landline can't get the text\. The owner still gets an alert/, /A landline can't receive the text\..{0,120}you still get the alert/],
     [/Google Voice, email us first/, /Google Voice is the exception:.{0,120}email us first/],
     [/not an emergency service/, /not an emergency service/],
