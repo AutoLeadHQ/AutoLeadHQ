@@ -33,6 +33,13 @@ test('the demo shows the next step after a real answer, not before and not when 
   w.api.webdemo = () => ({ body: { reply: 'What is the address?' } }); await send('What is the address'); assert.equal(await p.isVisible('#after-demo'), true);
   await p.click('#after-demo a'); assert.equal(await p.evaluate(() => location.hash), '#pricing');
 });
+test('one tap on an example sends it, and a tap while the answer is on its way sends nothing', async () => {
+  const w = await site.phone({ webdemo: () => ({ body: { reply: 'What is the address?' }, delay: 400 }) }), p = await w.open('/#demo');
+  await p.evaluate(() => { const b = document.querySelectorAll('[data-try]'); b[0].click(); b[1].click(); });
+  await p.waitForSelector('#after-demo:not([hidden])'); const t = await p.textContent('#d-log');
+  assert.match(t, /Furnace stopped working/); assert.doesNotMatch(t, /Water heater/); assert.equal(await p.inputValue('#d-msg'), '');
+  assert.equal(w.sent.filter((x) => x.route === 'webdemo').length, 1); assert.deepEqual(w.errors, []);
+});
 test('the total, the first charge and how to cancel stand in one place, and every page that sells links to it', async () => {
   const w = await site.phone(), p = await w.open('/#what-you-pay'), t = (await p.textContent('#what-you-pay')).replace(/\s+/g, ' ');
   for (const re of [/\$149 a month for Starter, \$297 for Growth, \$597 for Scale/, /First charge\s*The day you sign up/, /How to cancel\s*On your billing page/, /up to 2-3 weeks/, /first 30 days, we refund the month/]) assert.match(t, re);
