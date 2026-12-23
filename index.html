@@ -182,6 +182,9 @@
     /* Demo */
     .demo-grid { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: start; }
     @media (min-width: 900px) { .demo-grid { grid-template-columns: .9fr 1.1fr; gap: 48px; } }
+    #demo .demo-what { font-size: 17px; line-height: 1.45; margin-bottom: 14px; }
+    #demo .demo-what b { color: #fff; }
+    #demo .demo-how { font-size: 17px; line-height: 1.45; margin-bottom: 12px; }
     .tries { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
     .tries button { width: 100%; text-align: left; font: inherit; font-size: 16px; background: var(--ink-2); border: 1px solid var(--edge); color: #e6ebf0; border-radius: 12px; padding: 12px 14px; cursor: pointer; }
     .tries button:hover { border-color: var(--flame); }
@@ -478,13 +481,14 @@
       <div>
         <span class="kicker">Live demo · no sign-up</span>
         <h2>Text it like a customer</h2>
-        <p class="sub">Pretend you just called your shop and nobody picked up. This is the real system answering for your shop. Type your shop's name if you like, then tap a line below to send it, or write your own.</p>
-        <p class="sub" style="margin:-24px 0 14px"><a href="/missed-call-check/?src=demo" style="display:inline-block;padding:10px 0">Not sure you miss enough calls? Count last week's first</a></p>
+        <p class="sub demo-what"><b>When nobody can pick up, AutoLeadHQ texts the caller back from your shop and sends the job to your cell.</b> $149 a month, no setup fee. We set it up. Texts start when the phone carriers approve your shop: usually a few business days, sometimes up to 2-3 weeks.</p>
+        <p class="sub demo-how">Try it now: tap a line as if you were the caller. The real system answers.</p>
         <ul class="tries" aria-label="Tap one to send it">
           <li><button type="button" data-try="Furnace stopped working, house is getting cold">"Furnace stopped working, house is getting cold"</button></li>
           <li><button type="button" data-try="Water heater is leaking all over the basement">"Water heater is leaking all over the basement"</button></li>
           <li><button type="button" data-try="Is this a real person?">"Is this a real person?"</button></li>
         </ul>
+        <p class="sub" style="margin:6px 0 0"><a href="/missed-call-check/?src=demo" style="display:inline-block;padding:10px 0">Not sure you miss enough calls? Count last week's first</a></p>
       </div>
       <div class="demo">
         <label class="dl">Your shop's name<input id="d-shop" placeholder="e.g. Smith Heating &amp; Air" maxlength="60" /></label>
