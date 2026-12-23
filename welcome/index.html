@@ -150,6 +150,7 @@
     if (!sId) { msg.classList.add('bad'); msg.textContent = 'This page needs the link from your email. Email team@autoleadhq.com and we\'ll send it again.'; return; }
     const cell = f.alert_cell.value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
     if (cell && cell.length !== 10) { msg.classList.add('bad'); msg.textContent = 'The cell for job alerts needs 10 digits, like (319) 555-0100.'; f.alert_cell.focus(); return; }
+    if (cell && !/^[2-9]\d\d[2-9]/.test(cell)) { msg.classList.add('bad'); msg.textContent = "The cell for job alerts isn't a US phone number. Check the area code and the 3 digits after it."; f.alert_cell.focus(); return; }
     const b = f.querySelector('button'); if (b.disabled) return; b.disabled = true; msg.classList.remove('bad'); msg.textContent = 'Saving...';
     const slow = setTimeout(() => { msg.textContent = 'Still saving. This is taking longer than usual...'; }, 6000);
     try {
