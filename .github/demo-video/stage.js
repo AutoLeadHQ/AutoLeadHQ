@@ -50,6 +50,8 @@ const cap = (k, o) => { const c = o.poster ? POSTER[V] : (o.short && CAPSHORT[k]
 const story = (k, o, vis) => `<div class="tag"><span>${T.tag.replace('-', '&#8209;').replace('. ', F === '169' ? '.<br>' : '. ')}</span></div>${cap(k, o)}<div class="vis">${vis}</div>`;
 const mine = `<div class="m us" data-it>${esc(T.text[0])}<span class="hl">${esc(T.text[1])}</span>${esc(T.text[2])}</div>`;
 // Every item: seconds after the scene starts. 0 = there from its first frame.
+// 'ask' is the start from release day on: $0 at sign-up, first charge the day the texts go live.
+const PAY = V === 'ask' ? '<p>You pay $0 at sign-up. Your first month starts the day your texts go live.</p>' : '<p>Your paid month starts the day you sign up.</p>';
 const SC = {
   house: { html: (o) => story('house', o, HOUSE), at: [] },
   ring: { html: (o) => story('ring', o, `<div class="phone" data-buzz><div><div class="l">Incoming call</div><div class="n">${T.num}</div></div><div class="dots" data-dots>${icon('#c62828', 135)}${icon('#1f8a4c', 0)}</div><div class="miss" data-miss>Missed call</div></div>`), at: [] },
@@ -59,8 +61,8 @@ const SC = {
   owner: { html: (o) => story('owner', o, `<div class="panel owner">${head('Your phone')}<div class="roll">${(o.short ? [] : [T.alert[V]]).concat([`Text from ${T.num}: ${T.chat[0][1]}`, `Text from ${T.num}: ${T.chat[2][1]}`]).map((t) => `<div class="al" data-it>${nb(t).replace(/^Text from .*?<\/span>:/, (m) => `<em>${m}</em><br>`)}</div>`).join('')}</div></div>`), at: (d, o) => o.short ? [.1, d * .4] : [.2, d * .34, d * .62] },
   back: { html: (o) => story('back', o, BACK), at: [] },
   price: { html: () => `<div class="end"><div class="pr">${T.price}<small>a month</small></div><p>No setup fee. No contract.</p><div class="rule"></div><p>If no missed caller gets a text in your first 30 days, <span class="o">we refund the month.</span></p></div>`, at: [] },
-  card: { html: () => `<div class="end"><div class="pr">${T.price}<small>a month</small></div><p>No setup fee. No contract. If no missed caller gets a text in your first 30 days, <span class="o">we refund the month.</span></p><div class="rule"></div><p>It can't text on day one. The phone companies have to approve your shop first: a few days, or up to 3 weeks.</p><p>Your paid month starts the day you sign up.</p><div class="url">${T.url}</div></div>`, at: [] },
-  wait: { html: () => `<div class="end"><div class="h">It can't text<br>on day one.</div><p>The phone companies have to approve your shop first. <span class="o">A few days, or up to 3 weeks.</span></p><div class="rule"></div><p>Your paid month starts the day you sign up.</p></div>`, at: [] },
+  card: { html: () => `<div class="end"><div class="pr">${T.price}<small>a month</small></div><p>No setup fee. No contract. If no missed caller gets a text in your first 30 days, <span class="o">we refund the month.</span></p><div class="rule"></div><p>It can't text on day one. The phone companies have to approve your shop first: a few days, or up to 3 weeks.</p>${PAY}<div class="url">${T.url}</div></div>`, at: [] },
+  wait: { html: () => `<div class="end"><div class="h">It can't text<br>on day one.</div><p>The phone companies have to approve your shop first. <span class="o">A few days, or up to 3 weeks.</span></p><div class="rule"></div>${PAY}</div>`, at: [] },
   end: { html: (o) => `<div class="end"><div class="h">${V === 'ask' ? 'Missed a call?<br><span class="o">We pick up and <span style="white-space:nowrap">offer a text.</span></span>' : 'Missed a call?<br><span class="o">We text them back.</span>'}</div>${o.short ? `<p>${T.price} a month. Texts start once the phone companies approve your shop.</p>` : "<p>See it with your shop's name:</p>"}<div class="url">${T.url}</div></div>`, at: [] },
 };
 const list = q.get('still') ? [[q.get('still'), 1, { still: 1, poster: q.get('poster'), short: q.get('still') === 'owner' }]] : CUTS[CUT][V];

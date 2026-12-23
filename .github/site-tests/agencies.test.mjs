@@ -9,7 +9,7 @@ const words = async (w, path) => { const p = await w.open(path); return (await p
 test('what the page says about the service is also what the home page or the terms say', async () => {
   const w = await site.phone(), page = await words(w, '/agencies/'), rest = await words(w, '/') + await words(w, '/terms/');
   for (const [here, there] of [
-    [/within seconds/, /A text to the caller within seconds of a missed call/],
+    [/If they say yes, they get a text/, /If they say yes or press 1, they get a text within seconds/],
     [/what's wrong, the address and a good time to call back/, /asks for the problem, address and a good callback time/],
     [/Every reply goes to the owner's cell/, /Every reply comes straight to your phone/],
     [/keeps its number/, /Your number stays the same/],
@@ -17,7 +17,7 @@ test('what the page says about the service is also what the home page or the ter
     [/never quotes a price or promises an arrival time/, /never quotes prices or promises an arrival time/],
     [/it says it's the shop's text assistant/, /it says it's your shop's text assistant/],
     [/No setup fee, no contract, no per-text fees/, /No contracts, no setup fee, no hidden per-text charges/],
-    [/doesn't text back a single missed caller in the first 30 days, we refund the month/, /doesn't text back a single missed caller in your first 30 days, we refund the month/],
+    [/pays nothing until its texts are live\. If it doesn't text back a single missed caller in the 30 days after that, we refund the month/, /You pay nothing until your texts are live\. 30-day promise: if it doesn't text back a single missed caller in the 30 days after that, we refund the month/],
     [/usually a few business days, sometimes up to 2-3 weeks/, /usually a few business days, sometimes up to 2-3 weeks/],
     [/landline can't get the text\. The owner still gets an alert/, /A landline can't receive the text\..{0,120}you still get the alert/],
     [/Google Voice, email us first/, /Google Voice is the exception:.{0,120}email us first/],

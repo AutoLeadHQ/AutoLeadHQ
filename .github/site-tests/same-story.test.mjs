@@ -13,7 +13,7 @@ let site; before(async () => { site = await start(); }); after(() => site.stop()
 
 test('a price for our plans is one of the three in the terms', () => {
   const ours = [...plain(html['terms/']).matchAll(/(?:Starter|Growth|Scale) (\$\d+)/g)].map((m) => m[1]); assert.equal(ours.length, 3);
-  for (const p of PAGES) for (const m of plain(html[p]).matchAll(/(?:Starter|Growth|Scale)(?: is|:| at)? (\$\d+)|(\$\d+)(?:\/mo\b| a month for (?:Starter|one (?:phone|business) line))/g)) assert.ok(ours.includes(m[1] || m[2]), `${p}: ${m[0]}`);
+  for (const p of PAGES) for (const m of plain(html[p]).matchAll(/(?:Starter|Growth|Scale)(?: is|:| at)? (\$\d+)|(\$\d+)(?:\/mo\b| a month for (?:Starter|one (?:phone|business) line))/g)) assert.ok(ours.includes(m[1] || m[2]) || m[1] === '$0' && /we save your card and charge nothing/.test(plain(html['terms/'])), `${p}: ${m[0]}`);
 });
 test('waiting times and refund use the numbers in the terms', () => {
   for (const p of PAGES) {

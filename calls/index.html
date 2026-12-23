@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your call list | AutoLeadHQ</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#14181f;--dim:#5a6472;--line:#d9dee5;--go:#0b5cad;--warn:#a61b1b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:620px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 10px}
+p{margin:0 0 10px}.dim{color:var(--dim);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.num{font-size:21px;font-weight:700;overflow-wrap:anywhere}
+.say{margin:10px 0;padding:10px 12px;border-left:3px solid var(--line);overflow-wrap:anywhere}
+.warn{color:var(--warn);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+a.b,button{flex:1 1 130px;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;border:1px solid var(--go);padding:8px 12px;font:inherit;font-weight:600;color:var(--go);background:none;text-decoration:none;cursor:pointer}
+a.main{background:var(--go);color:#fff}button.quiet{border-color:var(--line);color:var(--ink)}
+audio{width:100%;margin-top:8px}
+a:focus-visible,button:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1 id="shop">Your call list</h1>
+<p class="dim" id="note" role="status">Loading your calls...</p>
+<div id="open"></div>
+<div id="closed"></div>
+<p class="dim" id="foot" hidden>Anyone with this link can see this list, so don't share it.</p>
+</main>
+<script>
+(() => {
+  const FN = window.ALHQ_DAYONE || "https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/alhq-dayone";
+  const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.hash.slice(1)), key = { c: q.get("c") || "", t: q.get("t") || "" };
+  // Text from strangers (voicemails, caller numbers) only ever goes in as text, never as HTML.
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const when = (iso) => new Date(iso).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  const post = async (route, more) => {
+    const r = await fetch(`${FN}?route=${route}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...key, ...more }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "Couldn't load your calls. Please try again in a minute.");
+    return j;
+  };
+  let busy = false;
+  function card(p, shop) {
+    const d = el("article", "", "card");
+    d.append(el("div", p.number, "num"), el("div", `${when(p.last)}${p.calls > 1 ? `, called ${p.calls} times` : ""}${p.texted ? ", we texted them" : ""}`, "dim"));
+    for (const v of p.voicemails) {
+      if (v.urgent) d.append(el("p", "This may be an emergency. Call them first.", "warn"));
+      d.append(el("div", v.text ? `"${v.text}"` : "Voicemail without words. Please listen.", "say"));
+      const a = el("audio"); a.controls = true; a.preload = "none"; a.setAttribute("aria-label", `Voicemail from ${p.number}`);
+      a.src = `${FN}?${new URLSearchParams({ route: "audio", ...key, call: v.call })}`; d.append(a);
+    }
+    const row = el("div", "", "row");
+    if (p.caller) {
+      const call = el("a", "Call", "b main"); call.href = `tel:${p.caller}`;
+      const text = el("a", "Text from my phone", "b");
+      text.href = `sms:${p.caller}?&body=${encodeURIComponent(`Hi, this is ${shop}. Sorry I missed your call. What's going on, and what's the address?`)}`;
+      row.append(call, text);
+    }
+    const b = el("button", p.waiting ? "Done" : "Put back", "quiet"); b.type = "button";
+    b.onclick = async () => { b.disabled = true; try { await post("done", { key: p.key, before: p.last, done: p.waiting }); await load(); } catch (e) { $("note").textContent = e.message; b.disabled = false; } };
+    row.append(b); d.append(row); return d;
+  }
+  async function load() {
+    if (busy) return; busy = true;
+    try {
+      if (!key.c || !key.t) throw new Error("Open this page with the link in your newest AutoLeadHQ email.");
+      const j = await post("list"), urgent = (p) => p.voicemails.some((v) => v.urgent);
+      const open = j.people.filter((p) => p.waiting).sort((a, b) => urgent(b) - urgent(a)), closed = j.people.filter((p) => !p.waiting);
+      $("shop").textContent = `${j.shop}: missed calls`; $("foot").hidden = false;
+      $("note").textContent = (open.length ? `${open.length} ${open.length === 1 ? "person is" : "people are"} waiting to hear from you.` : `Nobody is waiting. New missed calls show up here by themselves.`) +
+        (j.texts_live ? "" : " We don't text your callers yet. That starts when the phone carriers approve your shop.");
+      $("open").replaceChildren(...open.map((p) => card(p, j.shop)));
+      $("closed").replaceChildren(...(closed.length ? [el("h2", `Done, last ${j.days} days`), ...closed.map((p) => card(p, j.shop))] : []));
+    } catch (e) { $("note").textContent = e.message === "Failed to fetch" ? "No connection. Please try again in a minute." : e.message; }
+    busy = false;
+  }
+  load();
+  // Refresh when they come back from the call, and every minute while open. Not while a voicemail plays.
+  const again = () => { if (!document.hidden && ![...document.querySelectorAll("audio")].some((a) => !a.paused)) load(); };
+  document.addEventListener("visibilitychange", again); setInterval(again, 60000);
+})();
+</script>
+</body>
+</html>
