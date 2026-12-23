@@ -15,7 +15,7 @@ test('with the arm the repeats are gone, the page is much shorter, and what a bu
   const a = await open(false), b = await open(true), full = await height(a.p), short = await height(b.p);
   assert.ok(short < full * 0.88, `${short} of ${full}`); assert.equal(await b.p.locator('[data-cut]:visible').count(), 0);
   assert.equal(await b.p.locator('details[data-cut]').count(), 6);
-  for (const s of ['#example', '#cost', '#setup', '#demo', '#pricing', '#lead-form', '.refund', '.timeline', 'a[href="/missed-call-options/"]', '#faq']) assert.equal(await b.p.locator(s).first().isVisible(), true, s);
+  for (const s of ['#example', '#cost', '#setup', '#demo', '#pricing', '#lead-form', '#what-you-pay', 'a[href="/missed-call-options/"]', '#faq']) assert.equal(await b.p.locator(s).first().isVisible(), true, s);
   const t = await b.p.innerText('body'); for (const re of [/\$149/, /we refund the month/, /up to 2-3 weeks/, /no customer reviews/, /Many of our answers are written by an AI assistant/, /Google Voice is|cancel/i]) assert.match(t, re);
   assert.equal(await b.p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true); assert.deepEqual(b.w.errors, []);
 });
