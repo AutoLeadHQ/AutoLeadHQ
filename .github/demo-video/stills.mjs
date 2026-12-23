@@ -1,6 +1,6 @@
 // node stills.mjs <out dir>   Poster frames and the three still pictures.
 import { mkdirSync } from 'node:fs'; import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url'; import { join } from 'node:path';
-const { chromium } = createRequire('/opt/node22/lib/node_modules/')('playwright'); const out = process.argv[2]; mkdirSync(out, { recursive: true });
+const { chromium } = createRequire(join(import.meta.dirname, '../site-tests/'))('playwright'); const out = process.argv[2]; mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: ['--allow-file-access-from-files'] }), Z = { 916: [1080, 1920, '9x16'], 11: [1080, 1080, '1x1'], 169: [1920, 1080, '16x9'], 45: [1080, 1350, '4x5'] };
 async function shot(f, qs, name) { const [w, h] = Z[f], p = await b.newPage({ viewport: { width: w, height: h } }); await p.goto(pathToFileURL(join(import.meta.dirname, 'index.html')) + `?f=${f}&${qs}`); await p.evaluate(() => Promise.all(['600 20px B', '700 20px B', '800 20px C'].map((x) => document.fonts.load(x)))); await p.evaluate(() => seek(.9)); await p.evaluate(() => seek(.3)); await p.screenshot({ path: `${out}/${name}.jpg`, type: 'jpeg', quality: 88 }); await p.close(); }
 for (const v of ['now', 'ask']) for (const f of ['916', '11', '169']) await shot(f, `still=house&poster=1&v=${v}`, `poster-${v}-${Z[f][2]}`);
