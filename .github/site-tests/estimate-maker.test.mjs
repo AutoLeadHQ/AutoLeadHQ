@@ -97,6 +97,10 @@ test('without signal it opens in both languages and makes a PDF; the rest of the
   for (const path of [EN + '?src=x', ES]) { await p.goto(site.base + path); if (path !== ES) await p.fill('#shop', 'A'); await set(p, { d0: 'Labor', p0: '80' }); await p.click('#pdf'); await p.waitForFunction(() => out.files.length === 1); assert.equal(await p.evaluate(() => document.fonts.check('700 20px Barlow')), true); }
   await assert.rejects(p.goto(site.base + '/about/')); await w.ctx.setOffline(false); await p.goto(site.base + '/about/'); assert.equal(await p.evaluate(() => navigator.serviceWorker.controller), null); assert.deepEqual(w.leaks, []);
 });
+test('a page we take down is gone from phones that kept it', async () => {
+  const { w, p } = await open(); await p.waitForFunction(() => document.getElementById('off').textContent); site.gone.add(EN + 'index.html');
+  try { assert.equal((await p.goto(site.base + EN)).status(), 404); await p.goto(site.base + '/about/'); await w.ctx.setOffline(true); await assert.rejects(p.goto(site.base + EN)); } finally { site.gone.clear(); }
+});
 test('nothing typed leaves the phone: no request carries it, and the page refuses to call another address', async () => {
   const { w, p } = await open(); const all = []; p.on('request', (r) => all.push(r.method() + ' ' + r.url() + ' ' + (r.postData() || ''))); await basic(p); await p.click('#pdf'); await p.click('#print'); await p.reload(); await p.waitForTimeout(300);
   for (const r of all) { assert.match(r, /^GET (http:\/\/127\.0\.0\.1|blob:|data:)/); assert.doesNotMatch(decodeURIComponent(r), /Maria|3195550123|319-555|Oak St|Test Plumbing/); }

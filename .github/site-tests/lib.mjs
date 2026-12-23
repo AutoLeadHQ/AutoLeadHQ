@@ -10,13 +10,13 @@ const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', webman
 const BACKEND = /https:\/\/[a-z]+\.supabase\.co/g;
 
 export async function start() {
-  const late = [];
+  const late = [], gone = new Set(); // gone: files that answer 404, as if taken down
   const server = http.createServer((q, a) => {
     // Tracking sent while a page closes skips the browser's request hooks and lands here.
     if (q.method === 'POST' && q.url.startsWith('/__api')) { let t = ''; q.on('data', (d) => { t += d; }).on('end', () => { try { late.push(JSON.parse(t)); } catch {} a.writeHead(204); a.end(); }); return; }
     let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
     const f = join(ROOT, p);
-    if (!f.startsWith(ROOT) || !existsSync(f) || statSync(f).isDirectory()) { a.writeHead(404); return a.end(); }
+    if (gone.has(p) || !f.startsWith(ROOT) || !existsSync(f) || statSync(f).isDirectory()) { a.writeHead(404, { 'content-type': 'text/html' }); return a.end('Not found'); }
     a.writeHead(200, { 'content-type': TYPE[f.split('.').pop()] || 'text/plain' });
     const body = readFileSync(f);
     a.end(/\.(html|js)$/.test(f) ? body.toString().replace(BACKEND, `http://127.0.0.1:${server.address().port}/__api`) : body);
@@ -43,5 +43,5 @@ export async function start() {
     w.signups = () => w.sent.filter((x) => x.route === 'signup');
     return w;
   }
-  return { base, phone, late, stop: async () => { await browser.close(); server.close(); } };
+  return { base, phone, late, gone, stop: async () => { await browser.close(); server.close(); } };
 }
