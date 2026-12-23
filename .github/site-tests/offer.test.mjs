@@ -70,3 +70,13 @@ test('no page calls our price cheap', () => {
     assert.doesNotMatch(t, /affordable|bargain|inexpensive|low (price|cost)|pays for itself|(only|just) \$\d|\bcheap\b/i, d || 'home');
   }
 });
+// Links in our emails open /?r=...#demo, so this is the first screen a shop sees, never the top of the page.
+test('a shop that comes from our email reads what it does, the price and what happens next, and can tap an example, without scrolling', async () => {
+  const w = await site.phone(), p = await w.open('/?r=lead-1#demo'); await p.setViewportSize({ width: 390, height: 664 }); await p.reload(); await p.waitForTimeout(1300);
+  const t = await p.innerText('.demo-what'), b = await p.locator('.demo-what').boundingBox(), top = await p.locator('header.nav, nav, .nav').first().boundingBox(), tap = await p.locator('[data-try]').first().boundingBox();
+  assert.match(t, /asks the caller if it can text them/); assert.match(t, /\$0 until your texts are live/); assert.match(t, /usually a few business days, sometimes up to 2-3 weeks/);
+  assert.ok(b.y >= (top ? top.y + top.height : 0) && b.y + b.height < 664 && tap.y + tap.height < 664, JSON.stringify([top, b, tap]));
+  // The price is the one on the Starter plan and in the form, not a copy that can go stale.
+  const price = (await p.textContent('#due')).match(/\$[1-9]\d*/)[0]; assert.ok(t.includes(`${price} a month, no setup fee`), t);
+  assert.deepEqual(w.errors, []);
+});

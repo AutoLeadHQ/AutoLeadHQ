@@ -182,6 +182,9 @@
     /* Demo */
     .demo-grid { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: start; }
     @media (min-width: 900px) { .demo-grid { grid-template-columns: .9fr 1.1fr; gap: 48px; } }
+    #demo .demo-what { font-size: 17px; line-height: 1.45; margin-bottom: 14px; }
+    #demo .demo-what b { color: #fff; }
+    #demo .demo-how { font-size: 17px; line-height: 1.45; margin-bottom: 12px; }
     .tries { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
     .tries button { width: 100%; text-align: left; font: inherit; font-size: 16px; background: var(--ink-2); border: 1px solid var(--edge); color: #e6ebf0; border-radius: 12px; padding: 12px 14px; cursor: pointer; }
     .tries button:hover { border-color: var(--flame); }
@@ -375,7 +378,7 @@
   <main>
   <div class="band">
     <div class="wrap">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><path d="M15 3l6 6M21 3l-6 6"/></svg><span>Voicemail won't hold them. Fewer than 3% of callers sent to voicemail leave a message, <a href="https://www.invoca.com/blog/how-much-missed-sales-calls-cost-home-services-businesses" rel="nofollow noopener" target="_blank">Invoca reports</a>.</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><path d="M15 3l6 6M21 3l-6 6"/></svg><span>Voicemail is a gamble. Fewer than 3% of callers sent to voicemail leave a message, <a href="https://www.invoca.com/blog/how-much-missed-sales-calls-cost-home-services-businesses" rel="nofollow noopener" target="_blank">Invoca reports</a>. In the survey below, 42% said they leave one.</span></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Many call another shop. 82% of 1,000 US consumers said they'll call a competitor if you don't answer, in a <a href="https://www.callrail.com/blog/missed-calls-cost-businesses-more-than-ever" rel="nofollow noopener" target="_blank">2025 CallRail survey</a>.</span></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>One lost no-heat call can be a repair, a maintenance customer for years, or a new system.</div>
     </div>
@@ -439,7 +442,7 @@
     <div class="wrap">
       <span class="kicker">Run your own numbers</span>
       <h2>What are missed calls costing you?</h2>
-      <p class="sub">Move the sliders to match your shop. It's your numbers, not ours, so it's only as good as your guess.</p>
+      <p class="sub">Move the sliders to match your shop. It's your numbers, not ours, so it's only as good as your guess. <a href="/missed-call-check/?src=cost">Better: count last week's from your own phone</a>.</p>
       <div class="calc">
         <div class="card">
           <div class="field"><div class="top"><label for="c-missed">Calls you miss in a week</label><output id="o-missed">5</output></div><input type="range" id="c-missed" min="1" max="40" step="1" value="5" /></div>
@@ -478,12 +481,14 @@
       <div>
         <span class="kicker">Live demo · no sign-up</span>
         <h2>Text it like a customer</h2>
-        <p class="sub">Pretend you just called your shop and nobody picked up. This is the real system answering for your shop. Type your shop's name if you like, then tap a line below to send it, or write your own.</p>
+        <p class="sub demo-what"><b>When nobody can pick up, AutoLeadHQ asks the caller if it can text them. If they say yes, it texts them and sends the job to your cell.</b> $149 a month, no setup fee, $0 until your texts are live. We set it up. Texts start when the phone carriers approve your shop: usually a few business days, sometimes up to 2-3 weeks.</p>
+        <p class="sub demo-how">Try it now: tap a line as if you were the caller. The real system answers.</p>
         <ul class="tries" aria-label="Tap one to send it">
           <li><button type="button" data-try="Furnace stopped working, house is getting cold">"Furnace stopped working, house is getting cold"</button></li>
           <li><button type="button" data-try="Water heater is leaking all over the basement">"Water heater is leaking all over the basement"</button></li>
           <li><button type="button" data-try="Is this a real person?">"Is this a real person?"</button></li>
         </ul>
+        <p class="sub" style="margin:6px 0 0"><a href="/missed-call-check/?src=demo" style="display:inline-block;padding:10px 0">Not sure you miss enough calls? Count last week's first</a></p>
       </div>
       <div class="demo">
         <label class="dl">Your shop's name<input id="d-shop" placeholder="e.g. Smith Heating &amp; Air" maxlength="60" /></label>
@@ -495,7 +500,7 @@
             <button class="btn" type="submit">Send</button>
           </form>
         </div>
-        <div class="after-demo" id="after-demo" hidden>That's what your missed callers would get, with the job sent to your cell. $149/mo for one line, no setup fee.<a class="btn" href="#get-started" id="demo-start">Set it up for my shop <span class="arr">→</span></a><a class="more" href="#pricing">See what's included first</a></div>
+        <div class="after-demo" id="after-demo" hidden>That's what a caller who says yes to a text would get, with the job sent to your cell. $149/mo for one line, no setup fee.<a class="btn" href="#get-started" id="demo-start">Set it up for my shop <span class="arr">→</span></a><a class="more" href="#pricing">See what's included first</a><a class="more" href="/missed-call-check/?src=after-demo">Is it worth $149? Count last week's missed calls</a></div>
       </div>
     </div>
   </section>
@@ -691,7 +696,7 @@
 
   <footer>
     <div class="wrap"><span>© 2026 AutoLeadHQ · Missed-call text-back for trade contractors · 223 South Market Street, Solon, IA 52333</span><span class="flinks"><a href="/about/">About us</a> · <a href="/hvac-no-heat-calls/">No-heat calls in cold states</a> · <a href="/plumbing-companies/">Plumbers</a> · <a href="/electrical-contractors/">Electricians</a> · <a href="/garage-door-repair/">Garage door shops</a> · <a href="/commercial-hvac-service/">Commercial HVAC</a> · <a href="/roofing-companies/">Roofers</a> · <a href="/water-damage-restoration/">Water damage</a> · <a href="/chimney-sweeps/">Chimney sweeps</a> · <a href="/lawn-irrigation/">Sprinkler companies</a> · <a href="/agencies/">For agencies</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="https://billing.stripe.com/p/login/aFa8wO9wEefu0Nf4DCdQQ00">Billing and cancel</a> · <a href="mailto:team@autoleadhq.com">team@autoleadhq.com</a></span></div>
-    <div class="wrap ftools">Free tools: <a href="/estimate-maker/">estimate maker</a> (<a href="/estimate-maker/es/" lang="es">en español</a>) · <a href="/on-call-pay-calculator/">on-call pay calculator</a> · <a href="/call-forwarding-codes/">missed-call forwarding codes</a> · <a href="/rings-before-voicemail/">ring longer before voicemail</a> · <a href="/texting-approval-check/">business texting check</a> · <a href="/after-hours-call-sheet/">after-hours call sheet</a> · <a href="/answering-service-minutes-calculator/">answering service minutes calculator</a> · <a href="https://tools.ai-systems.cc/missed-call-text-back-demo/">missed-call text-back demo</a> · <a href="https://tools.ai-systems.cc/missed-call-text-back-examples/">missed-call text examples</a> · <a href="https://tools.ai-systems.cc/google-review-qr-code/">Google review link generator</a></div>
+    <div class="wrap ftools">Free tools: <a href="/missed-call-check/?src=footer">missed-call check</a> · <a href="/estimate-maker/">estimate maker</a> (<a href="/estimate-maker/es/" lang="es">en español</a>) · <a href="/on-call-pay-calculator/">on-call pay calculator</a> · <a href="/call-forwarding-codes/">missed-call forwarding codes</a> · <a href="/rings-before-voicemail/">ring longer before voicemail</a> · <a href="/texting-approval-check/">business texting check</a> · <a href="/after-hours-call-sheet/">after-hours call sheet</a> · <a href="/answering-service-minutes-calculator/">answering service minutes calculator</a> · <a href="https://tools.ai-systems.cc/missed-call-text-back-demo/">missed-call text-back demo</a> · <a href="https://tools.ai-systems.cc/missed-call-text-back-examples/">missed-call text examples</a> · <a href="https://tools.ai-systems.cc/google-review-qr-code/">Google review link generator</a></div>
   </footer>
 
   <div class="sticky" id="sticky" aria-hidden="true">

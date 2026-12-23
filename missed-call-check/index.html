@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Count last week's missed calls | AutoLeadHQ</title>
+<meta name="description" content="Your phone already knows who you missed. Count last week's callers, text back the ones nobody reached, and see what the lost jobs add up to. Free, no sign-up." />
+<!-- For people who come from our emails and our own pages, so search engines keep showing the home page. -->
+<meta name="robots" content="noindex" /><link rel="canonical" href="https://autoleadhq.com/missed-call-check/" />
+<meta property="og:type" content="website" /><meta property="og:site_name" content="AutoLeadHQ" /><meta property="og:url" content="https://autoleadhq.com/missed-call-check/" />
+<meta property="og:title" content="Count last week's missed calls" /><meta property="og:description" content="Your phone already knows who you missed. Text back the ones nobody reached. Free, no sign-up." />
+<meta property="og:image" content="https://autoleadhq.com/og.png" /><meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#0f1318" />
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#14181e;background:#f6f4ef}
+.w{width:min(600px,calc(100% - 40px));margin:0 auto}
+header{background:#0f1318;color:#fff;padding:14px 0 24px}
+.logo{display:inline-block;padding:10px 0;font-weight:800;color:#fff;text-decoration:none}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:10px 0 12px}
+header p{margin:0;color:#d5dce4}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.01em;margin:30px 0 8px}
+p{margin:0 0 12px}a{color:#a8380a}
+ul{margin:0 0 14px;padding:0 0 0 22px}li{margin:0 0 8px}
+.c{background:#fff;border:1px solid #e4dfd4;border-radius:16px;padding:16px;margin:12px 0}
+label{display:block;font-weight:600;font-size:16px;margin:0 0 14px}
+label small{display:block;font-size:14px;font-weight:400;color:#4b535e}
+input,textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 14px;font:inherit;font-weight:400;border:1px solid #8b8577;border-radius:10px;background:#fff;color:inherit}
+textarea{resize:vertical}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;font-weight:700;min-height:50px;border-radius:12px;border:1px solid #14181e;background:#fff;color:#14181e;cursor:pointer}
+button.m{border-color:#c2410c;background:#c2410c;color:#fff}
+.k{width:100%;margin-top:10px}
+#out{background:#0f1318;color:#d5dce4;border-radius:16px;padding:18px 16px;margin:12px 0}
+#out b{display:block;color:#fff;font-size:26px;line-height:1.2;margin:0 0 8px}#out p:last-child{margin:0}
+.s{font-size:15px;color:#4b535e}
+.e{font-size:15px;color:#a11212;min-height:1.5em;margin:8px 0 0}
+.t a{display:block;padding:11px 0}
+footer{background:#0f1318;color:#aab4c0;font-size:15px;padding:14px 0 24px;margin-top:30px}
+footer p{margin:0 0 6px}footer a{color:#d5dce4;display:inline-block;padding:11px 12px 11px 0}
+:focus-visible{outline:3px solid #ff7a2f;outline-offset:2px}
+</style>
+<script src="/a.js" defer></script>
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="/">AutoLeadHQ</a>
+  <h1>Who did you miss last week?</h1>
+  <p>Your phone already knows. Count them, then call or text back the ones nobody reached. Some may still need the work. A few minutes, free, no sign-up.</p>
+</div></header>
+<main class="w">
+<noscript><p style="margin-top:20px"><b>The boxes need JavaScript.</b> The steps work without it: count, call back, add up.</p></noscript>
+<form id="f">
+  <h2>1. Count</h2>
+  <p>Open the call list on the phone customers ring and look at the missed calls from the last 7 days. Skip people you know and obvious spam. For an office line, use the call log from your phone company or phone system. Voicemail alone won't show who hung up.</p>
+  <div class="c">
+    <label>Missed calls from numbers you don't know <small>Same number twice counts once</small><input id="n" inputmode="numeric" maxlength="3" autocomplete="off" /></label>
+    <label style="margin:0">How many of those have you talked to since? <small>You reached them, or they called again</small><input id="g" inputmode="numeric" maxlength="3" autocomplete="off" /></label>
+  </div>
+  <h2>2. Win one back today</h2>
+  <p>Call first. No answer? Text once, from your own phone. Nothing goes through us and you don't owe us anything.</p>
+  <div class="c">
+    <label>Your shop's name<input id="s" maxlength="60" autocomplete="organization" autocapitalize="words" /></label>
+    <label>The text <small>Change it if you like</small><textarea id="x" rows="4" maxlength="300"></textarea></label>
+    <label>The caller's number<input id="p" type="tel" autocomplete="off" maxlength="20" placeholder="(319) 555-0111" /></label>
+    <div class="r"><button type="button" id="call">Call</button><button type="button" id="text" class="m">Open the text</button></div>
+    <button type="button" id="copy" class="k">Copy the text</button>
+    <p class="e" id="e" role="status"></p>
+    <p class="s" style="margin:0">Your own messages app opens and you press send. A landline won't get a text. If somebody says stop, don't write again.</p>
+  </div>
+  <h2>3. Add it up</h2>
+  <div class="c">
+    <label>Real jobs that went to somebody else <small>Fill this in after you've called them back</small><input id="j" inputmode="numeric" maxlength="3" autocomplete="off" /></label>
+    <label style="margin:0">What your average job brings in, in dollars<input id="a" inputmode="numeric" maxlength="7" autocomplete="off" /></label>
+  </div>
+  <div id="out" aria-live="polite"></div>
+</form>
+<h2>If it's worth fixing</h2>
+<p>Try the free things first.</p>
+<div class="t">
+  <a href="/rings-before-voicemail/">Make your phone ring longer</a>
+  <a href="/call-forwarding-codes/">Send missed calls to a second person</a>
+  <a href="/missed-call-options/">Apps, answering services and us, with prices</a>
+  <a href="/try/?src=check">See the text back we sell, $149 a month</a>
+</div>
+<p>Ours asks a missed caller first and texts the ones who say yes. The texts can't start today: the phone carriers have to approve your shop first, usually a few business days, sometimes up to 2-3 weeks. Not every caller texts back.</p>
+<h2>Why count, and not guess</h2>
+<p>Because the published numbers don't agree. <a href="https://www.invoca.com/blog/how-much-missed-sales-calls-cost-home-services-businesses" rel="nofollow noopener">Invoca</a> says fewer than 3% of callers sent to voicemail leave a message. In a <a href="https://www.callrail.com/blog/missed-calls-cost-businesses-more-than-ever" rel="nofollow noopener">CallRail survey</a> of 1,000 US consumers, 42% said they leave one, and 82% said they'll call a competitor if you don't answer. Both sell call software, and so do we. Your own call list beats all three.</p>
+<p class="s">What you type stays on this phone. The counts, your shop's name and your text are kept here for 7 days so you can switch to your call list and back. A caller's number is never saved. We count that somebody used this page, not what they typed.</p>
+<button type="button" id="clear" class="k">Erase what I typed</button>
+</main>
+<footer><div class="w">
+  <p>AutoLeadHQ, 223 South Market Street, Solon, IA 52333</p>
+  <a href="/about/">Who we are</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a> <a href="mailto:team@autoleadhq.com">team@autoleadhq.com</a>
+</div></footer>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, KEY = 'alhq_check', IDS = ['n', 'g', 's', 'j', 'a'], PRICE = 149, own = false, told = false;
+  function num(i) { var v = $(i).value.replace(/[$,\s]/g, ''); return v === '' ? null : /^\d+(\.\d+)?$/.test(v) ? Math.round(+v) : NaN; }
+  function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function many(n, one, more) { return n + ' ' + (n === 1 ? one : more); }
+  function draft() { var s = $('s').value.trim(); return 'Hi, this is ' + (s || '[your shop]') + '. Sorry we missed your call. Do you still need a hand? You can answer here or call me back.'; }
+  function say(big, small) { var o = $('out'), b = document.createElement('b'), p = document.createElement('p'); b.textContent = big; p.textContent = small; o.replaceChildren(b, p); }
+  function show() {
+    var n = num('n'), g = num('g'), j = num('j'), a = num('a'), open = n - (g || 0);
+    if ([n, g, j, a].some(function (x) { return x !== null && isNaN(x); })) return say('Check the boxes', 'Numbers only, please.');
+    if (n === null) return say('Start with the count', 'Put in how many calls you missed, and this adds it up.');
+    if (g !== null && g > n) return say('Check the count', "You can't have talked to more callers than you missed.");
+    if (n === 0) return say('You missed nobody', "Nothing to fix, and you don't need us. Count a busier week before you spend money on this.");
+    if (g === null) return say(many(n, 'missed call', 'missed calls'), 'Now put in how many of those you have talked to since. Type 0 if none.');
+    if (j !== null && j > n) return say('Check the jobs', "You can't have lost more jobs than the calls you missed.");
+    if (j === null || !a) return say(open ? many(open, 'caller', 'callers') + ' never got you' : 'You got back to everybody', open ? 'Call them now, step 2. Then fill in the two boxes above.' : 'Did any of them already have somebody else? Fill in the two boxes above.');
+    if (j === 0) return say('No job lost last week', "Then there's nothing here to pay for. Keep calling back fast, and count another week to be sure.");
+    var lost = j * a, month = lost * 52 / 12, need = Math.ceil(PRICE / a);
+    say(usd(lost) + ' went somewhere else', many(j, 'job', 'jobs') + ' × ' + usd(a) + '. If every week were like that, about ' + usd(month) + ' a month in sales, before parts and wages. One week is a small sample, so count a second one. ' +
+      (month < PRICE ? "That's less than our " + usd(PRICE) + ' a month, so don\'t buy ours for this.'
+        : 'Our text back is ' + usd(PRICE) + ' a month. To bring in that much it has to save ' + many(need, 'job', 'jobs') + ' like these a month, and nobody can promise you that.'));
+  }
+  function keep() { var v = { at: Date.now() }; IDS.forEach(function (i) { v[i] = $(i).value; }); if (own) v.x = $('x').value; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  function phone() {
+    var d = $('p').value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''), ok = /^[2-9]\d\d[2-9]\d{6}$/.test(d);
+    $('e').textContent = ok ? '' : 'Put in the 10-digit number, like (319) 555-0111.'; if (!ok) $('p').focus(); return ok ? '+1' + d : '';
+  }
+  function ready() { var ok = !/\[your shop\]/.test($('x').value) && $('x').value.trim(); if (!ok) { $('e').textContent = "Put your shop's name in first."; $('s').focus(); } return ok; }
+  function used() { if (!told && window.alhq) { told = true; alhq.track('calc_use', { on: 'check' }); } }
+  try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && Date.now() - o.at < 6048e5) { IDS.forEach(function (i) { if (typeof o[i] === 'string') $(i).value = o[i]; }); if (typeof o.x === 'string') { own = true; $('x').value = o.x; } } else localStorage.removeItem(KEY); } catch (e) {}
+  if (!own) $('x').value = draft();
+  $('f').addEventListener('input', function (e) {
+    if (e.target.id === 'x') own = $('x').value.trim() !== ''; if (e.target.id === 's' && !own) $('x').value = draft();
+    if (e.target.id !== 'p') keep(); $('e').textContent = ''; used(); show();
+  });
+  $('f').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('call').addEventListener('click', function () { var t = phone(); if (t) { used(); location.href = 'tel:' + t; } });
+  $('text').addEventListener('click', function () { if (!ready()) return; var t = phone(); if (t) { used(); location.href = 'sms:' + t + '?&body=' + encodeURIComponent($('x').value.trim()); } });
+  $('copy').addEventListener('click', function () {
+    if (!ready()) return; used();
+    var done = function () { $('e').textContent = 'Copied.'; }, no = function () { $('x').focus(); $('x').select(); $('e').textContent = 'Press and hold the text to copy it.'; };
+    if (navigator.clipboard) navigator.clipboard.writeText($('x').value.trim()).then(done, no); else no();
+  });
+  $('clear').addEventListener('click', function () { IDS.concat('p').forEach(function (i) { $(i).value = ''; }); own = false; $('x').value = draft(); $('e').textContent = ''; try { localStorage.removeItem(KEY); } catch (e) {} show(); scrollTo(0, 0); });
+  show();
+})();
+</script>
+</body>
+</html>
