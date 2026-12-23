@@ -52,6 +52,27 @@ test('a wrong or missing box stops every way to send, says which one, and shows 
   await set(p, { dv: '80' }); await p.locator('details:has(#days)').evaluate((d) => { d.open = true; }); await stop({ days: '0' }, 'days', /1 to 365/); await set(p, { days: '30' }); await stop({ date: '' }, 'date', /date/); await set(p, { date: '2026-12-23', cp: '555' });
   await p.click('#sms'); assert.match(await p.textContent('#err'), /10 digits/); assert.equal(await p.isVisible('#after'), false); assert.deepEqual(await p.evaluate(() => [out.files.length, out.prints]), [0, 0]); assert.equal((await kept(p)).old.length, 0);
 });
+test('numbers that could be read two ways, slips of the finger, discounts and odd tax rates', async () => {
+  const { w, p } = await open(); await basic(p); const bad = async (x, id, re) => { await set(p, x); await p.click('#print'); assert.match(await p.textContent('#err'), re, JSON.stringify(x)); assert.equal(await p.evaluate(() => document.activeElement.id), id); };
+  await set(p, { q0: '1' }); for (const v of ['-50', '\u221250', '$-50']) await bad({ p0: v }, 'p0', /below zero.*discount/); for (const v of ['10%', '0,125', '1.234', '1,2345', '99999999.99.1']) await bad({ p0: v }, 'p0', /Check this price/);
+  await bad({ p0: '99999999', q0: '99999' }, 'p0', /Check this price/); assert.equal(await total(p), '$0.00'); await set(p, { q0: '1' });
+  // tax: 10,000.00 x 8.2375% = 823.75 (8.238% would be 823.80). 1.00 x 8.5% = 0.085 -> 0.09. 0.10 x 5% = 0.005 -> 0.01. 19.99 x 6.35% = 1.269365 -> 1.27
+  for (const [price, tax, want] of [['10000', '8.2375', '$10,823.75'], ['1', '8.5', '$1.09'], ['0.10', '5%', '$0.11'], ['19.99', '6.35', '$21.26'], ['1.234,50', '0,125', '$1,236.04'], ['100', '8,25', '$108.25'], ['0.01', '4', '$0.01'], ['100', '0', '$100.00']]) { await set(p, { p0: price, tax }); assert.equal(await total(p), want, price + ' at ' + tax); }
+  await set(p, { p0: '10000', tax: '8.2375' }); assert.match(await p.innerText('#sheet'), /Sales tax \(8\.2375%\)/); await bad({ tax: '8,125' }, 'tax', /percent/); await bad({ tax: '30.0001' }, 'tax', /percent/); await set(p, { tax: '', p0: '200' });
+  await p.selectOption('#dk', 'amt'); await bad({ dv: '50%' }, 'dv', /not a number/); await p.selectOption('#dk', 'pct'); await bad({ dv: '$50' }, 'dv', /not a number/); await set(p, { dv: '50%' }); assert.match(await p.innerText('#sheet'), /Deposit to start\s+\$100\.00/);
+  // a free line next to a paid one: shown at $0.00, and the text adds up line by line, tax too
+  await p.selectOption('#dk', 'no'); await p.click('#add'); await set(p, { d1: 'Haul away', p1: '0', tax: '7' }); assert.match(await p.textContent('#txt'), /installed: \$200\.00\n- Haul away: \$0\.00\nSales tax: \$14\.00\nTotal: \$214\.00\n/);
+  await p.locator('details:has(#no)').evaluate((d) => { d.open = true; }); await p.fill('#no', ''); assert.match(await p.textContent('#txt'), /your estimate:\n/); assert.deepEqual(w.errors, []);
+});
+test('an estimate saved by an older or cut-off copy opens with the same numbers', async () => {
+  const { w, p } = await open(); await p.evaluate(() => { localStorage.alhq_estimates = JSON.stringify({ next: 1003, old: [{ no: '1001', date: '2026-11-02', name: 'Ada', items: [{ d: 'Labor', q: '2,5', p: '1.234,50', t: 1 }], tax: '8.875', dk: 'pct', dv: '10', days: '30' }, { items: 'x' }, { no: '1002', items: [{ d: 'Permit', p: '45' }] }] }); }); await p.reload();
+  assert.deepEqual(await p.locator('#old .open').allTextContents(), ['1001 · Ada · $3,360.15', '1002 · No name · $45.00']); await p.locator('#old .open').first().click(); assert.equal(await total(p), '$3,360.15'); assert.match(await p.innerText('#sheet'), /November 2, 2026[\s\S]*\$336\.02/); assert.deepEqual(w.errors, []);
+});
+test('the longest names stay inside the paper', { skip: !hasPdf && 'no pdftotext here' }, async () => {
+  const { p } = await open(); await basic(p); await set(p, { shop: 'W'.repeat(80), cn: 'Maximiliana '.repeat(6) + 'Ng', ca: 'W'.repeat(160), d0: 'W'.repeat(300), se: 'w'.repeat(80), sl: 'W'.repeat(50), tax: '8.2375', p0: '99999999.99' }); await p.click('#pdf'); const f = await pdfPages(p);
+  const words = [...pdfText(f, ['-bbox']).matchAll(/xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)</g)]; assert.ok(words.length > 30);
+  for (const [, a, b, c, d, t] of words) assert.ok(+a >= 53 && +c <= 560 && +b >= 0 && +d <= 792, t + ' ' + [a, b, c, d]); assert.equal(words.map((x) => x[5]).join('').match(/W/g).length, 80 + 160 + 300 + 50 + 1); // the one in "Work and parts"
+});
 test('the text: right number, right words, then the one offer', async () => {
   const { w, p } = await open(EN + '?src=Joist-alt!'); await basic(p); await p.locator('details:has(#date)').evaluate((d) => { d.open = true; }); await p.fill('#date', '2026-12-23');
   await p.selectOption('#dk', 'amt'); await p.fill('#dv', '400'); assert.equal(await p.isVisible('#after'), false);

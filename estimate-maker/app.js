@@ -3,9 +3,9 @@
   var $ = function (i) { return document.getElementById(i); }, KEY = 'alhq_estimates', UI = document.documentElement.lang === 'es' ? 'es' : 'en', MAX = 30;
   // Words on the page
   var T = {
-    en: { line: 'Line', what: 'What you will do or install', qty: 'Qty', price: 'Price each', tax: 'Taxable', rm: 'Remove', rmL: 'Remove line', noShop: 'Add your shop name.', noItem: 'Add at least one line with a price.', noDesc: 'Say what this line is for.', badPrice: 'Check this price.', badQty: 'Check this quantity.', badTax: 'Tax must be a percent from 0 to 30.', badDep: 'The deposit is not a number we can use, or it is more than the total.', badDays: 'Use 1 to 365 days.', badDate: 'Pick a date.', badPhone: 'The customer number needs 10 digits. Leave it blank to pick the person in your messages.',
+    en: { line: 'Line', what: 'What you will do or install', qty: 'Qty', price: 'Price each', tax: 'Taxable', rm: 'Remove', rmL: 'Remove line', noShop: 'Add your shop name.', noItem: 'Add at least one line with a price.', noDesc: 'Say what this line is for.', badPrice: 'Check this price.', minus: 'A price cannot be below zero. For a discount, lower the price of a line and say so in the notes.', badQty: 'Check this quantity.', badTax: 'Tax must be a percent from 0 to 30.', badDep: 'The deposit is not a number we can use, or it is more than the total.', badDays: 'Use 1 to 365 days.', badDate: 'Pick a date.', badPhone: 'The customer number needs 10 digits. Leave it blank to pick the person in your messages.',
       saved: 'Saved on this phone.', full: 'This phone is not letting the page save. Send or print before you close it.', badLogo: 'That file did not open as a picture. Try a JPG or PNG.', pdfSaved: 'PDF saved in your downloads.', shareNo: 'Your phone did not share the PDF, so it was saved in your downloads.', del: 'Delete', delL: 'Delete estimate', sure: 'Tap again to delete', wipeSure: 'Tap again to erase everything', wiped: 'Everything was erased from this phone.', offline: 'Ready to work without signal.', none: 'No name' },
-    es: { line: 'Línea', what: 'Qué va a hacer o instalar', qty: 'Cant.', price: 'Precio c/u', tax: 'Con impuesto', rm: 'Quitar', rmL: 'Quitar línea', noShop: 'Ponga el nombre de su negocio.', noItem: 'Ponga al menos una línea con precio.', noDesc: 'Diga para qué es esta línea.', badPrice: 'Revise este precio.', badQty: 'Revise esta cantidad.', badTax: 'El impuesto debe ser un porcentaje de 0 a 30.', badDep: 'El depósito no es un número válido o es más que el total.', badDays: 'Use de 1 a 365 días.', badDate: 'Escoja una fecha.', badPhone: 'El número del cliente necesita 10 dígitos. Déjelo vacío para escoger a la persona en sus mensajes.',
+    es: { line: 'Línea', what: 'Qué va a hacer o instalar', qty: 'Cant.', price: 'Precio c/u', tax: 'Con impuesto', rm: 'Quitar', rmL: 'Quitar línea', noShop: 'Ponga el nombre de su negocio.', noItem: 'Ponga al menos una línea con precio.', noDesc: 'Diga para qué es esta línea.', badPrice: 'Revise este precio.', minus: 'Un precio no puede ser menos de cero. Para un descuento, baje el precio de una línea y dígalo en las notas.', badQty: 'Revise esta cantidad.', badTax: 'El impuesto debe ser un porcentaje de 0 a 30.', badDep: 'El depósito no es un número válido o es más que el total.', badDays: 'Use de 1 a 365 días.', badDate: 'Escoja una fecha.', badPhone: 'El número del cliente necesita 10 dígitos. Déjelo vacío para escoger a la persona en sus mensajes.',
       saved: 'Guardado en este teléfono.', full: 'Este teléfono no deja guardar. Mande o imprima antes de cerrar la página.', badLogo: 'Ese archivo no abrió como imagen. Pruebe con JPG o PNG.', pdfSaved: 'El PDF está en sus descargas.', shareNo: 'Su teléfono no compartió el PDF, así que quedó en sus descargas.', del: 'Borrar', delL: 'Borrar estimado', sure: 'Toque otra vez para borrar', wipeSure: 'Toque otra vez para borrar todo', wiped: 'Se borró todo de este teléfono.', offline: 'Listo para trabajar sin señal.', none: 'Sin nombre' }
   }[UI];
   // Words the customer reads
@@ -25,15 +25,16 @@
 
   // ---- Numbers. Money is whole cents and quantities are whole thousandths, so nothing drifts.
   // "1,450.50", "$1450" and "12,5" (a comma for decimals) all work. null = empty, NaN = not a number.
+  // unit: the sign that may stand with it. "10%" as dollars or "$50" as a percent is a mistake, never a number.
   // One mark with three digits after it can mean two things ("1.450" as a price, "1,125" as a quantity): ask, never guess.
-  function dec(s, places) {
-    s = String(s == null ? '' : s).replace(/[$%\s]/g, ''); if (!s) return null;
-    if (places === 3 && /^0,\d{3}$/.test(s)) s = s.replace(',', '.');
-    if (places === 3 ? /^\d+,\d{3}$/.test(s) : /^\d+\.\d{3}$/.test(s)) return NaN;
+  function dec(s, places, unit) {
+    s = String(s == null ? '' : s).replace(/\s/g, ''); if (unit) s = s.split(unit).join(''); if (!s) return null;
+    if (places > 2 && /^0,\d{3}$/.test(s)) s = s.replace(',', '.');
+    if (places > 2 ? /^\d+,\d{3}$/.test(s) : /^\d+\.\d{3}$/.test(s)) return NaN;
     if (/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(s) || /^\d+,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
     else if (/,/.test(s)) { if (!/^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(s)) return NaN; s = s.replace(/,/g, ''); }
     if (!/^(\d{1,8}(\.\d*)?|\.\d+)$/.test(s)) return NaN;
-    var p = s.split('.'), fr = ((p[1] || '') + '0000').slice(0, places + 1);
+    var p = s.split('.'), fr = ((p[1] || '') + '00000').slice(0, places + 1);
     return Math.round(((+p[0] || 0) * Math.pow(10, places + 1) + +fr) / 10);
   }
   function money(c) { return '$' + (Math.floor(c / 100)).toString().replace(/\B(?=(\d{3})+$)/g, ',') + '.' + ('0' + c % 100).slice(-2); }
@@ -42,21 +43,22 @@
     var r = { bad: [], sub: 0, taxed: 0, lines: [] };
     e.items.forEach(function (it, i) {
       if (blank(it)) { r.lines.push(null); return; }
-      var p = dec(it.p, 2), q = String(it.q).trim() === '' ? 1000 : dec(it.q, 3);
+      var p = dec(it.p, 2, '$'), q = String(it.q).trim() === '' ? 1000 : dec(it.q, 3);
       if (!it.d.trim()) r.bad.push(['d' + i, T.noDesc]);
       if (isNaN(q) || !q) { r.bad.push(['q' + i, T.badQty]); q = 0; }
-      if (p === null || isNaN(p)) { r.bad.push(['p' + i, T.badPrice]); p = 0; }
-      var a = Math.round(q * p / 1000); r.lines.push({ q: q, p: p, a: a }); r.sub += a; if (it.t) r.taxed += a;
+      if (p === null || isNaN(p)) { r.bad.push(['p' + i, /[-\u2012\u2013\u2212]/.test(it.p) ? T.minus : T.badPrice]); p = 0; }
+      var a = Math.round(q * p / 1000); if (a > 1e10) { r.bad.push(['p' + i, T.badPrice]); a = 0; } // over $100 million is a slip of the finger, and sums above it lose cents
+      r.lines.push({ q: q, p: p, a: a }); r.sub += a; if (it.t) r.taxed += a;
     });
-    var t = dec(e.tax, 3); if (isNaN(t) || t > 30000) { r.bad.push(['tax', T.badTax]); t = 0; }
-    r.rate = t || 0; r.tax = Math.round(r.taxed * r.rate / 100000); r.total = r.sub + r.tax; r.dep = 0;
+    var t = dec(e.tax, 4, '%'); if (isNaN(t) || t > 300000) { r.bad.push(['tax', T.badTax]); t = 0; } // ten-thousandths of a percent: some rates have four decimals
+    r.rate = t || 0; r.tax = Math.round(r.taxed * r.rate / 1000000); r.total = r.sub + r.tax; r.dep = 0;
     if (e.dk !== 'no') {
-      var d = dec(e.dv, 2), x = e.dk === 'pct' ? Math.round(r.total * (d || 0) / 10000) : d || 0;
+      var d = dec(e.dv, 2, e.dk === 'pct' ? '%' : '$'), x = e.dk === 'pct' ? Math.round(r.total * (d || 0) / 10000) : d || 0;
       if (d === null || isNaN(d) || x > r.total) r.bad.push(['dv', T.badDep]); else r.dep = x;
     }
     return r;
   }
-  function num(n) { return String(n / 1000); }
+  function num(n, by) { return String(n / (by || 1000)); }
   function phone(s) { var d = String(s).replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1); return d.length === 10 ? d : ''; }
   function nice(s) { var d = phone(s); return d ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : String(s).trim(); }
   function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -102,18 +104,18 @@
     if (!dated) r.bad.push(['date', T.badDate]);
     if (!/^\d{1,3}$/.test(e.days.trim()) || n < 1 || n > 365) { r.bad.push(['days', T.badDays]); n = 0; }
     var s = [];
-    if (r.tax) s.push([w.sub, money(r.sub)], [w.tax + ' (' + num(r.rate) + '%)', money(r.tax)]);
+    if (r.tax) s.push([w.sub, money(r.sub)], [w.tax + ' (' + num(r.rate, 10000) + '%)', money(r.tax)]);
     s.push([w.total, money(r.total), true]); if (r.dep) s.push([w.dep, money(r.dep)], [w.rest, money(r.total - r.dep)]);
     var sh = S.shop, items = [];
     e.items.forEach(function (it, i) { var l = r.lines[i]; if (l) items.push({ d: it.d.trim(), q: l.q === 1000 ? '' : num(l.q) + ' x ' + money(l.p), a: money(l.a) }); });
-    return { bad: r.bad, total: r.total, dep: r.dep, lang: e.lang, shop: sh.name.trim(), contact: [[sh.phone.trim() ? nice(sh.phone) : '', sh.email.trim()].filter(Boolean).join('  |  '), sh.lic.trim() ? w.lic + ' ' + sh.lic.trim() : ''].filter(Boolean),
+    return { bad: r.bad, total: r.total, tax: r.tax, dep: r.dep, lang: e.lang, shop: sh.name.trim(), contact: [[sh.phone.trim() ? nice(sh.phone) : '', sh.email.trim()].filter(Boolean).join('  |  '), sh.lic.trim() ? w.lic + ' ' + sh.lic.trim() : ''].filter(Boolean),
       title: w.est + ' ' + e.no.trim(), dates: dated ? [w.date + ': ' + day(e.date, 0, w.loc)].concat(n ? w.until + ': ' + day(e.date, n, w.loc) : []) : [], until: dated && n ? day(e.date, n, w.loc) : '', forWord: w.to,
       to: [e.name.trim(), e.addr.trim(), e.phone.trim() ? nice(e.phone) : ''].filter(Boolean), cols: w.cols, items: items, sums: s, noteWord: w.note, note: [e.note.trim(), sh.terms.trim()].filter(Boolean).join('\n'), sign: w.sign };
   }
   function message(m) {
     var w = C[m.lang], who = S.cur.name.trim().split(/\s+/)[0], l = m.items.slice(0, 4).map(function (i) { return '- ' + i.d.replace(/\s+/g, ' ') + ': ' + i.a; });
     if (m.items.length > 4) l.push('+ ' + (m.items.length - 4) + ' ' + w.more);
-    return [w.hi + (who ? ' ' + who : '') + ', ' + w.from + ' ' + m.shop + '. ' + w.yours + ' (' + S.cur.no.trim() + '):'].concat(l, w.total + ': ' + money(m.total), m.dep ? w.dep + ': ' + money(m.dep) : [], w.until + ': ' + m.until, w.ask).join('\n');
+    return [w.hi + (who ? ' ' + who : '') + ', ' + w.from + ' ' + m.shop + '. ' + w.yours + (S.cur.no.trim() ? ' (' + S.cur.no.trim() + ')' : '') + ':'].concat(l, m.tax ? w.tax + ': ' + money(m.tax) : [], w.total + ': ' + money(m.total), m.dep ? w.dep + ': ' + money(m.dep) : [], w.until + ': ' + m.until, w.ask).join('\n');
   }
 
   // ---- Drawing
