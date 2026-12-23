@@ -31,7 +31,32 @@ test('the demo shows the next step after a real answer, not before and not when 
   const send = async (re) => { await p.fill('#d-msg', 'No heat'); await p.click('#d-form button'); await p.waitForFunction((r) => new RegExp(r).test(document.getElementById('d-log').textContent), re); };
   assert.equal(await p.isVisible('#after-demo'), false); await send("isn't answering"); assert.equal(await p.isVisible('#after-demo'), false);
   w.api.webdemo = () => ({ body: { reply: 'What is the address?' } }); await send('What is the address'); assert.equal(await p.isVisible('#after-demo'), true);
-  await p.click('#after-demo a'); assert.equal(await p.evaluate(() => location.hash), '#pricing');
+  await p.click('#after-demo .more'); assert.equal(await p.evaluate(() => location.hash), '#pricing');
+  await p.click('#demo-start'); assert.equal(await p.evaluate(() => location.hash), '#get-started');
+});
+test('the shop name from the demo goes along to the form, never over a name that is already there', async () => {
+  const w = await site.phone({ webdemo: () => ({ body: { reply: 'What is the address?' } }) }), p = await w.open('/#demo');
+  const go = async () => { await p.click('[data-try]'); await p.waitForSelector('#after-demo:not([hidden])'); await p.click('#demo-start'); };
+  await p.fill('#d-shop', 'Hawkeye Heating'); await go(); assert.equal(await p.inputValue('[name=company]'), 'Hawkeye Heating');
+  await p.reload(); assert.equal(await p.inputValue('[name=company]'), 'Hawkeye Heating');
+  await p.fill('#d-shop', 'Other Name'); await go(); assert.equal(await p.inputValue('[name=company]'), 'Hawkeye Heating'); assert.deepEqual(w.errors, []);
+});
+test('the first text is the same everywhere we show it, and the one alhq-twilio sends (firstText in its index.ts)', () => {
+  const SENT = "Sorry we missed your call. What's going on, and what's the address? We'll get back to you. If anyone's in danger, call 911. Reply STOP to opt out.";
+  const home = readFileSync(new URL('index.html', ROOT), 'utf8'), tryIt = readFileSync(new URL('try/index.html', ROOT), 'utf8');
+  assert.equal(home.split(SENT).length - 1, 2); assert.equal(tryIt.split(SENT).length - 1, 1); for (const h of [home, tryIt]) assert.doesNotMatch(h, /probably on a job/);
+  const agencies = readFileSync(new URL('agencies/index.html', ROOT), 'utf8'); assert.equal(agencies.split(SENT).length - 1, 1);
+  for (const h of [home, tryIt, agencies]) assert.doesNotMatch(h, /Sorry we missed you at/);
+  // The words the demo video is made from. The video itself is made by hand from this file (.github/demo-video).
+  const story = readFileSync(new URL('.github/demo-video/story.js', ROOT), 'utf8'), said = JSON.parse(story.match(/^\s*text: (\[".*"\]),$/m)[1]).join('');
+  assert.equal(said, `Hi, this is Smith Heating. ${SENT}`);
+});
+test('one tap on an example sends it, and a tap while the answer is on its way sends nothing', async () => {
+  const w = await site.phone({ webdemo: () => ({ body: { reply: 'What is the address?' }, delay: 400 }) }), p = await w.open('/#demo');
+  await p.evaluate(() => { const b = document.querySelectorAll('[data-try]'); b[0].click(); b[1].click(); });
+  await p.waitForSelector('#after-demo:not([hidden])'); const t = await p.textContent('#d-log');
+  assert.match(t, /Furnace stopped working/); assert.doesNotMatch(t, /Water heater/); assert.equal(await p.inputValue('#d-msg'), '');
+  assert.equal(w.sent.filter((x) => x.route === 'webdemo').length, 1); assert.deepEqual(w.errors, []);
 });
 test('the total, the first charge and how to cancel stand in one place, and every page that sells links to it', async () => {
   const w = await site.phone(), p = await w.open('/#what-you-pay'), t = (await p.textContent('#what-you-pay')).replace(/\s+/g, ' ');

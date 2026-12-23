@@ -87,6 +87,7 @@ test('offline: says it is the phone', async () => {
 
 for (const [k, v, says] of [
   ['phone', '555-0100', /too short/], ['phone', '319-555-0100 x12', /too long/], ['phone', '', /10-digit/],
+  ['phone', '(119) 555-0100', /isn't a US phone number/], ['phone', '319-055-0100', /isn't a US phone number/], ['email', 'pat@example..com', /not complete/],
   ['email', 'pat@shop', /not complete/], ['email', 'pat', /not complete/], ['email', 'pat@gmail', /Did you mean pat@gmail\.com/], ['company', ' ', /shop's name/],
 ]) test(`${k} "${v}": the message is at the box, nothing is sent, fixing it works`, async () => {
   const w = await site.phone({ signup: good }), p = await w.open('/'); await fill(p, { [k]: v }); await p.click(GO);

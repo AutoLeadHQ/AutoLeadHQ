@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="[[en||es]]"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Built by .github/estimate-maker/build.mjs. Change page.html there, not this file. -->
+<!-- Nothing typed here can leave: this rule makes the browser refuse to contact any address but this site, and the page sends nothing to this site either. No visit counter on purpose. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'" />
+<title>[[Free Estimate Maker for Contractors: No Account, Text or PDF||Estimados gratis para contratistas: sin cuenta, texto o PDF]]</title>
+<meta name="description" content="[[Write an estimate on your phone and text it or send a PDF. Line items, tax, deposit and logo. No account, works without signal, in English and Spanish.||Haga un estimado en su teléfono y mándelo por texto o PDF, en inglés o español. Con impuesto, depósito y logo. Sin cuenta y funciona sin señal.]]" />
+<link rel="canonical" href="https://autoleadhq.com/estimate-maker/[[||es/]]" />
+<link rel="alternate" hreflang="en" href="https://autoleadhq.com/estimate-maker/" /><link rel="alternate" hreflang="es" href="https://autoleadhq.com/estimate-maker/es/" /><link rel="alternate" hreflang="x-default" href="https://autoleadhq.com/estimate-maker/" />
+<meta property="og:type" content="website" /><meta property="og:url" content="https://autoleadhq.com/estimate-maker/[[||es/]]" /><meta property="og:site_name" content="AutoLeadHQ" />
+<meta property="og:title" content="[[Free estimate maker for contractors||Estimados gratis para contratistas]]" /><meta property="og:description" content="[[Write it on your phone, text it or send a PDF. No account.||Hágalo en su teléfono y mándelo por texto o PDF. Sin cuenta.]]" />
+<meta property="og:image" content="https://autoleadhq.com/og.png" /><meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#12161c" />
+<meta name="apple-mobile-web-app-title" content="[[Estimates||Estimados]]" /><link rel="manifest" href="/estimate-maker/[[||es/]]app.webmanifest" />
+<link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/estimate-maker/app.css" />
+<script src="/estimate-maker/pdf.js" defer></script><script src="/estimate-maker/app.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"[[Free estimate maker for contractors||Estimados gratis para contratistas]]","url":"https://autoleadhq.com/estimate-maker/[[||es/]]","inLanguage":"[[en||es]]","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"AutoLeadHQ","url":"https://autoleadhq.com/"}}</script>
+</head>
+<body><header><a href="/">AutoLeadHQ</a>[[<a href="/estimate-maker/es/" hreflang="es" lang="es">Español</a>||<a href="/estimate-maker/" hreflang="en" lang="en">English</a>]]</header><main>
+<h1>[[Free estimate maker for contractors||Estimados gratis para contratistas]]</h1>
+<p class="lead">[[Write it in the driveway, then text it or send a PDF. No account. What you type stays on this phone.||Hágalo afuera de la casa del cliente y mándelo por texto o PDF. Sin cuenta. Lo que escribe se queda en este teléfono.]]</p>
+<noscript><p class="bad">[[This tool needs JavaScript.||Esta herramienta necesita JavaScript.]]</p></noscript>
+<form id="mk" autocomplete="off" novalidate>
+<details id="shopbox" open><summary>[[Your shop (fill in once)||Su negocio (una sola vez)]]</summary>
+<label>[[Shop name||Nombre del negocio]]<input id="shop" maxlength="80" /></label>
+<div class="row"><label>[[Phone||Teléfono]]<input id="sp" type="tel" maxlength="24" /></label><label>[[Email||Correo]]<input id="se" type="email" maxlength="80" /></label></div>
+<label>[[License number, if you have one||Número de licencia, si tiene]]<input id="sl" maxlength="50" /></label>
+<label>[[Words on every estimate, like your warranty||Texto en cada estimado, como su garantía]]<textarea id="st" maxlength="1500"></textarea></label>
+<p><label class="file"><input type="file" id="logo" accept="image/*" aria-describedby="logomsg" />[[Add your logo||Agregar su logo]]</label> <button type="button" class="q" id="nologo" hidden>[[Remove logo||Quitar logo]]</button></p><p class="bad" id="logomsg" role="alert"></p>
+</details>
+<h2>[[Customer||Cliente]]</h2>
+<div class="row"><label>[[Customer name||Nombre del cliente]]<input id="cn" maxlength="80" /></label><label>[[Cell number||Celular]]<input id="cp" type="tel" maxlength="24" /></label></div>
+<label>[[Job address||Dirección del trabajo]]<input id="ca" maxlength="160" /></label>
+<label>[[Customer reads||El cliente lee en]]<select id="lang"><option value="en">[[English||Inglés]]</option><option value="es">[[Spanish||Español]]</option></select></label>
+<h2>[[Work and parts||Trabajo y materiales]]</h2>
+<label>[[Quick lines for||Líneas rápidas para]]<select id="trade"><option value="hvac">[[Heating and cooling||Calefacción y aire]]</option><option value="plumb">[[Plumbing||Plomería]]</option><option value="elec">[[Electrical||Electricidad]]</option><option value="other">[[Other||Otro]]</option></select></label>
+<div class="chips" id="chips" role="group" aria-label="[[Tap to add a line||Toque para agregar una línea]]"></div>
+<div id="items"></div>
+<p><button type="button" class="q" id="add">[[Add a line||Agregar línea]]</button></p>
+<h2>[[Tax and deposit||Impuesto y depósito]]</h2>
+<label>[[Sales tax %, blank for none||% de impuesto, vacío si no cobra]]<input id="tax" inputmode="decimal" maxlength="7" /><small>[[With a tax rate, each line gets a Taxable box. Untick what your state does not tax.||Con un porcentaje, cada línea tiene la casilla «Con impuesto». Quítela en lo que su estado no cobra.]]</small></label>
+<div class="row"><label>[[Deposit||Depósito]]<select id="dk"><option value="no">[[No deposit||Sin depósito]]</option><option value="pct">[[Percent of the total||Porcentaje del total]]</option><option value="amt">[[Dollar amount||Cantidad en dólares]]</option></select></label>
+<label id="dvbox" hidden>[[How much||Cuánto]]<input id="dv" inputmode="decimal" maxlength="12" /></label></div>
+<label>[[Notes for this customer||Notas para este cliente]]<textarea id="note" maxlength="1500" placeholder="[[Like: drywall repair is not included||Como: no incluye reparar la pared]]"></textarea></label>
+<details><summary>[[Number, date and how long it is good||Número, fecha y vigencia]]</summary>
+<div class="row"><label>[[Estimate number||Número de estimado]]<input id="no" maxlength="20" /></label><label>[[Date||Fecha]]<input id="date" type="date" /></label></div>
+<label>[[Good for how many days||Válido por cuántos días]]<input id="days" inputmode="numeric" maxlength="3" /></label></details>
+<h2 id="send">[[Send it||Mándelo]]</h2>
+<p class="bad" id="err" role="alert"></p>
+<div class="go"><button type="button" id="sms">[[Text the customer||Mandar por texto]]</button><button type="button" class="q" id="pdf">[[Send or save the PDF||Mandar o guardar el PDF]]</button><button type="button" class="q" id="print">[[Print||Imprimir]]</button></div>
+<p class="ok" id="ok" role="status"></p><p class="bad" id="kept" role="alert"></p>
+<div class="sell" id="after" hidden><p>[[Missed a call while you wrote this? We made this page, and we also sell a service that texts back the callers you miss, for $149 a month. <a id="try" href="/try/?src=tool-estimate">See what your caller would get</a>||¿Perdió una llamada mientras hacía esto? Nosotros hicimos esta página y también vendemos un servicio que manda un texto a las llamadas que usted no contesta, por $149 al mes. <a id="try" href="/try/?src=tool-estimate">Vea lo que recibiría su cliente (en inglés)</a>]]</p></div>
+<details><summary>[[Read the text first||Leer el texto primero]]</summary><p id="txt" class="pre"></p></details>
+<div class="bar"><div><span id="totd"></span><b id="tot" role="status"></b></div><button type="button" id="jump">[[Send||Mandar]]</button></div>
+</form>
+<h2 id="ph">[[What your customer gets||Lo que recibe su cliente]]</h2>
+<section id="sheet" aria-labelledby="ph"></section>
+<p class="gap"><button type="button" id="new">[[Start a new estimate||Empezar otro estimado]]</button></p>
+<section id="oldbox" hidden><h2>[[Estimates on this phone||Estimados en este teléfono]]</h2><ul class="old" id="old"></ul><p class="muted">[[The last 30 you sent, saved or printed.||Los últimos 30 que mandó, guardó o imprimió.]]</p></section>
+<p><button type="button" class="q" id="wipe">[[Erase everything from this phone||Borrar todo de este teléfono]]</button></p>
+<h2>[[Good to know||Bueno saberlo]]</h2>
+<p class="ok" id="off" role="status"></p>
+<h3>[[Where your customer's details go||A dónde van los datos de su cliente]]</h3>
+<p>[[Nowhere but your phone. We have no copy and we don't count visits on this page. When you tap Text or Send, your own phone's app sends it, the same as any message you write.||A ningún lado: se quedan en su teléfono. No tenemos copia y no contamos visitas en esta página. Cuando toca Mandar, lo manda la aplicación de su propio teléfono, como cualquier mensaje suyo.]]</p>
+<h3>[[Keep it on your phone||Téngalo en su teléfono]]</h3>
+<p>[[After the first visit it opens without signal. Add it to your Home Screen before you fill in your shop: on an iPhone, Safari can erase what a page saved if you don't use the page for about a week. Save a PDF of anything you must keep.||Después de la primera visita abre sin señal. Agréguelo a su pantalla de inicio antes de llenar los datos de su negocio: en un iPhone, Safari puede borrar lo guardado si no usa la página por una semana más o menos. Guarde en PDF lo que no puede perder.]]</p>
+<h3>[[English and Spanish||Inglés y español]]</h3>
+<p>[[You can work in one language and the customer can read the other. The headings, dates and quick lines change. What you type yourself is not translated.||Usted puede trabajar en español y el cliente leer en inglés. Cambian los títulos, las fechas y las líneas rápidas. Lo que usted escribe no se traduce.]]</p>
+<h3>[[Deposits and tax||Depósitos e impuesto]]</h3>
+<p>[[Some states cap deposits. In California a home improvement down payment can't be more than $1,000 or 10 percent of the price, whichever is less||Algunos estados limitan el depósito. En California, el pago inicial en mejoras de casa no puede pasar de $1,000 o el 10 por ciento del precio, lo que sea menos]] (<a href="https://www.cslb.ca.gov/Consumers/Hire_A_Contractor/Home_Improvement_Contracts/What_is_a_Contract.aspx" rel="nofollow noopener" target="_blank">[[state license board||junta de licencias del estado]]</a>). [[Check your own state for deposits, sales tax and what a written contract needs. This page makes an estimate, not a contract.||Revise en su estado las reglas de depósitos, impuestos y contratos escritos. Esta página hace un estimado, no un contrato.]]</p>
+<p class="muted">[[Also free||También gratis (en inglés)]]: <a href="/after-hours-call-sheet/">[[after-hours call sheet||hoja para llamadas de noche]]</a> · <a href="/call-forwarding-codes/">[[codes to forward missed calls||códigos para desviar llamadas]]</a> · <a href="/on-call-pay-calculator/">[[on-call pay calculator||calculadora de pago por guardia]]</a></p>
+</main><footer><span>© 2026 AutoLeadHQ · 223 South Market Street, Solon, IA 52333</span><a href="/">[[Home||Inicio]]</a><a href="/about/">[[About||Nosotros]]</a><a href="/privacy/">[[Privacy||Privacidad]]</a><a href="/terms/">[[Terms||Términos]]</a><a href="mailto:team@autoleadhq.com">team@autoleadhq.com</a></footer>
+</body></html>
