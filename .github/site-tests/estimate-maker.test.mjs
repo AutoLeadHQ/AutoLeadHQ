@@ -40,13 +40,14 @@ test('sums: worked by hand, no lost cents', async () => {
   const s = await p.innerText('#sheet'); for (const x of ['$1,688.00', 'Sales tax (7%)', '$101.54', '$1,789.54', '$536.86', '$1,252.68', '2.5 x $95.00', '$237.50']) assert.ok(s.includes(x), x + '\n' + s);
   await p.selectOption('#dk', 'amt'); await p.fill('#dv', '500'); assert.match(await p.innerText('#sheet'), /Deposit to start\s+\$500\.00\s+Due when the work is done\s+\$1,289\.54/);
   await set(p, { tax: '', dv: '' }); await p.selectOption('#dk', 'no');
-  for (const [q, a, want] of [['1', '1.005', '$1.01'], ['3', '0.35', '$1.05'], ['1.1', '1.15', '$1.27'], ['100', '1.10', '$110.00'], ['1', '1.234,56', '$1,234.56'], ['1', '12,5', '$12.50'], ['1', '1,450', '$1,450.00'], ['1', '$ 80', '$80.00'], ['0,5', '80', '$40.00'], ['', '80', '$80.00'], ['1', '0', '$0.00']]) { await set(p, { q0: q, p0: a, d1: '', p1: '' }); assert.equal(await total(p), want, `${q} x ${a}`); }
+  for (const [q, a, want] of [['0,125', '80', '$10.00'], ['1.125', '80', '$90.00'], ['3', '0.35', '$1.05'], ['1.1', '1.15', '$1.27'], ['100', '1.10', '$110.00'], ['1', '1.234,56', '$1,234.56'], ['1', '12,5', '$12.50'], ['1', '1,450', '$1,450.00'], ['1', '$ 80', '$80.00'], ['0,5', '80', '$40.00'], ['', '80', '$80.00'], ['1', '0', '$0.00']]) { await set(p, { q0: q, p0: a, d1: '', p1: '' }); assert.equal(await total(p), want, `${q} x ${a}`); }
   assert.deepEqual(w.errors, []);
 });
 test('a wrong or missing box stops every way to send, says which one, and shows no offer', async () => {
   const { p } = await open(); const stop = async (x, id, re) => { await set(p, x); for (const b of ['#sms', '#pdf', '#print']) { await p.click(b); assert.match(await p.textContent('#err'), re, b + id); assert.equal(await p.evaluate(() => document.activeElement.id), id); assert.equal(await p.getAttribute('#' + id, 'aria-invalid'), 'true'); } };
   await stop({}, 'shop', /shop name/); await stop({ shop: 'A' }, 'd0', /at least one line/); await stop({ d0: 'Labor' }, 'p0', /price/);
   for (const v of ['abc', '1,45,0', '-5', '1.2.3']) await stop({ p0: v }, 'p0', /price/); await stop({ p0: '80', q0: '0' }, 'q0', /quantity/); await stop({ q0: '1', d0: '' }, 'd0', /what this line/);
+  for (const v of ['1.450', '0,125']) await stop({ d0: 'Labor', p0: v }, 'p0', /price/); await stop({ p0: '80', q0: '1,125' }, 'q0', /quantity/); await set(p, { q0: '1' });
   await stop({ d0: 'Labor', tax: '45' }, 'tax', /0 to 30/); await set(p, { tax: '' }); await p.selectOption('#dk', 'amt'); await stop({ dv: '80.01' }, 'dv', /more than the total/); await stop({ dv: '' }, 'dv', /deposit/);
   await set(p, { dv: '80' }); await p.locator('details:has(#days)').evaluate((d) => { d.open = true; }); await stop({ days: '0' }, 'days', /1 to 365/); await set(p, { days: '30' }); await stop({ date: '' }, 'date', /date/); await set(p, { date: '2026-12-23', cp: '555' });
   await p.click('#sms'); assert.match(await p.textContent('#err'), /10 digits/); assert.equal(await p.isVisible('#after'), false); assert.deepEqual(await p.evaluate(() => [out.files.length, out.prints]), [0, 0]); assert.equal((await kept(p)).old.length, 0);
@@ -86,6 +87,13 @@ test('the second estimate: new number, the shop stays, nothing of the first cust
   await p.locator('#old .open').nth(1).click(); assert.equal(await p.inputValue('#cn'), 'Maria Lopez'); assert.match(await p.innerText('#sheet'), /Gate code 4411/);
   await p.click('#new'); assert.match(await p.innerText('#sheet'), /Estimate 1004/); const del = p.locator('#old li', { hasText: 'Bob' }).locator('button').last(); await del.click(); assert.equal(await p.locator('#old li').count(), 2, 'one tap only asks'); await del.click(); assert.equal(await p.locator('#old li').count(), 1);
   await p.click('#wipe'); await p.click('#wipe'); assert.equal(await p.evaluate(() => localStorage.getItem('alhq_estimates')), null); assert.equal(await p.inputValue('#shop'), ''); assert.doesNotMatch(await p.innerText('main'), /Maria|Test Plumbing/); assert.deepEqual(w.errors, []);
+});
+test('changing the estimate number never costs a saved estimate', async () => {
+  const { w, p } = await open(); await p.locator('details:has(#no)').evaluate((d) => { d.open = true; }); const names = () => p.locator('#old .open').allTextContents();
+  await basic(p); await p.fill('#no', '1002'); await p.click('#print'); await p.click('#new'); assert.equal(await p.inputValue('#no'), '1003'); await set(p, { cn: 'Bob', d0: 'Labor', p0: '90' }); await p.fill('#no', '1002'); await p.click('#print');
+  assert.deepEqual(await names(), ['1002 · Bob · $90.00', '1002 · Maria Lopez · $1,450.50'], 'the same number twice keeps both'); await p.click('#new'); assert.equal(await p.inputValue('#no'), '1004'); await p.fill('#no', '2050'); await p.fill('#cn', 'Ann'); await p.click('#new'); assert.equal(await p.inputValue('#no'), '2051');
+  await p.fill('#no', 'A-7'); await p.fill('#cn', 'Lee'); await p.click('#new'); assert.equal(await p.inputValue('#no'), '2052'); assert.equal((await names()).length, 4);
+  await p.locator('#old .open').first().click(); await p.fill('#cn', 'Lee Jr'); await p.locator('#old .open').first().click(); assert.equal(await p.inputValue('#cn'), 'Lee Jr', 'opening the one on screen does not throw away changes'); assert.deepEqual(w.errors, []);
 });
 test('work in Spanish, the customer reads English: tapped lines follow the customer', async () => {
   const { w, p } = await open(ES); await p.selectOption('#trade', 'plumb'); await p.click('#chips button:has-text("Destapar drenaje")'); assert.equal(await p.inputValue('#d0'), 'Clear drain'); assert.equal(await p.evaluate(() => document.activeElement.id), 'p0'); await p.fill('#p0', '180');

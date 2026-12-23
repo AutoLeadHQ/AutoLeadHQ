@@ -25,10 +25,13 @@
 
   // ---- Numbers. Money is whole cents and quantities are whole thousandths, so nothing drifts.
   // "1,450.50", "$1450" and "12,5" (a comma for decimals) all work. null = empty, NaN = not a number.
+  // One mark with three digits after it can mean two things ("1.450" as a price, "1,125" as a quantity): ask, never guess.
   function dec(s, places) {
     s = String(s == null ? '' : s).replace(/[$%\s]/g, ''); if (!s) return null;
+    if (places === 3 && /^0,\d{3}$/.test(s)) s = s.replace(',', '.');
+    if (places === 3 ? /^\d+,\d{3}$/.test(s) : /^\d+\.\d{3}$/.test(s)) return NaN;
     if (/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(s) || /^\d+,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
-    else if (/,/.test(s)) { if (!/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) return NaN; s = s.replace(/,/g, ''); }
+    else if (/,/.test(s)) { if (!/^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(s)) return NaN; s = s.replace(/,/g, ''); }
     if (!/^(\d{1,8}(\.\d*)?|\.\d+)$/.test(s)) return NaN;
     var p = s.split('.'), fr = ((p[1] || '') + '0000').slice(0, places + 1);
     return Math.round(((+p[0] || 0) * Math.pow(10, places + 1) + +fr) / 10);
@@ -60,12 +63,13 @@
   function day(iso, add, loc) { var p = iso.split('-'); return new Date(+p[0], p[1] - 1, +p[2] + add).toLocaleDateString(loc, { year: 'numeric', month: 'long', day: 'numeric' }); }
 
   // ---- What is kept
-  function fresh(no, s) { return { no: String(no), date: today(), lang: s.lang || 'en', name: '', phone: '', addr: '', items: [line()], tax: s.tax || '', dk: s.dk || 'no', dv: s.dv || '', days: s.days || '30', note: '', sent: 0 }; }
+  function fresh(no, s) { return { id: uid(), no: String(no), date: today(), lang: s.lang || 'en', name: '', phone: '', addr: '', items: [line()], tax: s.tax || '', dk: s.dk || 'no', dv: s.dv || '', days: s.days || '30', note: '', sent: 0 }; }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); } // the number can be changed or used twice, this cannot
   function line() { return { d: '', q: '1', p: '', t: 1 }; }
   function str(v, d) { return typeof v === 'string' ? v : d; }
   function est(o) { // only what we know, whatever was in storage
     if (!o || typeof o !== 'object' || !Array.isArray(o.items)) return null;
-    var e = fresh('', {}); ['no', 'date', 'name', 'phone', 'addr', 'tax', 'dv', 'days', 'note'].forEach(function (k) { e[k] = str(o[k], e[k]); });
+    var e = fresh('', {}); ['id', 'no', 'date', 'name', 'phone', 'addr', 'tax', 'dv', 'days', 'note'].forEach(function (k) { e[k] = str(o[k], e[k]); });
     e.lang = o.lang === 'es' ? 'es' : 'en'; e.dk = ['no', 'pct', 'amt'].indexOf(o.dk) < 0 ? 'no' : o.dk; e.sent = o.sent ? 1 : 0;
     e.items = o.items.map(function (i) { i = i || {}; return { d: str(i.d, ''), q: str(i.q, '1'), p: str(i.p, ''), t: i.t ? 1 : 0 }; }); if (!e.items.length) e.items = [line()];
     return e;
@@ -87,7 +91,7 @@
     $('kept').textContent = canSave ? '' : T.full;
   }
   function file() { // the current estimate goes to the top of the list on this phone
-    S.old = [JSON.parse(JSON.stringify(S.cur))].concat(S.old.filter(function (e) { return e.no !== S.cur.no; })).slice(0, MAX); save(); list();
+    S.old = [JSON.parse(JSON.stringify(S.cur))].concat(S.old.filter(function (e) { return e.id !== S.cur.id; })).slice(0, MAX); save(); list();
   }
 
   // ---- The estimate the customer sees: one model, drawn as page, PDF and text
@@ -141,7 +145,7 @@
     var h = $('old'); h.textContent = ''; $('oldbox').hidden = !S.old.length;
     S.old.forEach(function (e) {
       var li = el('li'), o = el('button', e.no + ' · ' + (e.name.trim() || T.none) + ' · ' + money(sums(e).total), 'q open'), d = el('button', T.del, 'q'); o.type = d.type = 'button'; d.setAttribute('aria-label', T.delL + ' ' + e.no);
-      o.addEventListener('click', function () { if (busy() && S.cur.no !== e.no) file(); S.cur = JSON.parse(JSON.stringify(e)); save(); fill(); $('mk').scrollIntoView(); $('cn').focus({ preventScroll: true }); });
+      o.addEventListener('click', function () { if (S.cur.id !== e.id) { if (busy()) file(); S.cur = JSON.parse(JSON.stringify(e)); save(); fill(); } $('mk').scrollIntoView(); $('cn').focus({ preventScroll: true }); });
       twice(d, T.sure, function () { S.old = S.old.filter(function (x) { return x !== e; }); save(); list(); }); li.appendChild(o); li.appendChild(d); h.appendChild(li);
     });
   }
@@ -201,7 +205,9 @@
   Object.keys(SHOP).forEach(function (k) { $(k).addEventListener('input', function () { S.shop[SHOP[k]] = this.value; changed(); }); });
   $('trade').addEventListener('change', function () { S.trade = this.value; save(); chips(); });
   $('add').addEventListener('click', function () { S.cur.items.push(line()); rows(); changed(); $('d' + (S.cur.items.length - 1)).focus(); });
-  $('new').addEventListener('click', function () { if (busy()) file(); S.cur = fresh(S.next, S.keep); S.next++; save(); fill(); $('mk').scrollIntoView(); $('cn').focus({ preventScroll: true }); });
+  $('new').addEventListener('click', function () { if (busy()) file();
+    var n = /^\d{1,9}$/.test(S.cur.no.trim()) ? Math.max(S.next, +S.cur.no + 1) : S.next; while (S.old.some(function (e) { return e.no.trim() === String(n); })) n++; // goes on from a number they typed, never one that is used
+    S.cur = fresh(n, S.keep); S.next = n + 1; save(); fill(); $('mk').scrollIntoView(); $('cn').focus({ preventScroll: true }); });
   twice($('wipe'), T.wipeSure, function () { try { localStorage.removeItem(KEY); } catch (x) {} load(); fill(); $('ok').textContent = T.wiped; });
   $('logo').addEventListener('change', function () {
     var f = this.files[0], box = this; if (!f) return; var u = URL.createObjectURL(f), i = new Image(); $('logomsg').textContent = '';
