@@ -31,7 +31,20 @@ test('the demo shows the next step after a real answer, not before and not when 
   const send = async (re) => { await p.fill('#d-msg', 'No heat'); await p.click('#d-form button'); await p.waitForFunction((r) => new RegExp(r).test(document.getElementById('d-log').textContent), re); };
   assert.equal(await p.isVisible('#after-demo'), false); await send("isn't answering"); assert.equal(await p.isVisible('#after-demo'), false);
   w.api.webdemo = () => ({ body: { reply: 'What is the address?' } }); await send('What is the address'); assert.equal(await p.isVisible('#after-demo'), true);
-  await p.click('#after-demo a'); assert.equal(await p.evaluate(() => location.hash), '#pricing');
+  await p.click('#after-demo .more'); assert.equal(await p.evaluate(() => location.hash), '#pricing');
+  await p.click('#demo-start'); assert.equal(await p.evaluate(() => location.hash), '#get-started');
+});
+test('the shop name from the demo goes along to the form, never over a name that is already there', async () => {
+  const w = await site.phone({ webdemo: () => ({ body: { reply: 'What is the address?' } }) }), p = await w.open('/#demo');
+  const go = async () => { await p.click('[data-try]'); await p.waitForSelector('#after-demo:not([hidden])'); await p.click('#demo-start'); };
+  await p.fill('#d-shop', 'Hawkeye Heating'); await go(); assert.equal(await p.inputValue('[name=company]'), 'Hawkeye Heating');
+  await p.reload(); assert.equal(await p.inputValue('[name=company]'), 'Hawkeye Heating');
+  await p.fill('#d-shop', 'Other Name'); await go(); assert.equal(await p.inputValue('[name=company]'), 'Hawkeye Heating'); assert.deepEqual(w.errors, []);
+});
+test('the first text is the same everywhere we show it, and the one alhq-twilio sends (firstText in its index.ts)', () => {
+  const SENT = "Sorry we missed your call. What's going on, and what's the address? We'll get back to you. If anyone's in danger, call 911. Reply STOP to opt out.";
+  const home = readFileSync(new URL('index.html', ROOT), 'utf8'), tryIt = readFileSync(new URL('try/index.html', ROOT), 'utf8');
+  assert.equal(home.split(SENT).length - 1, 2); assert.equal(tryIt.split(SENT).length - 1, 1); for (const h of [home, tryIt]) assert.doesNotMatch(h, /probably on a job/);
 });
 test('one tap on an example sends it, and a tap while the answer is on its way sends nothing', async () => {
   const w = await site.phone({ webdemo: () => ({ body: { reply: 'What is the address?' }, delay: 400 }) }), p = await w.open('/#demo');
