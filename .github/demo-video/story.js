@@ -1,5 +1,5 @@
 // The demo video on /try/ (try/demo-1.mp4). The words and the timing: change them here only.
-// After a change: node render.mjs <dir> full-now-9x16 (about 1 minute), look at it, copy it to try/demo-1.mp4. demo-2 is full-ask-9x16.
+// After a change: node render.mjs <dir> full-now-9x16 (about 1 minute; first npm install in .github/site-tests), look at it, copy it to try/demo-1.mp4. demo-2 is full-ask-9x16.
 // The first text must be the one alhq-twilio sends: offer.test.mjs compares it with the pages.
 // v = 'now' (what the product says today) or 'ask' (the greeting that asks first, site PR 28).
 // To swap the greeting: render with v=ask. Only the scenes marked ASK differ.

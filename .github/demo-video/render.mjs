@@ -1,6 +1,6 @@
 // node render.mjs <out dir> [filter]   Steps the page frame by frame in Chromium and pipes the pictures to ffmpeg. Nothing is loaded from the internet.
 import { spawn } from 'node:child_process'; import { mkdirSync } from 'node:fs'; import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url'; import { join } from 'node:path';
-const { chromium } = createRequire('/opt/node22/lib/node_modules/')('playwright');
+const { chromium } = createRequire(join(import.meta.dirname, '../site-tests/'))('playwright');
 const out = process.argv[2], only = process.argv[3] || '', FPS = 30, SIZE = { 916: [1080, 1920], 11: [1080, 1080], 169: [1920, 1080] }, NAME = { 916: '9x16', 11: '1x1', 169: '16x9' }, SCALE = { 916: '720:1280', 11: '1080:1080', 169: '1920:1080' };
 mkdirSync(out, { recursive: true }); const jobs = [];
 for (const cut of ['full', 'short']) for (const v of ['now', 'ask']) for (const f of ['916', '11', '169']) { const id = `${cut}-${v}-${NAME[f]}`; if (id.includes(only)) jobs.push({ id, cut, v, f }); }

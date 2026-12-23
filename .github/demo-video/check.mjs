@@ -1,6 +1,6 @@
 // node check.mjs <out dir>   One picture near the end of every scene, and a check that no words are cut off.
 import { mkdirSync } from 'node:fs'; import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url'; import { join } from 'node:path';
-const { chromium } = createRequire('/opt/node22/lib/node_modules/')('playwright'); const out = process.argv[2]; mkdirSync(out, { recursive: true });
+const { chromium } = createRequire(join(import.meta.dirname, '../site-tests/'))('playwright'); const out = process.argv[2]; mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: ['--allow-file-access-from-files'] }); let bad = 0;
 for (const [f, w, h] of [['916', 1080, 1920], ['11', 1080, 1080], ['169', 1920, 1080]]) for (const v of ['now', 'ask']) for (const cut of ['full', 'short']) {
   const p = await b.newPage({ viewport: { width: w, height: h } }); await p.goto(pathToFileURL(join(import.meta.dirname, 'index.html')) + `?f=${f}&v=${v}&cut=${cut}`); await p.evaluate(() => Promise.all(['600 20px B', '700 20px B', '800 20px C'].map((x) => document.fonts.load(x))));
