@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Under /estimate-maker/ on purpose: same storage, same offline worker, same Home Screen app. This rule makes the browser refuse to contact any address but this site. No visit counter. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'" />
+<title>Free Quote Follow-Up List for Contractors: No Account</title>
+<meta name="description" content="Keep a list of quotes nobody answered. It says who is due today and writes the follow-up text. You send it from your own phone. Free, no account." />
+<link rel="canonical" href="https://autoleadhq.com/estimate-maker/follow-up/" />
+<meta property="og:type" content="website" /><meta property="og:url" content="https://autoleadhq.com/estimate-maker/follow-up/" /><meta property="og:site_name" content="AutoLeadHQ" />
+<meta property="og:title" content="Free quote follow-up list for contractors" /><meta property="og:description" content="Who is due today, with the text written for you. You send it from your own phone." />
+<meta property="og:image" content="https://autoleadhq.com/og.png" /><meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#12161c" />
+<meta name="apple-mobile-web-app-title" content="Estimates" /><link rel="manifest" href="/estimate-maker/app.webmanifest" />
+<link rel="stylesheet" href="/estimate-maker/app.css" /><script src="/estimate-maker/follow-up/app.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free quote follow-up list for contractors","url":"https://autoleadhq.com/estimate-maker/follow-up/","inLanguage":"en","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"AutoLeadHQ","url":"https://autoleadhq.com/"}}</script>
+</head>
+<body><header><a href="/">AutoLeadHQ</a><a href="/estimate-maker/">Estimate maker</a></header><main>
+<h1>Sent a quote and heard nothing?</h1>
+<p class="lead">Put it on this list. It shows who is due for a follow-up today and writes the text. You send it from your own phone. Free, no account, works today.</p>
+<noscript><p class="bad">This tool needs JavaScript.</p></noscript>
+<p class="bad" id="err" role="alert"></p><p class="ok" id="ok" role="status"></p>
+<p id="bring" hidden><button type="button" id="in"></button></p>
+<h2>Due today</h2><p id="none" class="muted"></p><ul class="old" id="due"></ul>
+<form id="f" autocomplete="off" novalidate>
+<h2>Add a quote</h2>
+<label>Your shop's name<input id="shop" maxlength="80" /></label>
+<div class="row"><label>Customer name<input id="name" maxlength="80" /></label><label>Cell number<input id="phone" type="tel" maxlength="24" /></label></div>
+<label>What the quote was for<input id="job" maxlength="80" placeholder="Like: water heater" /></label>
+<div class="row"><label>Quote total in dollars, if you want<input id="amt" inputmode="decimal" maxlength="13" /></label><label>Day you sent it<input id="sent" type="date" /></label></div>
+<label>Customer reads<select id="lang"><option value="en">English</option><option value="es">Spanish</option></select></label>
+<button type="submit" id="add">Add to the list</button>
+</form>
+<section id="laterbox" hidden><h2>Not due yet</h2><ul class="old" id="later"></ul></section>
+<section id="shutbox" hidden><h2>Closed</h2><p id="won" class="ok"></p><ul class="old" id="shut"></ul></section>
+<h2>Good to know</h2>
+<h3>When it asks you to follow up</h3>
+<p>2 days after you sent the quote, then after 7 days, then after 14. Three texts at most, and never two within 2 days. Then it asks you to close the quote. If a customer says no or asks you to stop, tap Lost and it won't come up again.</p>
+<h3>It can't ring your phone</h3>
+<p>A web page can't remind you by itself. <a href="/estimate-maker/follow-up/reminder.ics" download>Add a 4 PM weekday reminder to your calendar</a>. It has a link to this list and no customer names.</p>
+<h3>Where your customers' details go</h3>
+<p>Nowhere but this phone. We have no copy and we don't count visits on this page. Your own phone's app sends the text, the same as any message you write. If you lose the phone or clear the browser, the list is gone. On an iPhone, add this page to your Home Screen before you fill it in: Safari can erase what a page saved if you don't use it for about a week.</p>
+<h3>Already use Jobber?</h3>
+<p>Its Connect plan and up can send quote follow-ups on their own. If you pay for that, turn it on. You don't need this page.</p>
+<p><button type="button" class="q" id="wipe">Erase this list from this phone</button></p>
+<h3>Want somebody else to do it?</h3>
+<p>We don't sell that today. If you'd pay to have your quotes followed up for you, <a href="mailto:team@autoleadhq.com?subject=Quote%20follow-up%20for%20my%20shop">tell us by email</a> how many quotes you send a month. That decides whether we build it.</p>
+<div class="sell"><p>What we do sell is a different thing: a text back to the callers you miss, for $149 a month. That one can't start the same day, because the phone carriers have to approve your shop first. <a href="/try/?src=tool-followup">See what your caller would get</a></p></div>
+</main><footer><span>© 2026 AutoLeadHQ · 223 South Market Street, Solon, IA 52333</span><a href="/">Home</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:team@autoleadhq.com">team@autoleadhq.com</a></footer>
+</body></html>
