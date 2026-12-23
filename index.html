@@ -476,8 +476,8 @@
       <div>
         <span class="kicker">Live demo · no sign-up</span>
         <h2>Text it like a customer</h2>
-        <p class="sub">Pretend you just called your shop and nobody picked up. This is the real system answering for your shop. Type your shop's name, then text back.</p>
-        <ul class="tries" aria-label="Try one of these">
+        <p class="sub">Pretend you just called your shop and nobody picked up. This is the real system answering for your shop. Type your shop's name if you like, then tap a line below to send it, or write your own.</p>
+        <ul class="tries" aria-label="Tap one to send it">
           <li><button type="button" data-try="Furnace stopped working, house is getting cold">"Furnace stopped working, house is getting cold"</button></li>
           <li><button type="button" data-try="Water heater is leaking all over the basement">"Water heater is leaking all over the basement"</button></li>
           <li><button type="button" data-try="Is this a real person?">"Is this a real person?"</button></li>
@@ -966,9 +966,10 @@
     opener();
     shopIn.addEventListener('input', () => { if (!started) opener(); });
     document.querySelectorAll('[data-try]').forEach((b) => b.addEventListener('click', () => {
+      if (dMsg.disabled || dForm.querySelector('button').disabled) return;  // still answering, or the demo is over
       dMsg.value = b.dataset.try; T('demo_try', { text: b.dataset.try.slice(0, 30) });
       if (window.matchMedia('(max-width: 899px)').matches) dForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      dMsg.focus({ preventScroll: true });
+      dForm.querySelector('button').click();  // one tap sends it, no typing and no second button
     }));
     dForm.addEventListener('submit', async (e) => {
       e.preventDefault();
