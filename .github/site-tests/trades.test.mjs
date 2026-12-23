@@ -10,6 +10,8 @@ const text = (h) => h.replace(/<(script|style)\b.*?<\/\1>/gs, ' ').replace(/<[^>
 const FACTS = {   // number on the page -> the source link that must stand in the same paragraph
   'roofing-companies': { 'three written estimates': 'ag.ks.gov', 'established local contractors': 'illinoisattorneygeneral.gov', '27%': 'invoca.com', '3%': 'invoca.com' },
   'water-damage-restoration': { '24 to 48 hours to prevent': 'epa.gov', '32%': 'cleanfax.com', '95%': 'survey', '68%': 'survey', 'one in 70': 'iii.org', '3%': 'invoca.com' },
+  'chimney-sweeps': { 'Level 2 inspection is needed when a property is sold': 'csia.org/inspections', 'at least once a year': 'csia.org/faq', 'peak in January': 'usfa.fema.gov', '3%': 'invoca.com' },
+  'lawn-irrigation': { '25,000 gallons': 'epa.gov', 'burst pipes and fittings': 'extension.colostate.edu', 'tested every year': 'cityofsalem.net', '3%': 'invoca.com' },
 };
 for (const [slug, facts] of Object.entries(FACTS)) {
   const html = read(slug + '/index.html');

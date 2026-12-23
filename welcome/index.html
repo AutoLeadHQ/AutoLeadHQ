@@ -41,7 +41,7 @@
 <main class="wrap">
   <div class="steps"><strong>What happens next</strong>
     <ol>
-      <li>We set up your shop's missed-call number. It arrives by email and text, usually within 1 business day. Save it, but don't forward calls to it until we tell you.</li>
+      <li>We set up your shop's missed-call number. It arrives by email, usually within 1 business day. Save it, but don't forward calls to it until we tell you.</li>
       <li>The phone carriers approve every business that texts customers. We file that for you with the details below. Texts can't go out until they approve it: usually a few business days, sometimes up to 2-3 weeks. The legal name and address below help us file it right away.</li>
       <li>We email you the day your texts go live, with the 2-minute call-forwarding steps. Then test it: call your shop line from another phone, let it ring out, and watch the text come in.</li>
     </ol>
@@ -150,6 +150,7 @@
     if (!sId) { msg.classList.add('bad'); msg.textContent = 'This page needs the link from your email. Email team@autoleadhq.com and we\'ll send it again.'; return; }
     const cell = f.alert_cell.value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
     if (cell && cell.length !== 10) { msg.classList.add('bad'); msg.textContent = 'The cell for job alerts needs 10 digits, like (319) 555-0100.'; f.alert_cell.focus(); return; }
+    if (cell && !/^[2-9]\d\d[2-9]/.test(cell)) { msg.classList.add('bad'); msg.textContent = "The cell for job alerts isn't a US phone number. Check the area code and the 3 digits after it."; f.alert_cell.focus(); return; }
     const b = f.querySelector('button'); if (b.disabled) return; b.disabled = true; msg.classList.remove('bad'); msg.textContent = 'Saving...';
     const slow = setTimeout(() => { msg.textContent = 'Still saving. This is taking longer than usual...'; }, 6000);
     try {
