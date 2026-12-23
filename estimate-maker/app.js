@@ -148,7 +148,7 @@
     S.old.forEach(function (e) {
       var li = el('li'), o = el('button', e.no + ' · ' + (e.name.trim() || T.none) + ' · ' + money(sums(e).total), 'q open'), d = el('button', T.del, 'q'); o.type = d.type = 'button'; d.setAttribute('aria-label', T.delL + ' ' + e.no);
       o.addEventListener('click', function () { if (S.cur.id !== e.id) { if (busy()) file(); S.cur = JSON.parse(JSON.stringify(e)); save(); fill(); } $('mk').scrollIntoView(); $('cn').focus({ preventScroll: true }); });
-      twice(d, T.sure, function () { S.old = S.old.filter(function (x) { return x !== e; }); save(); list(); }); li.appendChild(o); li.appendChild(d); h.appendChild(li);
+      twice(d, T.sure, function () { S.old = S.old.filter(function (x) { return x !== e; }); if (S.cur.id === e.id) next(); else { save(); list(); } }); li.appendChild(o); li.appendChild(d); h.appendChild(li);
     });
   }
   function twice(b, ask, go) { var t, was = b.textContent, lab = b.getAttribute('aria-label'); function back() { t = 0; b.textContent = was; if (lab) b.setAttribute('aria-label', lab); } b.addEventListener('click', function () { if (t) { clearTimeout(t); back(); go(); return; } b.textContent = ask; b.removeAttribute('aria-label'); t = setTimeout(back, 4000); }); }
@@ -207,9 +207,11 @@
   Object.keys(SHOP).forEach(function (k) { $(k).addEventListener('input', function () { S.shop[SHOP[k]] = this.value; changed(); }); });
   $('trade').addEventListener('change', function () { S.trade = this.value; save(); chips(); });
   $('add').addEventListener('click', function () { S.cur.items.push(line()); rows(); changed(); $('d' + (S.cur.items.length - 1)).focus(); });
-  $('new').addEventListener('click', function () { if (busy()) file();
+  function next() { // an empty estimate with the next free number
     var n = /^\d{1,9}$/.test(S.cur.no.trim()) ? Math.max(S.next, +S.cur.no + 1) : S.next; while (S.old.some(function (e) { return e.no.trim() === String(n); })) n++; // goes on from a number they typed, never one that is used
-    S.cur = fresh(n, S.keep); S.next = n + 1; save(); fill(); $('mk').scrollIntoView(); $('cn').focus({ preventScroll: true }); });
+    S.cur = fresh(n, S.keep); S.next = n + 1; save(); fill();
+  }
+  $('new').addEventListener('click', function () { if (busy()) file(); next(); $('mk').scrollIntoView(); $('cn').focus({ preventScroll: true }); });
   twice($('wipe'), T.wipeSure, function () { try { localStorage.removeItem(KEY); } catch (x) {} load(); fill(); $('ok').textContent = T.wiped; });
   $('logo').addEventListener('change', function () {
     var f = this.files[0], box = this; if (!f) return; var u = URL.createObjectURL(f), i = new Image(); $('logomsg').textContent = '';

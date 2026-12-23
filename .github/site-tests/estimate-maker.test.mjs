@@ -116,6 +116,10 @@ test('changing the estimate number never costs a saved estimate', async () => {
   await p.fill('#no', 'A-7'); await p.fill('#cn', 'Lee'); await p.click('#new'); assert.equal(await p.inputValue('#no'), '2052'); assert.equal((await names()).length, 4);
   await p.locator('#old .open').first().click(); await p.fill('#cn', 'Lee Jr'); await p.locator('#old .open').first().click(); assert.equal(await p.inputValue('#cn'), 'Lee Jr', 'opening the one on screen does not throw away changes'); assert.deepEqual(w.errors, []);
 });
+test('deleting the estimate on the screen takes it off the screen too, so it never comes back to the list', async () => {
+  const { w, p } = await open(); await basic(p); await p.click('#print'); const del = p.locator('#old button').last(); await del.click(); await del.click();
+  assert.equal(await p.inputValue('#cn'), ''); assert.equal(await p.inputValue('#shop'), 'Test Plumbing'); assert.match(await p.innerText('#sheet'), /Estimate 1002/); await p.click('#new'); await p.reload(); assert.doesNotMatch(await p.evaluate(() => localStorage.alhq_estimates), /Maria/); assert.deepEqual(w.errors, []);
+});
 test('work in Spanish, the customer reads English: tapped lines follow the customer', async () => {
   const { w, p } = await open(ES); await p.selectOption('#trade', 'plumb'); await p.click('#chips button:has-text("Destapar drenaje")'); assert.equal(await p.inputValue('#d0'), 'Clear drain'); assert.equal(await p.evaluate(() => document.activeElement.id), 'p0'); await p.fill('#p0', '180');
   await p.click('#add'); await p.fill('#d1', 'My own words'); await p.fill('#p1', '5'); await p.selectOption('#lang', 'es'); assert.equal(await p.inputValue('#d0'), 'Destapar drenaje'); assert.equal(await p.inputValue('#d1'), 'My own words'); assert.equal(await p.getAttribute('#sheet', 'lang'), 'es'); assert.match(await p.innerText('#sheet'), /Trabajo y materiales/);
