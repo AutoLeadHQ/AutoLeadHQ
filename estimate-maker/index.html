@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Built by .github/estimate-maker/build.mjs. Change page.html there, not this file. -->
+<!-- Nothing typed here can leave: this rule makes the browser refuse to contact any address but this site, and the page sends nothing to this site either. No visit counter on purpose. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'" />
+<title>Free Estimate Maker for Contractors: No Account, Text or PDF</title>
+<meta name="description" content="Write an estimate on your phone and text it or send a PDF. Line items, tax, deposit and logo. No account, works without signal, in English and Spanish." />
+<link rel="canonical" href="https://autoleadhq.com/estimate-maker/" />
+<link rel="alternate" hreflang="en" href="https://autoleadhq.com/estimate-maker/" /><link rel="alternate" hreflang="es" href="https://autoleadhq.com/estimate-maker/es/" /><link rel="alternate" hreflang="x-default" href="https://autoleadhq.com/estimate-maker/" />
+<meta property="og:type" content="website" /><meta property="og:url" content="https://autoleadhq.com/estimate-maker/" /><meta property="og:site_name" content="AutoLeadHQ" />
+<meta property="og:title" content="Free estimate maker for contractors" /><meta property="og:description" content="Write it on your phone, text it or send a PDF. No account." />
+<meta property="og:image" content="https://autoleadhq.com/og.png" /><meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#12161c" />
+<meta name="apple-mobile-web-app-title" content="Estimates" /><link rel="manifest" href="/estimate-maker/app.webmanifest" />
+<link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/estimate-maker/app.css" />
+<script src="/estimate-maker/pdf.js" defer></script><script src="/estimate-maker/app.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free estimate maker for contractors","url":"https://autoleadhq.com/estimate-maker/","inLanguage":"en","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"AutoLeadHQ","url":"https://autoleadhq.com/"}}</script>
+</head>
+<body><header><a href="/">AutoLeadHQ</a><a href="/estimate-maker/es/" hreflang="es" lang="es">Español</a></header><main>
+<h1>Free estimate maker for contractors</h1>
+<p class="lead">Write it in the driveway, then text it or send a PDF. No account. What you type stays on this phone.</p>
+<noscript><p class="bad">This tool needs JavaScript.</p></noscript>
+<form id="mk" autocomplete="off" novalidate>
+<details id="shopbox" open><summary>Your shop (fill in once)</summary>
+<label>Shop name<input id="shop" maxlength="80" /></label>
+<div class="row"><label>Phone<input id="sp" type="tel" maxlength="24" /></label><label>Email<input id="se" type="email" maxlength="80" /></label></div>
+<label>License number, if you have one<input id="sl" maxlength="50" /></label>
+<label>Words on every estimate, like your warranty<textarea id="st" maxlength="1500"></textarea></label>
+<p><label class="file"><input type="file" id="logo" accept="image/*" aria-describedby="logomsg" />Add your logo</label> <button type="button" class="q" id="nologo" hidden>Remove logo</button></p><p class="bad" id="logomsg" role="alert"></p>
+</details>
+<h2>Customer</h2>
+<div class="row"><label>Customer name<input id="cn" maxlength="80" /></label><label>Cell number<input id="cp" type="tel" maxlength="24" /></label></div>
+<label>Job address<input id="ca" maxlength="160" /></label>
+<label>Customer reads<select id="lang"><option value="en">English</option><option value="es">Spanish</option></select></label>
+<h2>Work and parts</h2>
+<label>Quick lines for<select id="trade"><option value="hvac">Heating and cooling</option><option value="plumb">Plumbing</option><option value="elec">Electrical</option><option value="other">Other</option></select></label>
+<div class="chips" id="chips" role="group" aria-label="Tap to add a line"></div>
+<div id="items"></div>
+<p><button type="button" class="q" id="add">Add a line</button></p>
+<h2>Tax and deposit</h2>
+<label>Sales tax %, blank for none<input id="tax" inputmode="decimal" maxlength="7" /><small>With a tax rate, each line gets a Taxable box. Untick what your state does not tax.</small></label>
+<div class="row"><label>Deposit<select id="dk"><option value="no">No deposit</option><option value="pct">Percent of the total</option><option value="amt">Dollar amount</option></select></label>
+<label id="dvbox" hidden>How much<input id="dv" inputmode="decimal" maxlength="12" /></label></div>
+<label>Notes for this customer<textarea id="note" maxlength="1500" placeholder="Like: drywall repair is not included"></textarea></label>
+<details><summary>Number, date and how long it is good</summary>
+<div class="row"><label>Estimate number<input id="no" maxlength="20" /></label><label>Date<input id="date" type="date" /></label></div>
+<label>Good for how many days<input id="days" inputmode="numeric" maxlength="3" /></label></details>
+<h2 id="send">Send it</h2>
+<p class="bad" id="err" role="alert"></p>
+<div class="go"><button type="button" id="sms">Text the customer</button><button type="button" class="q" id="pdf">Send or save the PDF</button><button type="button" class="q" id="print">Print</button></div>
+<p class="ok" id="ok" role="status"></p><p class="bad" id="kept" role="alert"></p>
+<div class="sell" id="after" hidden><p>Missed a call while you wrote this? We made this page, and we also sell a service that texts back the callers you miss, for $149 a month. <a id="try" href="/try/?src=tool-estimate">See what your caller would get</a></p></div>
+<details><summary>Read the text first</summary><p id="txt" class="pre"></p></details>
+<div class="bar"><div><span id="totd"></span><b id="tot" role="status"></b></div><button type="button" id="jump">Send</button></div>
+</form>
+<h2 id="ph">What your customer gets</h2>
+<section id="sheet" aria-labelledby="ph"></section>
+<p class="gap"><button type="button" id="new">Start a new estimate</button></p>
+<section id="oldbox" hidden><h2>Estimates on this phone</h2><ul class="old" id="old"></ul><p class="muted">The last 30 you sent, saved or printed.</p></section>
+<p><button type="button" class="q" id="wipe">Erase everything from this phone</button></p>
+<h2>Good to know</h2>
+<p class="ok" id="off" role="status"></p>
+<h3>Where your customer's details go</h3>
+<p>Nowhere but your phone. We have no copy and we don't count visits on this page. When you tap Text or Send, your own phone's app sends it, the same as any message you write.</p>
+<h3>Keep it on your phone</h3>
+<p>After the first visit it opens without signal. Add it to your Home Screen before you fill in your shop: on an iPhone, Safari can erase what a page saved if you don't use the page for about a week. Save a PDF of anything you must keep.</p>
+<h3>English and Spanish</h3>
+<p>You can work in one language and the customer can read the other. The headings, dates and quick lines change. What you type yourself is not translated.</p>
+<h3>Deposits and tax</h3>
+<p>Some states cap deposits. In California a home improvement down payment can't be more than $1,000 or 10 percent of the price, whichever is less (<a href="https://www.cslb.ca.gov/Consumers/Hire_A_Contractor/Home_Improvement_Contracts/What_is_a_Contract.aspx" rel="nofollow noopener" target="_blank">state license board</a>). Check your own state for deposits, sales tax and what a written contract needs. This page makes an estimate, not a contract.</p>
+<p class="muted">Also free: <a href="/after-hours-call-sheet/">after-hours call sheet</a> · <a href="/call-forwarding-codes/">codes to forward missed calls</a> · <a href="/on-call-pay-calculator/">on-call pay calculator</a></p>
+</main><footer><span>© 2026 AutoLeadHQ · 223 South Market Street, Solon, IA 52333</span><a href="/">Home</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:team@autoleadhq.com">team@autoleadhq.com</a></footer>
+</body></html>
