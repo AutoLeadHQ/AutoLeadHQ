@@ -293,6 +293,7 @@
     #lead-form .nocharge a { display: inline-block; padding: 12px 4px; margin: -8px 0; color: #fff; }
     .after-demo { margin: 14px 0 0; padding: 14px 16px; border: 1px solid var(--edge); border-radius: 14px; background: var(--ink-2); color: #d5dce4; font-size: 15.5px; }
     .after-demo .btn { margin-top: 10px; width: 100%; }
+    .after-demo .more { display: block; padding: 12px 0 2px; text-align: center; color: inherit; }
     #extra[hidden] { display: none; }
     #lead-form .more { justify-self: start; min-height: 44px; padding: 0; background: none; border: 0; color: #fff; font: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; cursor: pointer; }
     #kept { margin: 0; font-size: 14px; color: #c6cfd9; }
@@ -357,7 +358,7 @@
             <div class="thread anim">
               <div class="missed">✕ Missed call · 7:42 PM</div>
               <div class="stamp">8 seconds later</div>
-              <div class="b us">Hi, this is Smith Heating &amp; Air. Sorry we missed you, we're probably on a job. What's going on, and what's the address?</div>
+              <div class="b us">Hi, this is Smith Heating &amp; Air. Sorry we missed your call. What's going on, and what's the address?</div>
               <div class="b them">Furnace quit, house is at 58. 1412 2nd Ave SE</div>
               <div class="b us">Sorry to hear it, no heat is urgent. Someone from the shop will call you. Is this the best number?</div>
               <div class="b them">Yes, thank you!!</div>
@@ -403,7 +404,7 @@
           <h3>What your customer sees</h3>
           <ol>
             <li class="tm">1:42 PM · Calls your shop. Nobody picks up.</li>
-            <li class="say">Hi, this is Smith Heating. Sorry we missed your call - we're probably on a job. What's going on, and what's the address? We'll get back to you. If anyone's in danger, call 911. Reply STOP to opt out.</li>
+            <li class="say">Hi, this is Smith Heating. Sorry we missed your call. What's going on, and what's the address? We'll get back to you. If anyone's in danger, call 911. Reply STOP to opt out.</li>
             <li class="tm">1:43 PM</li>
             <li class="say me">Water heater is making a loud banging noise. Still have hot water</li>
             <li class="say">Banging in the water heater, got it. What's the address?</li>
@@ -493,7 +494,7 @@
             <button class="btn" type="submit">Send</button>
           </form>
         </div>
-        <div class="after-demo" id="after-demo" hidden>That's what your missed callers would get, with the job sent to your cell. $149/mo for one line, no setup fee.<a class="btn" href="#pricing">See what's included <span class="arr">→</span></a></div>
+        <div class="after-demo" id="after-demo" hidden>That's what your missed callers would get, with the job sent to your cell. $149/mo for one line, no setup fee.<a class="btn" href="#get-started" id="demo-start">Set it up for my shop <span class="arr">→</span></a><a class="more" href="#pricing">See what's included first</a></div>
       </div>
     </div>
   </section>
@@ -962,7 +963,7 @@
     }
     function opener() {
       log.innerHTML = '';
-      bubble("Hi, this is " + shopName() + ". Sorry we missed your call - we're probably on a job. What's going on, and what's the address? We'll get right back to you.", 'shop');
+      bubble("Hi, this is " + shopName() + ". Sorry we missed your call. What's going on, and what's the address? We'll get back to you. If anyone's in danger, call 911. Reply STOP to opt out.", 'shop');
     }
     opener();
     shopIn.addEventListener('input', () => { if (!started) opener(); });
@@ -972,6 +973,8 @@
       if (window.matchMedia('(max-width: 899px)').matches) dForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
       dForm.querySelector('button').click();  // one tap sends it, no typing and no second button
     }));
+    // The shop name typed in the demo goes along to the sign-up form, so nobody types it twice. A name already there stays.
+    C('demo-start').addEventListener('click', () => { const n = shopIn.value.trim(); if (n && !form.company.value.trim()) { form.company.value = n; fieldError('company'); keep(); } });
     dForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const t = dMsg.value.trim(); if (!t) return;
