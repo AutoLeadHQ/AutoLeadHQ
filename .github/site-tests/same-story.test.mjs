@@ -28,6 +28,12 @@ test('no page offers phone support, and the ways to reach us match the terms', (
   assert.match(plain(html['terms/']), /replying to any of our texts/); assert.match(plain(html['']), /Reply to any of our texts or email/); assert.match(plain(html['about/']), /reply to any of our texts/);
   for (const p of PAGES) assert.doesNotMatch(plain(html[p]), /call us (at|on)|phone support (is|at)|give us a call/i, p || 'home');
 });
+test('the number arrives by email: a text from a number the carriers have not approved yet is dropped', () => {
+  for (const p of PAGES) assert.doesNotMatch(plain(html[p]), /(number|it) arrives by (email and )?text/i, p || 'home');
+});
+test('the privacy page says what the demo keeps: its internet address code is not the one that changes every day', () => {
+  assert.match(plain(html['privacy/']), /demo messages you enter, with a scrambled form of your internet address that stays the same/);
+});
 test('titles and descriptions are there, short enough and not used twice', () => {
   const seen = new Map();
   for (const p of PAGES.filter((x) => !hidden(x))) {
