@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { start } from './lib.mjs';
 
 const ROOT = new URL('../../', import.meta.url).pathname, read = (p) => readFileSync(ROOT + p, 'utf8');
-const PAGES = ['', ...readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(`${ROOT}${d.name}/index.html`)).map((d) => d.name + '/')];
+const PAGES = ['', ...readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(`${ROOT}${d.name}/index.html`)).map((d) => d.name + '/'), 'estimate-maker/es/'];
 const html = Object.fromEntries(PAGES.map((p) => [p, read(p + 'index.html')]));
 const plain = (h) => h.replace(/<script(?! type="application\/ld)[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#8209;|‑/g, '-').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const hidden = (p) => /name="robots" content="noindex/.test(html[p]);
