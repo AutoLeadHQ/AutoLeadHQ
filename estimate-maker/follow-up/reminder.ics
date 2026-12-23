@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AutoLeadHQ//Quote follow-up//EN
+BEGIN:VEVENT
+UID:quote-follow-up@autoleadhq.com
+DTSTAMP:20261223T000000Z
+DTSTART:20270104T160000
+DTEND:20270104T161000
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
+SUMMARY:Follow up on open quotes
+DESCRIPTION:https://autoleadhq.com/estimate-maker/follow-up/
+URL:https://autoleadhq.com/estimate-maker/follow-up/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Follow up on open quotes
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

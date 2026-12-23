@@ -72,7 +72,7 @@
   function est(o) { // only what we know, whatever was in storage
     if (!o || typeof o !== 'object' || !Array.isArray(o.items)) return null;
     var e = fresh('', {}); ['id', 'no', 'date', 'name', 'phone', 'addr', 'tax', 'dv', 'days', 'note'].forEach(function (k) { e[k] = str(o[k], e[k]); });
-    e.lang = o.lang === 'es' ? 'es' : 'en'; e.dk = ['no', 'pct', 'amt'].indexOf(o.dk) < 0 ? 'no' : o.dk; e.sent = o.sent ? 1 : 0;
+    e.lang = o.lang === 'es' ? 'es' : 'en'; e.dk = ['no', 'pct', 'amt'].indexOf(o.dk) < 0 ? 'no' : o.dk; e.sent = o.sent ? 1 : 0; if (o.tot > 0) e.tot = o.tot;
     e.items = o.items.map(function (i) { i = i || {}; return { d: str(i.d, ''), q: str(i.q, '1'), p: str(i.p, ''), t: i.t ? 1 : 0 }; }); if (!e.items.length) e.items = [line()];
     return e;
   }
@@ -93,6 +93,7 @@
     $('kept').textContent = canSave ? '' : T.full;
   }
   function file() { // the current estimate goes to the top of the list on this phone
+    S.cur.tot = sums(S.cur).total; // whole cents, read by the follow-up list
     S.old = [JSON.parse(JSON.stringify(S.cur))].concat(S.old.filter(function (e) { return e.id !== S.cur.id; })).slice(0, MAX); save(); list();
   }
 

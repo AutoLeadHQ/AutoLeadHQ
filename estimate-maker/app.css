@@ -36,6 +36,7 @@ details{border:1px solid #2a313b;border-radius:12px;padding:0 14px;margin:0 0 12
 .bar b{font-size:24px;overflow-wrap:anywhere}.bar span{display:block;color:#9aa5b2;font-size:14px}
 .go{display:grid;gap:10px}.go button{width:100%;min-height:52px;font-size:18px}
 .old{list-style:none;padding:0}.old li{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid #2a313b;padding:8px 0}.old button{padding:8px 12px}.old .open{flex:1;text-align:left;font-weight:400;overflow-wrap:anywhere;min-width:0}
+.old .card{display:block;padding:14px 0;overflow-wrap:anywhere}.card button{max-width:100%}.card p{margin:4px 0 8px}.card .chips{margin:10px 0 0}
 .sell{border-left:3px solid #ff7a2f;padding:2px 0 2px 14px;margin:24px 0}.sell p{margin:0}.sell a{display:inline-block;padding:11px 0}
 #sheet{background:#fff;border-radius:10px;padding:18px;overflow-wrap:anywhere;color:#14181e}
 #sheet *{color:#14181e;font-size:15px;line-height:1.4}#sheet p{margin:0 0 6px;white-space:pre-line}
