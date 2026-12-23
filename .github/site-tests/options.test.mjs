@@ -31,3 +31,12 @@ test('fits a phone, readable without scripts, links are big enough, nothing is s
   await p.setViewportSize({ width: 390, height: 844 }); for (const a of await p.locator('footer a, .top a, .sell a').all()) assert.ok((await a.boundingBox()).height >= 44);
   assert.equal(await p.locator('script').count(), 0); assert.deepEqual([w.sent, w.leaks, w.errors], [[], [], []]);
 });
+test('cheaper apps: our price, their extras, and a message that fits the shortest limit', async () => {
+  const w = await site.phone(), p = await w.open('/missed-call-options/'), t = (await p.locator('#apps').textContent()).replace(/\s+/g, ' ');
+  for (const re of [/From \$15 a person a month, paid yearly, plus \$19\.50 once/, /From \$14 a month, paid yearly/, /\$99 a month on top of most plans for 100 conversations, then \$0\.79 each/]) assert.match(t, re);
+  assert.match(await words(w, '/missed-call-options/'), /Quo, Grasshopper and Jobber: their own pages, read December 23, 2026/);
+  const home = await w.open('/'), price = (await home.locator('.plan:has([data-plan=starter]) .price').textContent()).split('/')[0].trim();
+  assert.ok(t.includes(`still worth ${price}`));
+  const msg = (await p.locator('#paste').textContent()).trim(); assert.ok(msg.replace('[shop]', 'x'.repeat(27)).length <= 160, String(msg.length)); assert.match(msg, /911/); assert.match(msg, /STOP/);
+  for (const a of await p.locator('a[href^="#"]').all()) assert.equal(await p.locator(await a.getAttribute('href')).count(), 1);
+});
