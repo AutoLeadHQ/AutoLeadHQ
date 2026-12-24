@@ -90,6 +90,13 @@ test('on-call pay: impossible numbers get a message, not a result', async () => 
   for (const x of [{ r: -1 }, { r: 501 }, { h: 160, x: 20 }]) { await set(p, { r: 30, h: 40, x: 5, ...x }); assert.equal(await p.isVisible('#e'), true, JSON.stringify(x)); assert.equal(await p.isVisible('#a'), false); }
   await set(p, { h: 40, x: 5 }); assert.equal(await p.isVisible('#a'), true);
 });
+test('on-call pay: an empty box is empty, not 0; no calls and no bonus may stay empty', async () => {
+  const w = await site.phone(), p = await w.open('/on-call-pay-calculator/');
+  for (const k of ['r', 'h', 'w', 'x']) { const was = await p.inputValue('#' + k); await p.fill('#' + k, ''); assert.equal(await p.isVisible('#a'), false, k); assert.match(await text(p, 'e'), /is empty\. Type 0/); await p.fill('#' + k, '0'); assert.equal(await p.isVisible('#a'), true, k); await p.fill('#' + k, was); }
+  await set(p, { k: '', b: '' }); assert.equal(await text(p, 'tot'), '$1,530.56');
+  // the largest numbers allowed: 168 h x $500 = 84,000, + 10,000 + 100 x 5,000 = 594,000, / 168 = 3,535.71, half x 128 h = 226,285.71
+  await set(p, { r: 500, h: 168, w: 10000, x: 0, k: 100, b: 5000 }); assert.equal(await text(p, 'tot'), '$820,285.71'); assert.deepEqual(w.errors, []);
+});
 
 const bill = async (p) => Object.fromEntries((await p.locator('#b tr').all()).length ? await Promise.all((await p.locator('#b tr').all()).map(async (r) => { const [a, b, c] = await r.locator('td').allTextContents(); return [a, [b, c]]; })) : []);
 test("billed minutes: Moneypenny's own example, 1:05, and PATLive's rule", async () => {

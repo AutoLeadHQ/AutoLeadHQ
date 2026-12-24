@@ -90,7 +90,7 @@ footer{border-top:1px solid #2a313b;padding:16px 0;align-items:center;color:#9aa
 (function(){var $=function(i){return document.getElementById(i)},M=function(n){return'$'+(Math.round((n+1e-9)*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
 function pay(r,h,flat){var ot=Math.max(0,h-40),reg=h?(r*h+flat)/h:0;return{base:r*h,flat:flat,reg:reg,oh:ot,ot:ot*reg/2,tot:r*h+flat+ot*reg/2}}
 window.onCallPay=pay;
-function show(){var bad='',g=function(i){var e=$(i),n=+e.value;if(!bad&&(e.validity.badInput||!isFinite(n)||n<0||n>+e.max))bad=e.parentNode.firstChild.textContent.trim()+' must be between 0 and '+(+e.max).toLocaleString('en-US')+'.';return n},r=g('r'),h=g('h'),w=g('w'),x=g('x'),k=g('k'),b=g('b');
+function show(){var bad='',g=function(i){var e=$(i),n=+e.value;if(!bad&&!e.validity.badInput&&'rhwx'.indexOf(i)>=0&&!e.value.trim())bad=e.parentNode.firstChild.textContent.trim()+' is empty. Type 0 if you mean none.';if(!bad&&(e.validity.badInput||!isFinite(n)||n<0||n>+e.max))bad=e.parentNode.firstChild.textContent.trim()+' must be between 0 and '+(+e.max).toLocaleString('en-US')+'.';return n},r=g('r'),h=g('h'),w=g('w'),x=g('x'),k=g('k'),b=g('b');
 if(!bad&&h+x>168)bad='A week has 168 hours. Check the two hours boxes.';
 $('e').hidden=!bad;$('e').textContent=bad;$('a').hidden=!!bad;if(bad)return;
 var p=pay(r,h+x,w+k*b),no=pay(r,h,0),short=p.oh*(p.reg-r)/2,add=p.tot-no.tot;

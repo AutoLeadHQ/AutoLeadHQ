@@ -56,3 +56,16 @@ test('missed-call calculators: an empty box is empty, not 0; a typed 0 is 0', as
     assert.deepEqual(w.errors, []); await w.ctx.close();
   }
 });
+test('missed-call calculators: a number outside the limits is asked about, never swapped for another one', async () => {
+  for (const slug of CALC) {
+    const w = await site.phone(), p = await w.open(`/${slug}/`), first = await p.textContent('#r');
+    for (const [box, wrong, most] of [['m', '500', '200'], ['t', '250000', '100000'], ['n', '400', '100'], ['b', '1e9', '100'], ['m', '-3', '200']]) {
+      const was = await p.inputValue('#' + box);
+      await p.fill('#' + box, wrong); assert.equal(await p.isVisible('#r'), false, `${slug} ${box} ${wrong}`); assert.match(await p.textContent('#v'), /^Check your numbers/);
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await p.fill('#' + box, most); assert.ok(await p.isVisible('#r'), `${slug} ${box} ${most}`);
+      await p.fill('#' + box, was); assert.equal(await p.textContent('#r'), first);
+    }
+    assert.deepEqual(w.errors, []); await w.ctx.close();
+  }
+});
