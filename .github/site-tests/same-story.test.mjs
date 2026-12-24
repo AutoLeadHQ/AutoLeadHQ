@@ -29,7 +29,7 @@ test('no page promises a day for the number, our answer or the carriers: a perso
     assert.doesNotMatch(t, /(?:within|in|after)(?: about)? (?:1|one|two|2) business days?|usually (?:takes )?a few business days|sometimes up to 2-3 weeks/i, p || 'home');
     if (/number comes by email|It comes by email/.test(t)) assert.match(t, /plan on a few days, more around a holiday/, p || 'home');
   }
-  assert.match(plain(html['']), /payment comes before your texts can start, and you'd be one of our first shops/);
+  assert.equal(plain(html['']).split("payment comes before your texts can start, and you'd be one of our first shops").length, 2);
 });
 test('no page offers phone support, and the ways to reach us match the terms', () => {
   // The live alhq-twilio passes an owner's text on to the team. The older copy in the outreach repo's main does not: don't judge by that one.
