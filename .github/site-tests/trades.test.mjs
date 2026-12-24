@@ -1,7 +1,7 @@
 // The roofing and water damage pages: every number has a source, nothing is promised that the home page doesn't promise.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { start } from './lib.mjs';
 
 let site; before(async () => { site = await start(); }); after(() => site.stop());
@@ -40,3 +40,19 @@ for (const [slug, facts] of Object.entries(FACTS)) {
     assert.deepEqual(w.errors, []); assert.deepEqual(w.leaks, []);
   });
 }
+// Every page with a missed-call calculator, found by its boxes, so a new trade page is covered too.
+const CALC = readdirSync(new URL('../../', import.meta.url), { withFileTypes: true }).filter((d) => d.isDirectory() && !d.name.startsWith('.')).map((d) => d.name).filter((d) => { try { return /id="calc"/.test(read(d + '/index.html')) && /id="m" type="number"/.test(read(d + '/index.html')); } catch { return false; } });
+test('missed-call calculators: an empty box is empty, not 0; a typed 0 is 0', async () => {
+  assert.ok(CALC.length >= 9, CALC.join());
+  for (const slug of CALC) {
+    const w = await site.phone(), p = await w.open(`/${slug}/`), first = await p.textContent('#r'); assert.ok(await p.isVisible('#r'), slug);
+    for (const box of ['m', 't', 'n', 'b']) {
+      const was = await p.inputValue('#' + box);
+      await p.fill('#' + box, ''); assert.equal(await p.isVisible('#r'), false, `${slug} ${box}`); assert.match(await p.textContent('#v'), /^Fill in all four boxes/);
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await p.fill('#' + box, '0'); assert.equal(await p.textContent('#r'), '$0'); assert.ok(await p.isVisible('#r')); assert.doesNotMatch(await p.textContent('#v'), /Fill in/);
+      await p.fill('#' + box, was); assert.equal(await p.textContent('#r'), first);
+    }
+    assert.deepEqual(w.errors, []); await w.ctx.close();
+  }
+});
