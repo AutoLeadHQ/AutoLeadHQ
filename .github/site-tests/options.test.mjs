@@ -10,7 +10,7 @@ test('our price, wait and limits are the ones on the home page and in the terms'
   const w = await site.phone(), h = await w.open('/'), price = (await h.locator('.plan:has([data-plan=starter]) .price').textContent()).split('/')[0].trim();
   const t = await words(w, '/missed-call-options/'), terms = await words(w, '/terms/');
   assert.ok(t.includes(`${price} a month with us`)); for (const m of t.matchAll(/our (\$\d+)/g)) assert.equal(m[1], price);
-  for (const re of [/few business days, sometimes up to 2-3 weeks/, /not an emergency service/]) { assert.match(t, re); assert.match(terms, re); }
+  for (const re of [/few business days, but plan on up to 2-3 weeks/, /not an emergency service/]) { assert.match(t, re); assert.match(terms, re); }
 });
 test('other companies cost what the home page says they cost', async () => {
   const w = await site.phone(), t = await words(w, '/missed-call-options/'), home = await words(w, '/');

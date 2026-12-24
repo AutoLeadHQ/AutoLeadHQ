@@ -23,6 +23,14 @@ test('waiting times and refund use the numbers in the terms', () => {
     for (const m of t.matchAll(/(\d+)[ -]days?\b[^.]{0,60}refund|refund[^.]{0,60}?(\d+)[ -]days?\b/g)) assert.equal(m[1] || m[2], '30', `${p}: ${m[0]}`);
   }
 });
+test('no page promises a day for the number, our answer or the carriers: a person sets up the number, and the emails after paying say "a few days"', () => {
+  for (const p of PAGES) {
+    const t = plain(html[p]);
+    assert.doesNotMatch(t, /(?:within|in|after)(?: about)? (?:1|one|two|2) business days?|usually (?:takes )?a few business days|sometimes up to 2-3 weeks/i, p || 'home');
+    if (/number comes by email|It comes by email/.test(t)) assert.match(t, /plan on a few days, more around a holiday/, p || 'home');
+  }
+  assert.equal(plain(html['']).split("payment comes before your texts can start, and you'd be one of our first shops").length, 2);
+});
 test('no page offers phone support, and the ways to reach us match the terms', () => {
   // The live alhq-twilio passes an owner's text on to the team. The older copy in the outreach repo's main does not: don't judge by that one.
   assert.match(plain(html['terms/']), /replying to any of our texts/); assert.match(plain(html['']), /Reply to any of our texts or email/); assert.match(plain(html['about/']), /reply to any of our texts/);
