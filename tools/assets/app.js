@@ -1,0 +1,8 @@
+(function(){var API=window.CT_API,vid="";try{vid=localStorage.getItem("ct_vid")||"";if(!vid){vid=Math.random().toString(36).slice(2,12);localStorage.setItem("ct_vid",vid)}}catch(e){vid="anon"}
+var tool=document.body.getAttribute("data-tool")||"";
+function track(ev,meta){try{var d=JSON.stringify({event:ev,tool:tool,path:location.pathname,ref:document.referrer||"",vid:vid,meta:meta||null});if(navigator.sendBeacon)navigator.sendBeacon(API+"?route=event",new Blob([d],{type:"text/plain"}));else fetch(API+"?route=event",{method:"POST",body:d,keepalive:true})}catch(e){}}
+window.CT={track:track,vid:vid,tool:tool,post:function(route,body){body.vid=vid;return fetch(API+"?route="+route,{method:"POST",body:JSON.stringify(body)}).then(function(r){return r.json()})}};
+track("page_view");
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-cta]");if(a)track("cta_click",{to:a.getAttribute("data-cta")})});
+var lf=document.getElementById("leadform");if(lf)lf.addEventListener("submit",function(e){e.preventDefault();var m=document.getElementById("leadmsg");CT.post("lead",{email:document.getElementById("leademail").value,tool:tool,consent:document.getElementById("leadconsent").checked}).then(function(r){m.textContent=r.error?r.error:"Saved. Thanks!";m.className=r.error?"err":"ok"}).catch(function(){m.textContent="Couldn't save, please try again.";m.className="err"})});
+})();

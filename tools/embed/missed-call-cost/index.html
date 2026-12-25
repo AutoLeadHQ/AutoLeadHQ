@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missed-call cost calculator (embed) | AutoLeadHQ</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://autoleadhq.com/tools/missed-call-cost-calculator/">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:transparent}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d2430}
+.box{background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:16px;max-width:640px;margin:0 auto}
+h2{font-size:19px;line-height:1.2;margin:0 0 4px}p{margin:0}.sub{color:#5b6574;font-size:13px;margin-bottom:10px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+label{display:block;font-weight:600;font-size:13px;margin:0 0 3px;line-height:1.25}
+input{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #cdd3dd;border-radius:9px;background:#fff;color:#1d2430}
+input:focus{outline:2px solid #1f5fae;outline-offset:1px}
+.res{margin-top:12px;background:#fff7f2;border:1px solid #f4cdb8;border-radius:12px;padding:12px 14px}
+.big{font-size:clamp(26px,8vw,36px);font-weight:800;color:#c2410c;line-height:1.1;margin:2px 0}
+.m{color:#5b6574;font-size:12px;margin-top:6px}
+.cr{margin-top:10px;font-size:12px;color:#5b6574;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cr a{color:#1f5fae}
+@media(max-width:400px){.box{padding:12px}h2{font-size:17px}.res{padding:10px 12px}}
+@media(max-width:279px){.g{grid-template-columns:1fr}}
+</style><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://autoleadhq.com/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="AutoLeadHQ"></head>
+<body data-tool="embed_mcc">
+<div class="box">
+<h2>What do missed calls cost you?</h2>
+<p class="sub">Put in your own numbers. The ones below are only examples.</p>
+<div class="g">
+<div><label for="calls">Missed calls per week</label><input id="calls" type="number" inputmode="decimal" min="0" step="1" value="5"></div>
+<div><label for="newpct">New-job calls (%)</label><input id="newpct" type="number" inputmode="decimal" min="0" max="100" step="1" value="50"></div>
+<div><label for="bookpct">You'd book if answered (%)</label><input id="bookpct" type="number" inputmode="decimal" min="0" max="100" step="1" value="40"></div>
+<div><label for="ticket">Average first job ($)</label><input id="ticket" type="number" inputmode="decimal" min="0" step="10" value="350"></div>
+</div>
+<div class="res" aria-live="polite">
+<p>About <b id="jobs">0</b> jobs a month could be lost</p>
+<p class="big" id="month">$0 / month</p>
+<p><b id="year">$0</b> a year in first-job revenue</p>
+<p class="m">Math: calls per week x 52 / 12 x new-job share x booking rate x ticket. An estimate from your inputs, not a promise.</p>
+</div>
+<div class="cr"><span>Free calculator by <a id="credit" href="/tools/missed-call-cost-calculator/?utm_source=embed&amp;utm_medium=widget&amp;utm_campaign=embed_mcc" target="_blank" rel="noopener">AutoLeadHQ</a></span><a href="/tools/missed-call-cost-calculator/?utm_source=embed&amp;utm_medium=widget&amp;utm_campaign=embed_mcc_add#embed" target="_blank" rel="noopener">Add it to your site</a></div>
+</div>
+<script>
+(function(){
+var API="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/ctools-api";
+var framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
+var host="";try{var ao=location.ancestorOrigins;host=(ao&&ao.length?new URL(ao[ao.length-1]).hostname:(document.referrer?new URL(document.referrer).hostname:""))}catch(e){}
+function send(ev,meta){try{var d=JSON.stringify({event:ev,tool:"embed_mcc",path:location.pathname,ref:host?("https://"+host+"/"):"",vid:"",meta:meta});if(navigator.sendBeacon)navigator.sendBeacon(API+"?route=event",new Blob([d],{type:"text/plain"}));else fetch(API+"?route=event",{method:"POST",body:d,keepalive:true})}catch(e){}}
+var base={host:host||"(none)",framed:framed};
+send(framed?"embed_load":"embed_direct",base);
+function v(id){return Math.max(0,parseFloat(document.getElementById(id).value)||0)}
+var f=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}),used=false;
+function calc(){if(["calls","newpct","bookpct","ticket"].some(function(i){return!document.getElementById(i).value})){document.getElementById("jobs").textContent="-";document.getElementById("month").textContent="Fill in all four boxes";document.getElementById("year").textContent="-";return}var jobs=v("calls")*52/12*Math.min(v("newpct"),100)/100*Math.min(v("bookpct"),100)/100,m=jobs*v("ticket");
+document.getElementById("jobs").textContent=jobs.toFixed(1);document.getElementById("month").textContent=f.format(m)+" / month";document.getElementById("year").textContent=f.format(m*12)}
+Array.prototype.forEach.call(document.querySelectorAll("input"),function(i){i.addEventListener("input",function(){calc();if(!used){used=true;send("embed_use",base)}})});
+Array.prototype.forEach.call(document.querySelectorAll(".cr a"),function(a){a.addEventListener("click",function(){send(a.id==="credit"?"embed_credit":"embed_add_click",base)})});
+calc();
+})();
+</script>
+<script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=js" defer data-aimax-track></script></body></html>

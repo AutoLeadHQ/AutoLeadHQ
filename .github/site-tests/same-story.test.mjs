@@ -5,8 +5,10 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { start } from './lib.mjs';
 
 const ROOT = new URL('../../', import.meta.url).pathname, read = (p) => readFileSync(ROOT + p, 'utf8');
+// The free contractor tools moved here on Dec 25, 2026 with their own head, footer and privacy page. They name other companies' prices too, so only the tests at the end read them.
+const TOOLS = readdirSync(ROOT + 'tools', { recursive: true }).filter((f) => f.endsWith('/index.html')).map((f) => `tools/${f.slice(0, -10)}`);
 const PAGES = ['', ...readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(`${ROOT}${d.name}/index.html`)).map((d) => d.name + '/'), 'estimate-maker/es/'];
-const html = Object.fromEntries(PAGES.map((p) => [p, read(p + 'index.html')]));
+const html = Object.fromEntries([...PAGES, ...TOOLS].map((p) => [p, read(p + 'index.html')]));
 const plain = (h) => h.replace(/<script(?! type="application\/ld)[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#8209;|‑/g, '-').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const hidden = (p) => /name="robots" content="noindex/.test(html[p]);
 let site; before(async () => { site = await start(); }); after(() => site.stop());
@@ -53,8 +55,9 @@ test('titles and descriptions are there, short enough and not used twice', () =>
 });
 test('the sitemap lists every public page and nothing else, and each one is linked from another page', () => {
   const map = [...read('sitemap.xml').matchAll(/<loc>https:\/\/autoleadhq\.com\/(.*?)<\/loc>/g)].map((m) => m[1]).sort();
-  assert.deepEqual(map, PAGES.filter((p) => !hidden(p)).sort());
-  for (const p of map) assert.ok(PAGES.some((o) => o !== p && !hidden(o) && html[o].includes(`href="/${p}"`)), `nothing links to /${p}`);
+  const own = [...PAGES, ...TOOLS.filter((p) => !['tools/contact/', 'tools/privacy/', 'tools/terms/'].includes(p))];
+  assert.deepEqual(map, own.filter((p) => !hidden(p)).sort());
+  for (const p of map) assert.ok(own.some((o) => o !== p && !hidden(o) && html[o].includes(`href="/${p}"`)), `nothing links to /${p}`);
 });
 test('every link inside the site goes to a page and a spot that exist', () => {
   for (const [p, h] of [...Object.entries(html), ['404', read('404.html')]]) for (const [, to] of h.replace(/<script(?! type)[\s\S]*?<\/script>/g, '').matchAll(/href="((?:\/|#)[^"]*)"/g)) {
@@ -77,4 +80,17 @@ test('headings never skip a level, on any page', async () => {
     const w = await site.phone(), h = await (await w.open('/' + p)).$$eval('h1,h2,h3,h4', (x) => x.filter((e) => e.offsetParent).map((e) => +e.tagName[1]));
     assert.equal(h[0], 1, p); h.forEach((x, i) => assert.ok(!i || x - h[i - 1] <= 1, `${p} heading ${i}`)); await w.ctx.close();
   }
+});
+test('the free tools: our own price and the wait for the carriers are the ones in the terms, and each page has its own address and title', () => {
+  const ours = [...plain(html['terms/']).matchAll(/(?:Starter|Growth|Scale) (\$\d+)/g)].map((m) => m[1]), seen = new Set(); let prices = 0;
+  assert.ok(TOOLS.length > 30);
+  for (const p of TOOLS) {
+    const t = plain(html[p]);
+    for (const m of t.matchAll(/AutoLeadHQ(?:'s)?(?:,? Starter)?(?: \(ours\)|\(ours\))?(?: text-back)?(?: is| are)? (\$\d+)|(\$\d+) a month at AutoLeadHQ/g)) { prices++; assert.ok(ours.includes(m[1] || m[2]), `${p}: ${m[0]}`); }
+    assert.doesNotMatch(t, /usually (?:takes )?a few business days/i, p);
+    if (hidden(p)) continue;
+    const title = html[p].match(/<title>(.*?)<\/title>/)[1]; assert.ok(!seen.has(title), p); seen.add(title);
+    assert.ok(html[p].includes(`<link rel="canonical" href="https://autoleadhq.com/${p}"`), p);
+  }
+  assert.ok(prices >= 5, `${prices} prices found`);
 });

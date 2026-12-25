@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free HVAC Invoice Template (PDF, Excel, Fill-In &amp; Print)</title><meta name="description" content="Free HVAC invoice template with labor, parts, trip charge, tax, deposit and balance due that add up on their own. PDF, Excel or fill in and print. No email needed.">
+<link rel="canonical" href="https://autoleadhq.com/tools/hvac-invoice-template/"><meta property="og:title" content="Free HVAC Invoice Template (PDF, Excel, Fill-In &amp; Print)"><meta property="og:description" content="Free HVAC invoice template with labor, parts, trip charge, tax, deposit and balance due that add up on their own. PDF, Excel or fill in and print. No email needed."><meta property="og:url" content="https://autoleadhq.com/tools/hvac-invoice-template/"><meta property="og:type" content="article">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<style data-aimax-mobile="v1">:where(.btn + .btn){margin-left:10px}@media (max-width:640px){.btn:has(~ .btn):not(header .btn),.btn ~ .btn:not(header .btn){display:block;width:100%;box-sizing:border-box;margin:12px 0 0!important;text-align:center}.btn{text-align:center}header nav{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;row-gap:0}header nav a{display:inline-block;padding:10px 0;margin:0!important}footer a{display:inline-block;padding:6px 0;white-space:nowrap}input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]),select,textarea{font-size:16px!important}img{max-width:100%;height:auto}h1,h2,h3{overflow-wrap:break-word}}</style>
+<style>
+.steps li{margin:0 0 10px}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.grid2 .card{margin:0}.grid2 p{margin:.4em 0 0;font-size:15px;color:var(--muted)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.dl .btn{margin:0!important}.calcline{background:#eef4fc;border:1px solid #c9dbf2;border-radius:12px;padding:14px 16px}
+#doc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;font-size:14px}
+#doc input,#doc textarea{border:0;border-bottom:1px solid #7b8494;border-radius:0;padding:4px 2px;font-size:14px;background:transparent}#doc textarea{min-height:54px;border:1px solid #7b8494;border-radius:6px}
+#doc .dhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}#doc .shop{flex:1 1 260px}#doc .shop input.sname{font-size:20px;font-weight:800}
+#doc .dtitle{flex:0 1 260px;text-align:right}#doc .dtitle h2{margin:0 0 6px;color:var(--accent);font-size:24px;letter-spacing:.5px}
+#doc .kv{display:grid;grid-template-columns:120px 1fr;gap:4px 8px;align-items:end}#doc .kv label{margin:0;font-size:12px}
+#doc h3{background:#f1f3f7;font-size:12px;letter-spacing:.6px;text-transform:uppercase;padding:5px 8px;margin:18px 0 8px;border-radius:4px}
+#doc .two{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}@media(max-width:600px){#doc .two{grid-template-columns:1fr}#doc .dtitle{text-align:left}}
+#doc label{font-size:12px;margin:4px 0 0;color:var(--muted)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}#doc table{width:100%;border-collapse:collapse;min-width:520px}#doc th{font-size:12px;text-align:left;border-bottom:2px solid var(--ink);padding:4px}#doc td{border-bottom:1px solid var(--line);padding:2px 4px}#doc td.num,#doc th.num{text-align:right;white-space:nowrap}
+#doc .totals{margin-left:auto;max-width:300px}#doc .totals div{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--line)}#doc .totals .grand{font-weight:800;border-bottom:2px solid var(--ink)}
+#doc .sig{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}#doc .sig div{border-top:1px solid var(--ink);padding-top:4px;font-size:12px;color:var(--muted)}
+#doc .note{font-size:12px;color:var(--muted);font-style:italic}.addrow{margin-top:8px}
+@media screen and (max-width:600px){#doc table{min-width:0}#doc thead{display:none}#doc table,#doc tbody{display:block}#doc td{border:0;padding:2px 0;min-width:0}#doc td input:not([type=checkbox]){width:100%!important;min-height:40px}#doc td::before{display:block;font-size:12px;color:var(--muted);text-align:left}#doc tr{display:grid;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}#items tr{grid-template-columns:52px 72px 1fr 1fr}#items td:nth-child(2){grid-column:1/-1;grid-row:1}#items td:nth-child(1)::before{content:"Qty"}#items td:nth-child(2)::before{content:"Description"}#items td:nth-child(3)::before{content:"Taxable?"}#items td:nth-child(4)::before{content:"Unit price"}#items td:nth-child(5)::before{content:"Amount";text-align:right}#items td:nth-child(5){line-height:1.9}#doc .kv input,#doc .two input,#doc .shop input{min-height:40px}}
+#doc .pm{display:none}#doc [aria-invalid=true]{outline:2px solid #b3261e;background:#fff1f0}
+@media print{#doc .hasv{display:none!important}#doc .hasv + .pm{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#1d2430;text-align:inherit;padding:4px 2px}#doc .hasv + .pm.sname{font-size:20px;font-weight:800}#doc tr,#doc .sig,#doc .totals{break-inside:avoid}#doc td{vertical-align:top}header,footer,main > :not(#doc){display:none!important}#doc ::placeholder{color:transparent}#doc{border:0;padding:0;margin:0}#doc .noprint,.addrow{display:none!important}#doc input,#doc textarea{border-bottom:1px solid #999}#doc table{min-width:0}@page{margin:12mm}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this HVAC invoice template free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Download the PDF or the Excel file straight from this page, no email or account. The Excel version adds up the line items, tax, deposit and balance due for you."}}, {"@type": "Question", "name": "Do I charge sales tax on HVAC labor?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the state. Some states tax only the parts and materials, some also tax repair labor, and installation work is often treated differently from repairs. Check your state's revenue department. This is general information, not tax advice."}}, {"@type": "Question", "name": "What payment terms should I use?", "acceptedAnswer": {"@type": "Answer", "text": "For homeowners, most shops ask for payment when the work is done (\"due on receipt\"). For commercial customers, terms like net 15 or net 30 are common. Whatever you choose, print it on the invoice."}}, {"@type": "Question", "name": "Can I turn an estimate into an invoice?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Copy the line items from the signed estimate, add anything that changed on the job, and subtract the deposit already paid."}}]}</script><style data-ctn>.ferr{display:block;color:#b3261e;font-size:14px;font-weight:600;margin-top:4px}.ferr:empty{display:none}[aria-invalid=true]{border-color:#b3261e!important;outline:2px solid #b3261e}.scope{border-left:4px solid #d08a00;padding:4px 14px;margin:16px 0;font-size:15px}@media print{.card{break-inside:avoid;box-shadow:none}}</style>
+<script data-ctn>
+var CTN=(function(){
+// Reads what people really type or paste: 1200, 1,200.50, $1,200, 30%. Anything unclear is an error, never a guess.
+function parse(raw,k){var s=String(raw==null?"":raw).replace(/[\s\u00a0\u202f]/g,"").replace(/\u2212/g,"-");if(!s)return{empty:true,v:0};
+var neg=false,m=/^\((.*)\)$/.exec(s);if(m){neg=true;s=m[1]}
+if(s.charAt(0)==="-"){neg=!neg;s=s.slice(1)}
+if(k!=="pct"&&s.charAt(0)==="$"){s=s.slice(1);if(s.charAt(0)==="-"&&!neg){neg=true;s=s.slice(1)}}
+if(k==="pct")s=s.replace(/%$/,"");
+if(!/^(\d+|\d{1,3}(,\d{3})+)(\.\d*)?$|^\.\d+$/.test(s))return{bad:true,v:0};
+var v=parseFloat(s.replace(/,/g,""));return{v:neg&&v?-v:v}}
+function nice(n){return n.toLocaleString("en-US")}
+function check(f,raw){var p=parse(raw,f.k),e="";
+if(p.empty)e=f.req?"Fill this in.":"";
+else if(p.bad)e="Use a plain number, like 1200 or 1,200.50.";
+else if(p.v<0)e="This can't be negative.";
+else if(f.pos&&p.v===0)e="Enter more than 0.";
+else if(f.min!=null&&p.v<f.min)e="Enter "+nice(f.min)+" or more.";
+else if(f.max!=null&&p.v>f.max)e="Enter "+nice(f.max)+" or less.";
+else if(f.int&&p.v%1!==0)e="Use a whole number.";
+return{v:e?null:p.v,e:e}}
+function show(i,e){var id=i.id+"_err",x=document.getElementById(id);if(!x){x=document.createElement("span");x.className="ferr";x.id=id;i.parentNode.appendChild(x);
+var h=i.parentNode.querySelector(".hint"),d=id;if(h){if(!h.id)h.id=i.id+"_hint";d=h.id+" "+id}i.setAttribute("aria-describedby",d)}
+if(x.textContent!==e)x.textContent=e;if(e)i.setAttribute("aria-invalid","true");else i.removeAttribute("aria-invalid")}
+function read(F){var v={},ok=true;F.forEach(function(f){var i=document.getElementById(f.id),r=f.skip?{v:0,e:""}:check(f,i.value);show(i,r.e);if(r.e)ok=false;v[f.id]=r.v});return{ok:ok,v:v}}
+function f1(x){return x>0&&x<0.05?"under 0.1":x.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})}
+return{parse:parse,check:check,read:read,f1:f1,BAD:"Check your numbers"}})();
+if(typeof module!=="undefined")module.exports=CTN;
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://autoleadhq.com/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="AutoLeadHQ"></head><body data-tool="tpl_invoice">
+<header class="top"><div class="wrap"><a class="brand" href="/">AutoLead<span>HQ</span></a><nav><a href="/tools/">Free tools</a><a href="/tools/qualified-overtime-code-tt-calculator/">W-2 overtime</a><a href="/tools/missed-call-cost-calculator/">Missed calls</a><a href="/tools/google-review-qr-code/">Review QR</a></nav></div></header>
+<main class="wrap">
+<h1>Free HVAC invoice template</h1>
+<p class="lede">A clean, one-page invoice for heating and cooling jobs: labor, parts, trip or diagnostic fee, tax, deposit and balance due. The Excel file and the fill-in version below do the math for you. No signup, no email.</p>
+<div class="card noprint"><b>Download it free</b> <span class="hint">No email, no signup. Edit anything.</span>
+<div class="dl" style="margin-top:10px"><a class="btn" href="/tools/downloads/hvac-invoice-template.pdf" download data-cta="dl_pdf">PDF (print-ready)</a><a class="btn ghost" href="/tools/downloads/hvac-invoice-template.xlsx" download data-cta="dl_xlsx">Excel (.xlsx, adds up)</a><a class="btn ghost" href="#doc">Fill in below, then print</a></div>
+<p class="hint" style="margin:10px 0 0">One page, US Letter. The Excel file works in Excel, Google Sheets and Numbers: yellow cells are for you, the totals calculate themselves.</p></div>
+<h2 class="noprint">Fill it in on this page</h2>
+<p class="hint noprint">Type straight into the form below. Your shop name, address, phone, license number and tax rate are remembered on this device for next time; nothing is sent anywhere. Then press Print and choose "Save as PDF" or your printer.</p>
+<div id="doc">
+<div class="dhead"><div class="shop">
+<input class="sname keep" id="s_name" maxlength="80" placeholder="Your Shop Heating &amp; Air" aria-label="Shop name">
+<input class="keep" id="s_addr" maxlength="120" placeholder="Shop address" aria-label="Shop address">
+<input class="keep" id="s_phone" type="tel" maxlength="40" placeholder="Phone" aria-label="Shop phone">
+<input class="keep" id="s_lic" maxlength="60" placeholder="License #" aria-label="License number">
+</div><div class="dtitle">
+<h2>HVAC INVOICE</h2><div class="kv">
+<label for="h_invoice">Invoice #</label><input id="h_invoice" maxlength="80">
+<label for="h_invoicedate">Invoice date</label><input id="h_invoicedate" maxlength="80">
+<label for="h_duedate">Due date</label><input id="h_duedate" maxlength="80">
+<label for="h_workorderjob">Work order / job #</label><input id="h_workorderjob" maxlength="80">
+</div></div></div>
+<h3>Bill to</h3><div class="two"><div><label for="f_name">Name</label><input id="f_name" maxlength="120"></div><div><label for="f_billingaddress">Billing address</label><input id="f_billingaddress" maxlength="120"></div><div><label for="f_phone">Phone</label><input id="f_phone" type="tel" maxlength="120"></div><div><label for="f_email">Email</label><input id="f_email" type="email" maxlength="120"></div></div>
+<h3>Job</h3><div class="two"><div><label for="f_serviceaddress">Service address</label><input id="f_serviceaddress" maxlength="120"></div><div><label for="f_servicedate">Service date</label><input id="f_servicedate" maxlength="120"></div><div><label for="f_technician">Technician</label><input id="f_technician" maxlength="120"></div><div><label for="f_equipmentserviced">Equipment serviced</label><input id="f_equipmentserviced" maxlength="120"></div></div>
+<h3><label for="t_workperformed" style="margin:0;color:inherit;font-size:inherit">Work performed</label></h3><textarea id="t_workperformed" rows="4" maxlength="1500"></textarea>
+<h3>Charges</h3><div class="tscroll"><table id="items"><thead><tr><th style="width:60px">Qty</th><th>Description</th><th style="width:70px">Taxable?</th><th class="num" style="width:100px">Unit price</th><th class="num" style="width:90px">Amount</th></tr></thead><tbody></tbody></table></div>
+<button type="button" class="btn small ghost addrow" id="addrow">+ Add a line</button>
+<div class="two" style="margin-top:14px"><div>
+<label for="a_warrantyandnotes"><b>Warranty and notes</b></label><textarea id="a_warrantyandnotes" rows="2" maxlength="1200"></textarea>
+</div><div class="totals" id="totals"></div></div>
+<div class="noprint hint" style="margin-top:6px"><label for="taxrate" style="display:inline;margin:0">Tax rate %</label> <input id="taxrate" class="keep" inputmode="decimal" style="width:70px;border:1px solid #7b8494;border-radius:6px" value="0"> (only lines marked taxable) <label for="discmode" style="display:inline;margin:0 0 0 10px">Discount comes off</label> <select id="discmode" class="keep" style="width:auto;padding:4px"><option value="all">all lines, shared by price</option><option value="taxable">taxable lines first</option><option value="non">lines not taxed first</option></select></div>
+<p class="note">Payment terms: ________   Pay by: cash / check / card / ________   Thank you for your business.</p></div>
+<p id="docmsg" class="noprint hint" role="status"></p>
+<p class="noprint"><button type="button" class="btn" data-print>Print or save as PDF</button></p>
+<p class="hint noprint">The phone number on this invoice is the one they'll call next time. If you can't pick up, AutoLeadHQ texts them back. It's a paid service from the people who made this page. <a href="/try/?src=ct-invoice" data-cta="alhq_try">See the text they get</a></p>
+<div class="noprint">
+<div class="scope"><b>What this form does not cover:</b> it does not know your sales tax rules. You choose the rate and which lines are taxed. How a discount changes the tax also depends on your state, so pick the matching choice next to the tax rate and check it with your revenue department. It does not add lien notices or late-fee wording. General information, not tax or legal advice.</div>
+<h2>How to fill in an HVAC invoice</h2>
+<ol class="steps">
+<li><b>Your details at the top:</b> shop name, address, phone and your contractor license number. Some states and cities require the license number on paperwork and ads; it also tells the customer you are legit.</li>
+<li><b>Invoice number and dates:</b> a new number for every invoice (never reuse one), the invoice date and the date payment is due. Add the work order or job number so you can find the tech's notes later.</li>
+<li><b>Bill to and service address:</b> they are often different, for example a landlord or property manager paying for a tenant's furnace repair. Put both.</li>
+<li><b>Work performed:</b> one or two plain sentences ("Replaced failed 45/5 MFD run capacitor on condenser, tested operation, system cooling normally"). Customers pay faster when they understand what they are paying for.</li>
+<li><b>Charges, line by line:</b> labor, each part, the trip or diagnostic fee, and any discount. Mark each line taxable or not.</li>
+<li><b>Tax:</b> whether sales tax applies to parts only, or to repair labor too, depends on your state and sometimes the type of job. Check with your state's revenue department and set the rate once.</li>
+<li><b>Deposit and balance due:</b> subtract anything already paid so the customer sees exactly what is left. Add your payment terms and the ways you take payment.</li>
+</ol>
+<h2>Tips that get HVAC invoices paid faster</h2>
+<div class="grid2">
+<div class="card"><b>Invoice before you leave</b><p>The customer is there, the work is fresh, and you can take payment on the spot. Waiting until Friday turns a 2-minute job into a collections job.</p></div>
+<div class="card"><b>Say what you did, not just what it cost</b><p>"Labor 1.5 h" gets questioned. "Cleaned flame sensor, replaced cracked igniter, checked gas pressure" does not.</p></div>
+<div class="card"><b>State the warranty</b><p>Write your labor warranty and note that parts carry the manufacturer's warranty. It answers the first question on every callback.</p></div>
+<div class="card"><b>Price for profit</b><p>A 50% markup on a part is only a 33% margin. The free <a href="https://sheets.ai-systems.cc/free/?ref=tools" data-cta="sheets">markup vs margin calculator</a> shows the price for the margin you want.</p></div>
+</div>
+<h2>Work order, estimate or invoice?</h2>
+<div class="tscroll"><table class="cmp" style="width:100%;border-collapse:collapse;min-width:480px"><thead><tr><th style="text-align:left">Form</th><th style="text-align:left">When</th><th style="text-align:left">What it does</th></tr></thead><tbody>
+<tr><td><a href="/tools/hvac-estimate-template/">Estimate</a></td><td>Before the job</td><td>Shows the price and options, and gets the customer's yes in writing.</td></tr>
+<tr><td><a href="/tools/hvac-work-order-template/">Work order</a></td><td>During the job</td><td>Records the equipment, what was found, readings, parts, time and sign-off.</td></tr>
+<tr><td><a href="/tools/hvac-invoice-template/">Invoice</a></td><td>After the job</td><td>Bills for the work, with tax, deposit, balance due and payment terms.</td></tr>
+</tbody></table></div><style>.cmp td,.cmp th{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top;font-size:15px}</style>
+<p class="calcline">Every call that rings out is a job that never gets a work order. See what missed calls cost your shop with the free <a href="/tools/missed-call-cost-calculator/?ref=tpl" data-cta="calc">missed-call cost calculator</a>.</p>
+<h2>Questions</h2>
+<h3>Is this HVAC invoice template free?</h3><p>Yes. Download the PDF or the Excel file straight from this page, no email or account. The Excel version adds up the line items, tax, deposit and balance due for you.</p><h3>Do I charge sales tax on HVAC labor?</h3><p>It depends on the state. Some states tax only the parts and materials, some also tax repair labor, and installation work is often treated differently from repairs. Check your state's revenue department. This is general information, not tax advice.</p><h3>What payment terms should I use?</h3><p>For homeowners, most shops ask for payment when the work is done ("due on receipt"). For commercial customers, terms like net 15 or net 30 are common. Whatever you choose, print it on the invoice.</p><h3>Can I turn an estimate into an invoice?</h3><p>Yes. Copy the line items from the signed <a href="/tools/hvac-estimate-template/">estimate</a>, add anything that changed on the job, and subtract the deposit already paid.</p>
+<h2>More free paperwork and tools</h2>
+<ul><li><a href="/tools/hvac-work-order-template/">HVAC work order template</a></li><li><a href="/tools/hvac-estimate-template/">HVAC estimate template</a></li><li><a href="/tools/hourly-rate-calculator/">Hourly rate calculator</a></li><li><a href="https://sheets.ai-systems.cc/free/?ref=tools">Markup vs margin calculator</a></li></ul>
+</div>
+<p class="hint">Also free on this site: <a href="/on-call-pay-calculator/">on-call pay calculator</a> · <a href="/estimate-maker/">estimate maker</a> · <a href="/after-hours-call-sheet/">after-hours call sheet</a> · <a href="/call-forwarding-codes/">codes to forward missed calls</a></p>
+</main>
+<footer><div class="wrap"><a href="/tools/">All free tools</a><a href="/">AutoLeadHQ</a><a href="/tools/contact/">Contact</a><a href="/tools/privacy/">Privacy</a><a href="/tools/terms/">Terms</a>
+<p>Free tools for HVAC, plumbing, electrical and roofing shops, made by <a href="/?ref=tools">AutoLeadHQ</a>: when you miss a call, we text the caller back. © 2026 AutoLeadHQ, 223 South Market Street, Solon, IA 52333</p></div></footer>
+<script>window.CT_API="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/ctools-api";</script><script src="/tools/assets/app.js"></script>
+<script>
+(function(){var K="invoice",ROWS=5,THIRD="Taxable?",TOT=["Subtotal", "Discount", "Tax", "Total", "Deposit / paid", "Balance due"];function el(i){return document.getElementById(i)}
+
+// cents(): round half a cent up, away from zero, without the 1.005 floating point slip
+function cents(n){var a=Math.round(parseFloat((Math.abs(n)*100).toPrecision(13)))/100;return n<0&&a?-a:a}
+function money(n){n=cents(n);return(n<0?"-$":"$")+Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+var bad=[],notes=[];
+function flag(f,m){if(m){f.setAttribute("aria-invalid","true");bad.push([f,m])}else f.removeAttribute("aria-invalid")}
+function val(f,k,o){o=o||{};if(!f)return 0;var r=CTN.parse(f.value,k),m="";if(r.bad)m="Use a plain number, like 1200 or 1,200.50.";else if(!o.neg&&r.v<0)m="This can't be negative.";else if(Math.abs(r.v)>(o.max||10000000))m=o.msg||"That number is too big.";flag(f,m);return m?0:r.v}
+// what you typed, as plain wrapping text for the printed page (boxes cut long text off)
+function sync(){document.querySelectorAll("#doc input:not([type=checkbox]),#doc textarea").forEach(function(f){if(f.closest(".noprint"))return;var m=f.nextElementSibling;if(!m||!m.classList.contains("pm")){m=document.createElement("span");m.className="pm"+(f.classList.contains("sname")?" sname":"");m.setAttribute("aria-hidden","true");f.parentNode.insertBefore(m,f.nextSibling)}
+var x=f.value.trim()||(f.classList.contains("q")?f.placeholder:"");if(m.textContent!==x)m.textContent=x;f.classList.toggle("hasv",!!x)})}
+var tb=document.querySelector("#items tbody");function addRow(){var tr=document.createElement("tr");var third=THIRD==="Part #"?'<input aria-label="Part number">':'<input type="checkbox" checked aria-label="Taxable" style="width:auto">';tr.innerHTML='<td><input class="q" inputmode="decimal" aria-label="Quantity" style="width:50px"></td><td><input aria-label="Description"></td><td>'+third+'</td><td class="num"><input class="u" inputmode="decimal" aria-label="Unit price" style="width:85px;text-align:right"></td><td class="num a"></td>';tb.appendChild(tr)}
+for(var i=0;i<ROWS;i++)addRow();el("addrow").addEventListener("click",function(){addRow();CT.track("add_row")});
+function calc(){bad=[];notes=[];var parts=0,taxable=0;tb.querySelectorAll("tr").forEach(function(tr){var qi=tr.querySelector(".q"),ui=tr.querySelector(".u"),a=tr.querySelector(".a"),q=val(qi,"n",{neg:1}),u=val(ui,"$",{neg:1});
+qi.placeholder=!qi.value.trim()&&ui.value.trim()?"1":"";if(qi.placeholder){q=1;notes.push("A line with no quantity is counted as 1.")}
+if(!ui.value.trim()){a.textContent="";return}var v=cents(q*u);a.textContent=bad.some(function(b){return b[0]===qi||b[0]===ui})?"-":money(v);parts=cents(parts+v);var cb=tr.querySelector("input[type=checkbox]");if(!cb||cb.checked)taxable=cents(taxable+v)});
+var labor=0;document.querySelectorAll("#labor tbody tr").forEach(function(tr){var h=tr.querySelector(".lh"),r=tr.querySelector(".lr"),t=tr.querySelector(".lt"),hv=val(h,"n",{max:1000}),rv=val(r,"$");if(!h.value.trim()||!r.value.trim()){t.textContent="";if(h.value.trim()||r.value.trim())notes.push("Labor needs both hours and a rate. A line missing one is not in the total.");return}var v=cents(hv*rv);t.textContent=money(v);labor=cents(labor+v)});
+var rate=val(el("taxrate"),"pct",{max:30,msg:"Tax rate should be 30% or less."})/100,v={};
+if(K==="work-order"){var trip=val(el("x_trip"),"$"),mode=el("taxmode").value;v.Parts=parts;v.Labor=labor;v["Trip / diagnostic"]=trip;v.Subtotal=cents(parts+labor+trip);v.Tax=cents(Math.max(0,mode==="none"?0:mode==="parts"?parts:v.Subtotal)*rate);v.Total=cents(v.Subtotal+v.Tax)}
+else{var di=el("x_disc"),disc=cents(val(di,"$")),dep=cents(val(el("x_dep"),"$")),dm=el("discmode").value;
+if(disc>0&&disc>Math.max(0,parts))flag(di,"The discount is more than the subtotal.");
+var off=dm==="taxable"?disc:dm==="non"?Math.max(0,disc-Math.max(0,parts-taxable)):parts>0?disc*Math.min(1,Math.max(0,taxable/parts)):0;
+v.Subtotal=parts;v.Discount=disc;v.Tax=cents(Math.max(0,taxable-off)*rate);v.Total=cents(parts-disc+v.Tax);v[TOT[4]]=dep;v[TOT[5]]=cents(v.Total-dep);
+if(dep>0&&v[TOT[5]]<0)notes.push(TOT[4]+" is more than the total by "+money(-v[TOT[5]])+".")}
+TOT.forEach(function(t){var o=el("o_"+t.replace(/[^a-z]/gi,""));if(o)o.textContent=bad.length?"-":money(v[t]||0)});
+var rt=CTN.parse(el("taxrate").value,"pct"),or=el("o_rate");if(or)or.textContent=rt.bad?"":"("+(rt.v||0)+"%)";
+var d=el("docmsg"),m=bad.length?"Fix the box marked in red: "+bad[0][1]:notes[0]||"";if(d.textContent!==m)d.textContent=m;d.className="noprint "+(bad.length?"ferr":"hint");sync()}
+var box=el("totals");box.innerHTML=TOT.map(function(t){var id=t.replace(/[^a-z]/gi,"");var edit={"Trip / diagnostic":"x_trip","Discount":"x_disc","Deposit / paid":"x_dep","Deposit required":"x_dep"}[t];var grand=(t==="Total"||t==="Balance due"||t==="Due on completion")?' class="grand"':'';
+return '<div'+grand+'><span>'+t+(t==="Tax"?' <span class="hint" id="o_rate"></span>':'')+'</span>'+(edit?'<input id="'+edit+'" inputmode="decimal" aria-label="'+t+'" placeholder="$0.00" style="width:90px;text-align:right">':'<span id="o_'+id+'"></span>')+'</div>'}).join("");
+var used=false;document.getElementById("doc").addEventListener("input",function(e){calc();if(e.target.classList.contains("keep")){try{localStorage.setItem("tpl_"+e.target.id,e.target.value)}catch(x){}}if(!used){used=true;CT.track("tool_use")}});
+document.querySelectorAll("#doc .keep").forEach(function(f){try{var s=localStorage.getItem("tpl_"+f.id);if(s!==null)f.value=s}catch(x){}});
+// money boxes show dollars and cents once you leave them
+document.getElementById("doc").addEventListener("change",function(e){var f=e.target;
+if(/^x_/.test(f.id)&&f.value.trim()){var r=CTN.parse(f.value,"$");if(!r.bad&&r.v>=0)f.value=money(r.v)}});
+document.querySelectorAll("[data-print]").forEach(function(b){b.addEventListener("click",function(){calc();if(bad.length){bad[0][0].focus();return}CT.track("print");window.print()})});
+document.addEventListener("change",calc);window.addEventListener("beforeprint",sync);calc();})();
+</script>
+<script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=js" defer data-aimax-track></script></body></html>

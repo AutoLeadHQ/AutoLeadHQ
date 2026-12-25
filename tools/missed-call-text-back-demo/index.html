@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missed-Call Text-Back Example: See the Text Your Customer Gets | Free</title><meta name="description" content="Type your shop's name and trade and see a missed-call text-back play out on a phone: the automatic text, the customer's reply, and the job details that land on your cell. Free, nothing to install.">
+<link rel="canonical" href="https://autoleadhq.com/tools/missed-call-text-back-demo/"><meta property="og:title" content="Missed-Call Text-Back Example: See the Text Your Customer Gets"><meta property="og:description" content="Type your shop's name and see the exact text a missed caller would get, the reply, and the job details sent to your cell."><meta property="og:url" content="https://autoleadhq.com/tools/missed-call-text-back-demo/">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<style>
+.simgrid{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start}@media(max-width:700px){.simgrid{grid-template-columns:1fr}.simgrid>div:last-child{order:-1}}
+.phone{background:#111;border-radius:34px;padding:12px;max-width:300px;margin:0 auto;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.screen{background:#fff;border-radius:24px;min-height:470px;overflow:hidden;display:flex;flex-direction:column}
+.sbar{background:#f2f3f6;padding:10px 14px;font-size:13px;color:#5b6574;border-bottom:1px solid #e3e7ee;text-align:center}.sbar b{display:block;color:#1d2430;font-size:15px}
+.msgs{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1;font-size:15px;line-height:1.4}
+.b{white-space:pre-line;max-width:84%;padding:8px 12px;border-radius:16px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .35s,transform .35s}.b.in{opacity:1;visibility:visible;transform:none}
+.b.shop{align-self:flex-start;background:#e9ecf2;color:#1d2430;border-bottom-left-radius:4px}.b.cust{align-self:flex-end;background:#0b6bd6;color:#fff;border-bottom-right-radius:4px}
+.b.sys{align-self:center;background:none;color:#5b6574;font-size:12px;padding:2px}
+.alert{border:1px solid #c9dbf2;background:#eef4fc;border-radius:12px;padding:12px;font-size:15px;margin-top:10px}
+.tabs{display:flex;gap:8px;justify-content:center;margin:10px 0}.tabs button{font:inherit;font-size:14px;border:1px solid #cdd3dd;background:#fff;border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer}.tabs button.on{background:#1d2430;color:#fff;border-color:#1d2430}
+.faq{border-top:1px solid #e3e7ee;padding:10px 0}.faq summary{cursor:pointer;padding:6px 0;list-style-position:outside}.faq p{margin:8px 0 4px}#offer[hidden]{display:none!important}.note{font-size:13px;color:#5b6574;text-align:center;margin-top:8px}
+</style>
+<style data-aimax-mobile="v1">:where(.btn + .btn){margin-left:10px}@media (max-width:640px){.btn:has(~ .btn):not(header .btn),.btn ~ .btn:not(header .btn){display:block;width:100%;box-sizing:border-box;margin:12px 0 0!important;text-align:center}.btn{text-align:center}header nav{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;row-gap:0}header nav a{display:inline-block;padding:10px 0;margin:0!important}footer a{display:inline-block;padding:6px 0;white-space:nowrap}input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]),select,textarea{font-size:16px!important}img{max-width:100%;height:auto}h1,h2,h3{overflow-wrap:break-word}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it legal to text someone who just called my shop?","acceptedAnswer":{"@type":"Answer","text":"A missed-call text-back sends one text, to the person who just called you, about that call. It answers a call the customer started; it is not a marketing message and it never goes to a list. Anyone can reply STOP and they get no more texts. This is general information, not legal advice, and some states add their own rules."}},{"@type":"Question","name":"Do I need 10DLC registration?","acceptedAnswer":{"@type":"Answer","text":"US phone carriers require any business that texts customers from software over a regular local number to register its business and what the texts are for (10DLC). Unregistered business texts get filtered or blocked. If you set up an auto-text yourself, you file it through your texting provider."}},{"@type":"Question","name":"How does opt-out work?","acceptedAnswer":{"@type":"Answer","text":"Any customer can reply STOP and the system stops texting that number for good. It never texts people who didn't call you, and it never sends promotions or blasts."}}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://autoleadhq.com/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="AutoLeadHQ"></head><body data-tool="missed_call_sim">
+<header class="top"><div class="wrap"><a class="brand" href="/">AutoLead<span>HQ</span></a><nav><a href="/tools/">Free tools</a><a href="/tools/qualified-overtime-code-tt-calculator/">W-2 overtime</a><a href="/tools/missed-call-cost-calculator/">Missed calls</a><a href="/tools/google-review-qr-code/">Review QR</a></nav></div></header>
+<main class="wrap">
+<h1>Missed-call text-back: see the text your customer gets</h1>
+<p class="lede">Put in your shop's name and trade. The phone shows what happens when a homeowner calls, nobody picks up, and an automatic text goes out within seconds. Tap "Your cell" to see the job summary that would land on your phone.</p>
+<div class="simgrid">
+<div class="card" style="margin-top:0">
+<label for="shop">Your shop's name</label><input id="shop" maxlength="60" placeholder="e.g. Miller Heating &amp; Air" autocomplete="organization">
+<label for="trade">Your trade</label><select id="trade"><option value="hvac">Heating &amp; air (HVAC)</option><option value="plumbing">Plumbing</option><option value="electrical">Electrical</option><option value="roofing">Roofing</option><option value="garage">Garage doors</option></select>
+<label for="city">Town you serve (optional)</label><input id="city" maxlength="40" placeholder="e.g. Cedar Rapids">
+<p style="margin-top:14px"><button class="btn" id="play" type="button">Play the missed call</button> <button class="btn ghost small" id="copy" type="button">Copy the opening text</button></p>
+<p class="hint" id="copymsg"></p>
+<div class="tpl" id="opener" aria-live="polite"></div>
+<p class="hint">Want to text it yourself? The <a href="/?ref=tools-sim#demo" data-cta="alhq_live">live demo on AutoLeadHQ</a> answers whatever you type, like a real customer conversation.</p>
+</div>
+<div>
+<div class="tabs" role="tablist"><button type="button" class="on" data-v="cust" role="tab" aria-selected="true">Customer's phone</button><button type="button" data-v="owner" role="tab" aria-selected="false">Your cell</button></div>
+<div class="phone"><div class="screen"><div class="sbar" id="sbar"><b id="sbname">Your shop</b>Text message</div><div class="msgs" id="msgs"></div></div></div>
+<p class="note">Example conversation, written for illustration. Real replies depend on what your customer writes.</p>
+<div class="card" id="offer" hidden style="margin-top:14px;text-align:center"><p style="margin:0 0 10px"><b id="offh"></b><br>$149 a month, no setup fee, cancel anytime. You keep your number and we set it up.</p><a class="btn" href="/?ref=demo-email#get-started" data-cta="alhq_email">Get started</a><p class="hint" style="margin:10px 0 0">Or just reply to our email with any question.</p></div>
+</div>
+</div>
+
+<div class="card result"><h2 style="margin-top:0">What one saved call is worth</h2>
+<p style="margin:0">If the text-back saves one <span id="tw">no-heat</span> call a week that you'd have lost, at a <b id="tk">$350</b> first-job ticket, that's about <b class="big" id="yr" style="font-size:28px">$18,200</b> a year. Use the <a href="/tools/missed-call-cost-calculator/">missed-call cost calculator</a> with your own numbers.</p>
+<p class="hint">Math: 1 job a week x 52 x the example ticket for your trade. An example, not a promise.</p></div>
+
+<div class="card cta noprint"><h2 style="margin-top:0">Want this running on your number?</h2>
+<p><b>AutoLeadHQ</b> sets it up for you: missed callers get a text from your shop's name within seconds, it asks what's wrong, the address and a good callback time, and sends every reply to your cell. You keep your number and turn on call forwarding once. It never quotes prices or promises a time, and if a customer mentions a gas smell, a CO alarm or flooding, the text tells them to get out and call 911 or the gas company right away. Starter is $149/month, no setup fee, month to month.</p>
+<p><a class="btn" href="/try/?src=ct-demo#setup" data-cta="alhq_try">See how setup works and what it costs</a> <span class="hint">AutoLeadHQ made this page.</span></p></div>
+
+<div class="card" id="texting-rules"><h2 style="margin-top:0">Texting rules: is this allowed?</h2>
+<details class="faq" data-q="legal"><summary><b>Is it legal to text someone who just called my shop?</b></summary>
+<p>A missed-call text-back sends one text, to the person who just called you, about that call. It answers a call the customer started; it is not a marketing message and it never goes to a list. Anyone can reply STOP and they get no more texts. This is general information, not legal advice, and some states add their own rules.</p></details>
+<details class="faq" data-q="10dlc"><summary><b>Do I need 10DLC registration?</b></summary>
+<p>Someone has to file it. US phone carriers require any business that texts customers from software over a regular local number to register its business and what the texts are for. That registration is called 10DLC, and unregistered business texts get filtered or blocked. If you set up an auto-text yourself, you file it through your texting provider. With AutoLeadHQ we file it for you after sign-up, and texts start the day carriers approve it: sometimes in a few business days, but plan on up to 2-3 weeks.</p></details>
+<details class="faq" data-q="optout"><summary><b>How does opt-out work?</b></summary>
+<p>Any customer can reply STOP and the system stops texting that number for good. It never texts people who didn't call you, and it never sends promotions or blasts.</p></details>
+<details class="faq" data-q="ownphone"><summary><b>Can I just auto-text from my own cell?</b></summary>
+<p>Sometimes, for a one-person shop. Here is how on iPhone, Android and Google Voice, and where it falls short: <a href="/tools/missed-call-text-back-on-your-own-phone/">missed-call text-back on your own phone</a>.</p></details>
+<p class="hint" style="margin-bottom:0">More straight answers in the <a href="/?ref=tools-sim-faq#faq" data-cta="alhq_faq">AutoLeadHQ FAQ</a>.</p>
+</div>
+<h2>Why a text-back works</h2>
+<p>Most people who reach voicemail don't leave one; they call the next shop on the list. A text that arrives within seconds keeps the conversation with you: the customer can say what's wrong and where while you're still on the job, and you call back knowing exactly what you're walking into.</p>
+<h2>What a good missed-call text says</h2>
+<ul><li><b>Your shop's name first</b>, so they know who's texting.</li><li><b>One easy question</b>: what's going on and the address. Not a form, not a link.</li><li><b>No prices and no arrival times</b>. Those stay your call when you phone back.</li><li><b>A safety line</b> for gas smells, CO alarms or flooding: get out first, then call 911 or the utility from outside.</li><li><b>Honest about being automatic</b> if the customer asks. It's your shop's text assistant, not a person pretending.</li></ul>
+<h2>Do I need new software or a new number?</h2>
+<p>No for the number: you keep the one on your trucks and your Google profile, and forward unanswered calls to the text-back line. Some field service apps include a basic auto-text; compare options and prices on <a href="/tools/answering-service-vs-text-back/">answering service vs text-back</a>.</p>
+</main>
+<footer><div class="wrap"><a href="/tools/">All free tools</a><a href="/">AutoLeadHQ</a><a href="/tools/contact/">Contact</a><a href="/tools/privacy/">Privacy</a><a href="/tools/terms/">Terms</a>
+<p>Free tools for HVAC, plumbing, electrical and roofing shops, made by <a href="/?ref=tools">AutoLeadHQ</a>: when you miss a call, we text the caller back. © 2026 AutoLeadHQ, 223 South Market Street, Solon, IA 52333</p></div></footer>
+<script>window.CT_API="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/ctools-api";</script><script src="/tools/assets/app.js"></script>
+<script>
+(function(){
+var T={hvac:{suf:"Heating & Air",w:"no-heat",t:350,c:"Hi, our furnace stopped working and it's getting cold in here.",a:"It's 1420 Oak St. Blowing cold air since this morning, thermostat is set to 70.",s:"No heat - furnace blowing cold since this morning"},
+plumbing:{suf:"Plumbing",w:"leaking water heater",t:400,c:"Hi, there's water all over the floor around our water heater.",a:"1420 Oak St. It's leaking from the bottom, I shut the water off to it.",s:"Water heater leaking from bottom, water shut off"},
+electrical:{suf:"Electric",w:"no-power",t:300,c:"Hi, half the outlets in our kitchen stopped working.",a:"1420 Oak St. Breaker won't stay on when I reset it.",s:"Kitchen outlets dead, breaker keeps tripping"},
+roofing:{suf:"Roofing",w:"roof leak",t:500,c:"Hi, we've got water coming through the ceiling after the storm.",a:"1420 Oak St. Upstairs bedroom, a bucket is catching it for now.",s:"Ceiling leak after storm, upstairs bedroom"},
+garage:{suf:"Garage Doors",w:"stuck-door",t:250,c:"Hi, our garage door won't open and the car is stuck inside.",a:"1420 Oak St. I heard a loud bang, I think a spring broke.",s:"Door won't open, likely broken spring, car inside"}};
+var q=new URLSearchParams(location.search),$=function(i){return document.getElementById(i)};
+if(q.get("shop"))$("shop").value=q.get("shop").slice(0,60);if(q.get("trade")&&T[q.get("trade")])$("trade").value=q.get("trade");if(q.get("city"))$("city").value=q.get("city").slice(0,40);
+var view="cust",timers=[],used=false,seen={},f=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+function d(){var k=$("trade").value,x=T[k],n=$("shop").value.trim()||("Your Shop "+x.suf);return {k:k,x:x,n:n,e:/\.$/.test(n)?n:n+".",city:$("city").value.trim()}}
+function open(o){return "Hi, this is "+o.e+" Sorry we missed your call, we're probably on a job. What's going on, and what's the address? We'll get right back to you."}
+function add(cls,txt,delay){var e=document.createElement("div"),v=view;e.className="b "+cls;e.textContent=txt;$("msgs").appendChild(e);timers.push(setTimeout(function(){e.classList.add("in");if(v==="cust"&&e===$("msgs").lastChild)seen.cust=1},delay))}
+function render(animate){timers.forEach(clearTimeout);timers=[];var o=d(),m=$("msgs");m.innerHTML="";
+$("opener").textContent=open(o);$("tw").textContent=o.x.w;$("tk").textContent=f.format(o.x.t);$("yr").textContent=f.format(o.x.t*52);
+var s=animate?1:0;
+if(view==="cust"){$("sbname").textContent=o.n;
+add("sys","Missed call to "+o.n+" - just now",0);add("shop",open(o),900*s);add("cust",o.x.c,2400*s);
+add("shop","Sorry to hear that. Got it. What's the address, and what's a good time to call you back?",3900*s);
+add("cust",o.x.a+" Anytime today.",5400*s);add("shop","Thanks, I've sent this to the team at "+o.e+" Someone will call you back shortly. If you ever smell gas or your CO alarm goes off, leave the house right away without touching any switches, then call 911 or the gas company from outside.",6900*s);}
+else{$("sbname").textContent="AutoLeadHQ alert";
+add("sys","To your cell - just now",0);add("shop","New missed-call lead for "+o.n+(o.city?" ("+o.city+")":"")+":\n"+o.x.s+"\nAddress: 1420 Oak St\nCallback: anytime today\nCaller: (319) 555-0142\nTap to call back.",900*s);}
+}
+document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){view=b.getAttribute("data-v");document.querySelectorAll(".tabs button").forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});render(!seen[view]);CT.track("sim_view",{v:view})})});
+$("play").addEventListener("click",function(){var ph=document.querySelector(".tabs");if(ph.getBoundingClientRect().top<0)ph.scrollIntoView({behavior:"smooth",block:"start"});if(document.activeElement)document.activeElement.blur();view="cust";document.querySelectorAll(".tabs button").forEach(function(x){var on=x.getAttribute("data-v")==="cust";x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});render(true);CT.track("tool_use",{trade:$("trade").value,named:!!$("shop").value.trim(),prefill:!!q.get("shop")})});
+["shop","trade","city"].forEach(function(i){$(i).addEventListener("input",function(){render(false);if(!used){used=true;CT.track("tool_input")}})});
+$("copy").addEventListener("click",function(){var t=$("opener").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("copymsg").textContent="Copied.";$("copymsg").className="ok"}).catch(function(){$("copymsg").textContent="Select the text below and copy it.";$("copymsg").className="hint"});CT.track("copy_opener")});
+if(q.get("shop")&&/^([ef]\d|partner$)/.test(q.get("src")||"")){var w=$("shop").value;document.querySelector("a.brand").innerHTML="AutoLead<span>HQ</span>";document.querySelector("a.brand").href="https://autoleadhq.com/?ref=demo-email";document.querySelector("header nav").style.display="none";document.querySelector("h1").textContent="When "+w+" misses a call, the caller gets this text";document.querySelector(".lede").textContent="It goes out within seconds, from your shop's name. Tap \"Your cell\" to see the job details you would get.";$("offh").textContent="Want this running at "+w+"?";$("offer").hidden=false}
+var pid=(q.get("p")||"").toLowerCase();if(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(pid))document.querySelectorAll('a[href^="https://autoleadhq.com"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set("r",pid);u.searchParams.set("ref","demo-partner");a.href=u.href});
+document.querySelectorAll("details.faq").forEach(function(x){x.addEventListener("toggle",function(){if(x.open)CT.track("faq_open",{q:x.getAttribute("data-q")})})});
+render(!!q.get("shop"));if(q.get("shop"))CT.track("prefill_view",{trade:$("trade").value,shop:($("shop").value||"").slice(0,80),city:($("city").value||"").slice(0,60),src:(q.get("src")||"").replace(/[^a-z0-9]/gi,"").slice(0,8)||null});
+})();
+</script>
+<script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=js" defer data-aimax-track></script></body></html>

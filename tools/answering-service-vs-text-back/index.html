@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Answering Service vs Missed-Call Text-Back: Real Prices + Break-Even Calculator</title><meta name="description" content="Live answering service, AI receptionist or missed-call text-back for an HVAC or plumbing shop? Published prices from named vendors (checked December 2026) and a break-even calculator that uses your own numbers.">
+<link rel="canonical" href="https://autoleadhq.com/tools/answering-service-vs-text-back/"><meta property="og:title" content="Answering Service vs Missed-Call Text-Back: Real Prices + Break-Even Calculator"><meta property="og:description" content="Live answering service, AI receptionist or missed-call text-back for an HVAC or plumbing shop? Published prices from named vendors (checked December 2026) and a break-even calculator that uses your own numbers."><meta property="og:url" content="https://autoleadhq.com/tools/answering-service-vs-text-back/"><meta property="og:type" content="website">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<style>.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.tblwrap table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}.tblwrap th,.tblwrap td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tblwrap th{font-size:14px;color:var(--muted)}.opt{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}.opt h3{margin:.2em 0}.pos{color:var(--ok);font-weight:700}.neg{color:#b3261e;font-weight:700}main{overflow-wrap:break-word}.tblwrap table{min-width:680px}@media(max-width:600px){#res .tblwrap table{min-width:0}#res thead{display:none}#res tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}#res td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}#res td:first-child{display:block;font-weight:700}#res td:nth-child(2)::before{content:"Monthly cost"}#res td:nth-child(3)::before{content:"Jobs recovered"}#res td:nth-child(4)::before{content:"Revenue recovered"}#res td:nth-child(5)::before{content:"Sales minus cost"}#res td:nth-child(6)::before{content:"Jobs to break even"}#res td::before{color:var(--muted);font-weight:400}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is an answering service or missed-call text-back cheaper?", "acceptedAnswer": {"@type": "Answer", "text": "On published prices checked in December 2026, a do-it-yourself auto-reply text is the cheapest (Quo lists auto-replies to missed calls on its $19 per user per month Starter plan). AI receptionists start around $49 to $79 a month (Rosie, Smith.ai, Goodcall). Live answering runs from $99 a month for 50 minutes at PATLive to $300 a month for 30 calls at Smith.ai. A done-for-you text-back service such as AutoLeadHQ is $149 a month with no setup fee. Cheapest is not the same as best: what matters is how many callers each option gets you in contact with."}}, {"@type": "Question", "name": "When is a live answering service the better choice?", "acceptedAnswer": {"@type": "Answer", "text": "When callers need a person right now: no-heat, no-cooling, burst pipe and flooding calls, shops with an on-call tech who should be dispatched at night, customers who call from landlines (a text cannot reach a regular landline), and customers who do not text. A live receptionist can also calm an upset customer, which a text cannot do."}}, {"@type": "Question", "name": "How many jobs does it take to pay for an answering service?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the monthly cost by your average job value. Example: a $189 plan with a $350 average job brings in its cost at 0.54 jobs a month, so about 7 recovered jobs a year covers it. The calculator on this page does this for each option with your own numbers."}}, {"@type": "Question", "name": "Does missed-call text-back work if the caller used a landline?", "acceptedAnswer": {"@type": "Answer", "text": "No. A text message cannot be delivered to a regular landline, so those callers get nothing. If many of your customers call from landlines, a live answering service or AI receptionist covers them and text-back does not."}}, {"@type": "Question", "name": "Can I use text-back and an answering service together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A common setup is a live service or AI receptionist for after-hours emergency calls and a text-back for calls missed during the day while you are on a job. Check with each provider how call forwarding is set up so the two do not conflict."}}, {"@type": "Question", "name": "Where do the prices on this page come from?", "acceptedAnswer": {"@type": "Answer", "text": "From each vendor's own public pricing page, checked in December 2026 and linked in the table. Prices change and exclude taxes and add-ons, so confirm on the vendor's page before you buy. The recovered-revenue numbers are calculated from the numbers you type in and are estimates, not promises."}}]}</script>
+<style>[hidden]{display:none!important}</style><style data-aimax-mobile="v1">:where(.btn + .btn){margin-left:10px}@media (max-width:640px){.btn:has(~ .btn):not(header .btn),.btn ~ .btn:not(header .btn){display:block;width:100%;box-sizing:border-box;margin:12px 0 0!important;text-align:center}.btn{text-align:center}header nav{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;row-gap:0}header nav a{display:inline-block;padding:10px 0;margin:0!important}footer a{display:inline-block;padding:6px 0;white-space:nowrap}input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]),select,textarea{font-size:16px!important}img{max-width:100%;height:auto}h1,h2,h3{overflow-wrap:break-word}}</style><style data-ctn>.ferr{display:block;color:#b3261e;font-size:14px;font-weight:600;margin-top:4px}.ferr:empty{display:none}[aria-invalid=true]{border-color:#b3261e!important;outline:2px solid #b3261e}.scope{border-left:4px solid #d08a00;padding:4px 14px;margin:16px 0;font-size:15px}@media print{.card{break-inside:avoid;box-shadow:none}}</style>
+<script data-ctn>
+var CTN=(function(){
+// Reads what people really type or paste: 1200, 1,200.50, $1,200, 30%. Anything unclear is an error, never a guess.
+function parse(raw,k){var s=String(raw==null?"":raw).replace(/[\s\u00a0\u202f]/g,"").replace(/\u2212/g,"-");if(!s)return{empty:true,v:0};
+var neg=false,m=/^\((.*)\)$/.exec(s);if(m){neg=true;s=m[1]}
+if(s.charAt(0)==="-"){neg=!neg;s=s.slice(1)}
+if(k!=="pct"&&s.charAt(0)==="$"){s=s.slice(1);if(s.charAt(0)==="-"&&!neg){neg=true;s=s.slice(1)}}
+if(k==="pct")s=s.replace(/%$/,"");
+if(!/^(\d+|\d{1,3}(,\d{3})+)(\.\d*)?$|^\.\d+$/.test(s))return{bad:true,v:0};
+var v=parseFloat(s.replace(/,/g,""));return{v:neg&&v?-v:v}}
+function nice(n){return n.toLocaleString("en-US")}
+function check(f,raw){var p=parse(raw,f.k),e="";
+if(p.empty)e=f.req?"Fill this in.":"";
+else if(p.bad)e="Use a plain number, like 1200 or 1,200.50.";
+else if(p.v<0)e="This can't be negative.";
+else if(f.pos&&p.v===0)e="Enter more than 0.";
+else if(f.min!=null&&p.v<f.min)e="Enter "+nice(f.min)+" or more.";
+else if(f.max!=null&&p.v>f.max)e="Enter "+nice(f.max)+" or less.";
+else if(f.int&&p.v%1!==0)e="Use a whole number.";
+return{v:e?null:p.v,e:e}}
+function show(i,e){var id=i.id+"_err",x=document.getElementById(id);if(!x){x=document.createElement("span");x.className="ferr";x.id=id;i.parentNode.appendChild(x);
+var h=i.parentNode.querySelector(".hint"),d=id;if(h){if(!h.id)h.id=i.id+"_hint";d=h.id+" "+id}i.setAttribute("aria-describedby",d)}
+if(x.textContent!==e)x.textContent=e;if(e)i.setAttribute("aria-invalid","true");else i.removeAttribute("aria-invalid")}
+function read(F){var v={},ok=true;F.forEach(function(f){var i=document.getElementById(f.id),r=f.skip?{v:0,e:""}:check(f,i.value);show(i,r.e);if(r.e)ok=false;v[f.id]=r.v});return{ok:ok,v:v}}
+function f1(x){return x>0&&x<0.05?"under 0.1":x.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})}
+return{parse:parse,check:check,read:read,f1:f1,BAD:"Check your numbers"}})();
+if(typeof module!=="undefined")module.exports=CTN;
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://autoleadhq.com/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="AutoLeadHQ"></head><body data-tool="answering_vs_textback">
+<header class="top"><div class="wrap"><a class="brand" href="/">AutoLead<span>HQ</span></a><nav><a href="/tools/">Free tools</a><a href="/tools/qualified-overtime-code-tt-calculator/">W-2 overtime</a><a href="/tools/missed-call-cost-calculator/">Missed calls</a><a href="/tools/google-review-qr-code/">Review QR</a></nav></div></header>
+<main class="wrap">
+<h1>Answering service vs missed-call text-back: real prices and a break-even calculator</h1>
+<div class="answer" style="border-left:4px solid var(--line,#d0d7de);padding:4px 14px;margin:16px 0"><p style="margin:8px 0"><b>Short answer:</b> on the vendors' own pages, live answering costs about $99 to $810 a month (50 to 200 minutes, or 30 to 90 calls). An AI receptionist costs $49 to $150. Missed-call text-back costs $19 a month if you set it up yourself, or $149 done for you. Live answering is the better buy when callers must reach a person.</p></div>
+<p class="lede">Three ways to stop losing the calls you can't pick up: a live answering service, an AI receptionist, or an automatic text-back. Here is what each one costs on the vendors' own pricing pages (checked December 2026), and a calculator that shows what each would have to recover to pay for itself with <b>your</b> numbers.</p>
+<p class="hint">Who made this: AutoLeadHQ, which sells a text-back service, so we have a stake in one of the three. The prices below are copied from each vendor's public page and linked so you can check them, and the page says plainly where a live answering service is the better buy.</p>
+
+<p class="noprint" style="margin:14px 0"><a class="btn" href="#calculator">Go to the calculator</a></p>
+<h2>Published prices, checked December 2026</h2>
+<div class="tblwrap"><table>
+<thead><tr><th>Type</th><th>Vendor and plan</th><th>Monthly price</th><th>What you get</th><th>Source</th></tr></thead><tbody>
+<tr><td>Live answering</td><td>PATLive, 50 / 100 / 200 minutes</td><td>$99 / $189 / $349</td><td>Extra minutes $2.29 / $2.09 / $1.99. Pay-as-you-go: $49 + $2.99 per minute.</td><td><a href="https://www.patlive.com/pricing" rel="nofollow noopener" target="_blank">patlive.com/pricing</a></td></tr>
+<tr><td>Live answering</td><td>Ruby, 50 / 100 / 200 minutes</td><td>about $255 / $405 / $740</td><td>24/7 live answering. The page showed two price sets ($250 to $255 for 50 minutes); the higher is listed here. No setup fee listed.</td><td><a href="https://ruby.com/pricing" rel="nofollow noopener" target="_blank">ruby.com/pricing</a></td></tr>
+<tr><td>Live answering</td><td>Smith.ai receptionists, Starter / Basic</td><td>$300 / $810</td><td>30 / 90 calls. Extra calls $11.50 / $10.50 each. Priced per call, not per minute.</td><td><a href="https://smith.ai/pricing/receptionists" rel="nofollow noopener" target="_blank">smith.ai/pricing/receptionists</a></td></tr>
+<tr><td>AI receptionist</td><td>Smith.ai AI Receptionist, Basic / Pro</td><td>$50 / $150</td><td>25 / 75 calls. Extra calls $3.00 / $2.50 each.</td><td><a href="https://smith.ai/pricing/ai-receptionist" rel="nofollow noopener" target="_blank">smith.ai/pricing/ai-receptionist</a></td></tr>
+<tr><td>AI receptionist</td><td>Goodcall, Starter / Growth</td><td>$79 / $129</td><td>100 / 500 unique callers. Extra callers $0.79 / $0.26 each. Minutes not metered.</td><td><a href="https://www.goodcall.com/pricing" rel="nofollow noopener" target="_blank">goodcall.com/pricing</a></td></tr>
+<tr><td>AI receptionist</td><td>Rosie, Professional / Scale</td><td>$49 / $149</td><td>250 / 1,000 minutes. Call transfers start on Scale. Overage rate not shown on the page.</td><td><a href="https://heyrosie.com/pricing" rel="nofollow noopener" target="_blank">heyrosie.com/pricing</a></td></tr>
+<tr><td>Text-back (do it yourself)</td><td>Quo (formerly OpenPhone), Starter</td><td>$19 per user</td><td>A phone app with auto-replies to missed calls using a message you write. You set it up and you follow up. Billed monthly; $15 if billed yearly.</td><td><a href="https://www.quo.com/pricing" rel="nofollow noopener" target="_blank">quo.com/pricing</a></td></tr>
+<tr><td>Text-back (done for you)</td><td>AutoLeadHQ, Starter</td><td>$149, $0 setup</td><td>1 business line. Texts the missed caller in seconds, follows up to get the problem, address and callback time, sends it to your cell. Month to month.</td><td><a href="/?ref=tools" data-cta="alhq">autoleadhq.com</a></td></tr>
+</tbody></table></div>
+<p class="hint">Prices exclude taxes, add-ons and promotions and can change at any time. Confirm on the vendor's page before buying. We have no affiliate deal with any vendor listed. AutoLeadHQ is our own product.</p>
+
+<h2 id="calculator">Break-even calculator</h2>
+<p>The filled-in numbers are only examples. Replace them with yours.</p>
+<div class="card">
+<style>.livebar{display:none}@media screen and (max-width:640px){.livebar{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:5;background:#fff7f2;border:1px solid #f4cdb8;border-radius:10px;padding:9px 12px;margin:0 0 10px;font-size:14px;line-height:1.3}.livebar b{font-size:18px;color:var(--accent);text-align:right}.lbo{display:inline-block;margin-left:12px;font-size:15px}.lbl{display:block;font-size:12px;color:var(--ink)}}</style><div class="livebar" aria-hidden="true"><span>Sales minus cost</span><b id="livebar"></b></div>
+<div class="row"><div><label for="calls">Missed calls per month</label><input id="calls" type="text" inputmode="decimal" autocomplete="off" value="20"><span class="hint">Unanswered and voicemail calls in your call log.</span></div>
+<div><label for="newpct">Share that are new jobs (%)</label><input id="newpct" type="text" inputmode="decimal" autocomplete="off" value="50"><span class="hint">Not spam, vendors or existing customers.</span></div></div>
+<div class="row"><div><label for="job">Average job value ($)</label><input id="job" type="text" inputmode="decimal" autocomplete="off" value="350"><span class="hint">Your average invoice for a new customer's first job.</span></div>
+<div><label for="closepct">Close rate (%)</label><input id="closepct" type="text" inputmode="decimal" autocomplete="off" value="40"><span class="hint">Of new-job callers you actually talk to, how many you book.</span></div></div>
+<div class="row"><div><label for="mins">Average call length (minutes)</label><input id="mins" type="text" inputmode="decimal" autocomplete="off" value="3"><span class="hint">Only used for plans billed by the minute.</span></div><div></div></div>
+
+<div class="opt"><h3>Live answering service</h3><div class="row"><div><label for="v_live">Plan to price</label><select id="v_live"><option value="patlive">PATLive (per minute)</option><option value="ruby">Ruby (per minute)</option><option value="smith">Smith.ai receptionists (per call)</option><option value="custom">My own quote</option></select></div>
+<div><label for="r_live">Callers it gets you in contact with (%)</label><input id="r_live" type="text" inputmode="decimal" autocomplete="off" value="80"></div></div>
+<div class="row" id="cw_live" hidden><div><label for="c_live">My quote ($ per month)</label><input id="c_live" type="text" inputmode="decimal" autocomplete="off" value="0"></div><div></div></div></div>
+
+<div class="opt"><h3>AI receptionist</h3><div class="row"><div><label for="v_ai">Plan to price</label><select id="v_ai"><option value="smithai">Smith.ai AI Receptionist (per call)</option><option value="goodcall">Goodcall (per unique caller)</option><option value="rosie">Rosie (per minute)</option><option value="custom">My own quote</option></select></div>
+<div><label for="r_ai">Callers it gets you in contact with (%)</label><input id="r_ai" type="text" inputmode="decimal" autocomplete="off" value="70"></div></div>
+<div class="row" id="cw_ai" hidden><div><label for="c_ai">My quote ($ per month)</label><input id="c_ai" type="text" inputmode="decimal" autocomplete="off" value="0"></div><div></div></div></div>
+
+<div class="opt"><h3>Missed-call text-back</h3><div class="row"><div><label for="v_txt">Plan to price</label><select id="v_txt"><option value="alhq">AutoLeadHQ Starter (done for you)</option><option value="quo">Quo Starter, 1 user (do it yourself)</option><option value="custom">My own quote</option></select></div>
+<div><label for="r_txt">Callers it gets you in contact with (%)</label><input id="r_txt" type="text" inputmode="decimal" autocomplete="off" value="50"></div></div>
+<div class="row" id="cw_txt" hidden><div><label for="c_txt">My quote ($ per month)</label><input id="c_txt" type="text" inputmode="decimal" autocomplete="off" value="0"></div><div></div></div></div>
+<p class="hint"><b>About the "in contact" percentages:</b> 80, 70 and 50 are our starting guesses, not measured data. We found no independent study we could verify that compares the three, so nobody can honestly give you one number. Think about your own callers: a person answering reaches almost everyone who stays on the line; an AI receptionist loses the callers who hang up on a machine; a text only works if the caller is on a mobile phone and replies. Change them to what you believe, and try a pessimistic number too.</p>
+</div>
+
+<div class="card result" id="res" aria-live="polite">
+<div class="tblwrap"><table><thead><tr><th>Option</th><th>Monthly cost</th><th>Jobs recovered</th><th>Revenue recovered</th><th>Sales minus cost</th><th>Jobs to break even</th></tr></thead><tbody id="out"></tbody></table></div>
+<p id="note" class="hint"></p>
+<p class="hint">Math: missed calls x new-job share x "in contact" share x close rate = jobs recovered. Jobs x average job value = revenue. Sales minus cost = revenue minus the monthly cost of the service. It is not profit: your labor, parts and overhead still come out of it. Break-even = monthly cost divided by average job value. Monthly cost is the cheapest published plan (plus published extra-use charges) for your call count, assuming every missed call is forwarded and billed at its exact length. Vendors may round call time up, and some do not bill spam or wrong numbers. Estimates from your inputs, not a promise.</p>
+</div>
+
+<h2>When a live answering service is the better choice</h2>
+<ul>
+<li><b>Emergency work.</b> No heat in January, a burst pipe, a flooded basement. That caller wants a person now and will keep dialing until one answers.</li>
+<li><b>You run an on-call tech.</b> A live service can follow your script and page or transfer to the tech at 2 a.m. A text-back only collects details for a callback.</li>
+<li><b>Landline and non-texting customers.</b> A text can't reach a regular landline. If many of your customers are older or call from home phones, text-back misses them completely.</li>
+<li><b>Upset customers.</b> A callback complaint is handled better by a calm person than by a text.</li>
+<li><b>Low volume, short calls.</b> At 20 missed calls of 3 minutes, PATLive's published 50-minute plan with extra minutes comes to about $122 a month, far less than a done-for-you text-back.</li>
+</ul>
+<h2>When an AI receptionist fits</h2>
+<ul>
+<li>You want the phone answered 24/7 at the lowest per-call cost (published plans start at $49 to $79 a month).</li>
+<li>Most calls are routine: hours, service area, booking a tune-up.</li>
+<li>Weak spots: some callers hang up when they hear a machine, and you need to test how it handles an emergency call before trusting it at night.</li>
+</ul>
+<h2>When text-back fits</h2>
+<ul>
+<li>You miss calls because you're on a job and you do call back, just not fast enough. The text holds the customer's attention until you can.</li>
+<li>Your customers mostly call from mobile phones and are comfortable texting.</li>
+<li>You'd rather read "water heater leaking, 412 Oak St, call after 3" than listen to voicemail.</li>
+<li>Do it yourself if you're comfortable setting up a phone app and writing the message: that costs about $19 a month. A done-for-you service costs much more; what you're paying for is setup and the back-and-forth that collects the problem, address and callback time without you touching it.</li>
+</ul>
+<p>You can also combine them: live answering or AI after hours for emergencies, text-back during the day.</p>
+
+<div class="card cta noprint"><h2 style="margin-top:0">If text-back is the right fit for your shop</h2>
+<p><b>AutoLeadHQ</b> texts every missed caller back within seconds from your shop's name, asks what's wrong and the address, and sends the details to your cell so you can call back and book it. Keep your number, nothing to install. Starter is $149/month with no setup fee, month to month, cancel anytime. It is not the cheapest option on this page, so run your numbers above first.</p>
+<p><a class="btn" href="/try/?src=ct-answering" data-cta="alhq_try">See the text a caller gets</a></p></div>
+
+<h2>Questions</h2>
+<h3>Is an answering service or missed-call text-back cheaper?</h3><p>On published prices checked in December 2026, a do-it-yourself auto-reply text is the cheapest (Quo lists auto-replies to missed calls on its $19 per user per month Starter plan). AI receptionists start around $49 to $79 a month (Rosie, Smith.ai, Goodcall). Live answering runs from $99 a month for 50 minutes at PATLive to $300 a month for 30 calls at Smith.ai. A done-for-you text-back service such as AutoLeadHQ is $149 a month with no setup fee. Cheapest is not the same as best: what matters is how many callers each option gets you in contact with.</p><h3>When is a live answering service the better choice?</h3><p>When callers need a person right now: no-heat, no-cooling, burst pipe and flooding calls, shops with an on-call tech who should be dispatched at night, customers who call from landlines (a text cannot reach a regular landline), and customers who do not text. A live receptionist can also calm an upset customer, which a text cannot do.</p><h3>How many jobs does it take to pay for an answering service?</h3><p>Divide the monthly cost by your average job value. Example: a $189 plan with a $350 average job brings in its cost at 0.54 jobs a month, so about 7 recovered jobs a year covers it. The calculator on this page does this for each option with your own numbers.</p><h3>Does missed-call text-back work if the caller used a landline?</h3><p>No. A text message cannot be delivered to a regular landline, so those callers get nothing. If many of your customers call from landlines, a live answering service or AI receptionist covers them and text-back does not.</p><h3>Can I use text-back and an answering service together?</h3><p>Yes. A common setup is a live service or AI receptionist for after-hours emergency calls and a text-back for calls missed during the day while you are on a job. Check with each provider how call forwarding is set up so the two do not conflict.</p><h3>Where do the prices on this page come from?</h3><p>From each vendor's own public pricing page, checked in December 2026 and linked in the table. Prices change and exclude taxes and add-ons, so confirm on the vendor's page before you buy. The recovered-revenue numbers are calculated from the numbers you type in and are estimates, not promises.</p>
+<p class="hint">Related: <a href="/tools/ai-receptionist-hvac-plumbing-compared/">AI receptionists for HVAC and plumbing, compared</a> · <a href="/tools/missed-call-cost-calculator/">Missed-call cost calculator</a> to work out what unanswered calls cost you per month. Paying for Google Local Services Ads leads? See <a href="/tools/lsa-response-time/">what LSA response time means and how missed calls affect your ranking</a>.</p>
+<div class="card noprint"><b>Want more free tools like this?</b> <span class="hint">Optional. We'll email you when we add a new tool for contractors. One click to unsubscribe, never shared.</span>
+<form id="leadform" class="row" style="align-items:end"><div><label for="leademail">Email</label><input id="leademail" type="email" maxlength="200" placeholder="you@yourshop.com" required></div>
+<div><label style="font-weight:400"><input id="leadconsent" type="checkbox" style="width:auto" checked> Email me new tools and tips</label><button class="btn small" type="submit">Notify me</button></div></form><p id="leadmsg" class="hint"></p></div>
+<script>
+var AVT=(function(){
+// Published plan tables, checked December 2026. [included units, monthly $, $ per extra unit (null = not published)]
+var V={
+patlive:{unit:"min",plans:[[0,49,2.99],[50,99,2.29],[100,189,2.09],[200,349,1.99],[300,479,1.89],[500,759,1.79],[1000,1499,1.69],[2000,2899,1.64],[3000,4299,1.59],[4000,5599,1.54],[5000,6899,1.49]]},
+ruby:{unit:"min",plans:[[50,255,null],[100,405,null],[200,740,null],[500,1770,null]]},
+smith:{unit:"call",plans:[[30,300,11.5],[90,810,10.5],[300,2100,8.5]]},
+smithai:{unit:"call",cap:1000,plans:[[25,50,3],[75,150,2.5],[150,270,2.3],[300,500,2.17],[500,800,2.1]]},
+goodcall:{unit:"call",plans:[[100,79,0.79],[500,129,0.26],[2000,299,0.15]]},
+rosie:{unit:"min",plans:[[250,49,null],[1000,149,null],[2000,299,null]]},
+quo:{unit:"flat",plans:[[0,19,0]]},
+alhq:{unit:"flat",plans:[[0,149,0]],setup:0}
+};
+// Cheapest published plan for this usage. Returns null if usage is above the largest plan and no overage rate is published.
+function planCost(key,calls,minPerCall){
+var v=V[key];if(!v)return null;
+var use=v.unit==="min"?calls*minPerCall:v.unit==="call"?calls:0,best=null;if(v.cap&&use>=v.cap)return null;
+for(var i=0;i<v.plans.length;i++){var p=v.plans[i],extra=Math.max(0,use-p[0]),c;
+if(extra>0&&p[2]===null)continue;c=p[1]+extra*(p[2]||0);if(best===null||c<best)best=c}
+return best}
+// calls: missed calls/month; newPct: % that are new jobs; closePct: % you book once you talk to them;
+// job: average job value; reachPct: % of those callers this option actually gets you in contact with; cost: monthly cost
+function option(calls,newPct,closePct,job,reachPct,cost){
+var pc=function(x){return Math.min(Math.max(x,0),100)/100};
+var jobs=calls*pc(newPct)*pc(reachPct)*pc(closePct),rev=jobs*job;
+return{jobs:jobs,revenue:rev,cost:cost,net:cost===null?null:rev-cost,breakEvenJobs:cost===null||job<=0?null:cost/job}}
+return{V:V,planCost:planCost,option:option}})();
+(function(){var B=[{id:"calls",max:100000,req:1},{id:"newpct",k:"pct",max:100,req:1},{id:"job",k:"$",max:1000000,req:1},{id:"closepct",k:"pct",max:100,req:1},{id:"mins",max:240,pos:1,req:1}];
+var f=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}),used=false;
+var O=[["live","Live answering"],["ai","AI receptionist"],["txt","Text-back"]];
+function calc(){var rows="",notes=[],F=B.slice();O.forEach(function(o){var cu=document.getElementById("v_"+o[0]).value==="custom";document.getElementById("cw_"+o[0]).hidden=!cu;F.push({id:"r_"+o[0],k:"pct",max:100,req:1},{id:"c_"+o[0],k:"$",max:1000000,pos:1,req:1,skip:!cu})});
+var R=CTN.read(F),V=R.v;function v(id){return V[id]}
+if(!R.ok){document.getElementById("out").innerHTML=O.map(function(o){return "<tr><td>"+o[1]+"</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>"}).join("");document.getElementById("note").textContent="Fix the boxes marked in red to see a result.";return}
+O.forEach(function(o){var k=o[0],sel=document.getElementById("v_"+k),key=sel.value,custom=key==="custom";
+var cost=custom?v("c_"+k):AVT.planCost(key,v("calls"),v("mins"));
+var r=AVT.option(v("calls"),v("newpct"),v("closepct"),v("job"),v("r_"+k),cost);
+var name=o[1]+" ("+sel.options[sel.selectedIndex].text.replace(/ \(.*/,"")+")";
+if(cost===null)notes.push(o[1]+": your volume is above the largest plan with a published price, so ask the vendor for a quote or enter your own.");
+
+rows+="<tr><td>"+name+"</td><td>"+(cost===null?"Ask vendor":f.format(cost))+"</td><td>"+CTN.f1(r.jobs)+"</td><td>"+f.format(r.revenue)+"</td><td class=\""+(r.net===null?"":r.net>=0?"pos":"neg")+"\">"+(r.net===null?"-":f.format(r.net))+"</td><td>"+(r.breakEvenJobs===null?"-":CTN.f1(r.breakEvenJobs))+"</td></tr>"});
+document.getElementById("out").innerHTML=rows;document.getElementById("note").textContent=notes.join(" ");}
+document.querySelectorAll("main input[inputmode=decimal],main select").forEach(function(i){i.addEventListener("input",function(){calc();if(!used){used=true;CT.track("tool_use")}})});calc();})();
+</script>
+<p>Comparing text-back tools only? See <a href="/tools/missed-call-text-back-hvac-compared/">missed-call text-back for HVAC: options and prices compared</a>.</p>
+<p class="hint">Also free on this site: <a href="/missed-call-options/">five ways to handle missed calls</a> · <a href="/rings-before-voicemail/">make your phone ring longer</a> · <a href="/call-forwarding-codes/">codes to forward missed calls</a> · <a href="/answering-service-minutes-calculator/">answering service minutes calculator</a></p>
+</main>
+<footer><div class="wrap"><a href="/tools/">All free tools</a><a href="/">AutoLeadHQ</a><a href="/tools/contact/">Contact</a><a href="/tools/privacy/">Privacy</a><a href="/tools/terms/">Terms</a>
+<p>Free tools for HVAC, plumbing, electrical and roofing shops, made by <a href="/?ref=tools">AutoLeadHQ</a>: when you miss a call, we text the caller back. © 2026 AutoLeadHQ, 223 South Market Street, Solon, IA 52333</p></div></footer>
+<script>window.CT_API="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/ctools-api";</script><script src="/tools/assets/app.js"></script>
+<script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=js" defer data-aimax-track></script><script>(function(){var b=document.getElementById("livebar"),r=document.getElementById("out");if(!b||!r)return;function u(){b.style.whiteSpace="nowrap";b.innerHTML=[].map.call(r.rows,function(t,i){return "<span class=lbo><span class=lbl>"+["Live","AI","Text"][i]+"</span>"+t.cells[4].textContent+"</span>"}).join("")}new MutationObserver(u).observe(r,{childList:true,subtree:true,characterData:true});u()})();</script></body></html>
