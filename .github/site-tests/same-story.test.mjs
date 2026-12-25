@@ -7,8 +7,10 @@ import { start } from './lib.mjs';
 const ROOT = new URL('../../', import.meta.url).pathname, read = (p) => readFileSync(ROOT + p, 'utf8');
 // The free contractor tools moved here on Dec 25, 2026 with their own head, footer and privacy page. They name other companies' prices too, so only the tests at the end read them.
 const TOOLS = readdirSync(ROOT + 'tools', { recursive: true }).filter((f) => f.endsWith('/index.html')).map((f) => `tools/${f.slice(0, -10)}`);
-const PAGES = ['', ...readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(`${ROOT}${d.name}/index.html`)).map((d) => d.name + '/'), 'estimate-maker/es/'];
-const html = Object.fromEntries([...PAGES, ...TOOLS].map((p) => [p, read(p + 'index.html')]));
+// The state license pages came the same day, the same way. They quote license fees and refund rules of the states, so the plan-price tests don't read them.
+const LICENSES = readdirSync(ROOT + 'licenses', { recursive: true }).filter((f) => f.endsWith('index.html')).map((f) => `licenses/${f.slice(0, -10)}`);
+const PAGES = ['', ...readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== 'licenses' && existsSync(`${ROOT}${d.name}/index.html`)).map((d) => d.name + '/'), 'estimate-maker/es/'];
+const html = Object.fromEntries([...PAGES, ...TOOLS, ...LICENSES].map((p) => [p, read(p + 'index.html')]));
 const plain = (h) => h.replace(/<script(?! type="application\/ld)[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#8209;|‑/g, '-').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const hidden = (p) => /name="robots" content="noindex/.test(html[p]);
 let site; before(async () => { site = await start(); }); after(() => site.stop());
@@ -55,7 +57,7 @@ test('titles and descriptions are there, short enough and not used twice', () =>
 });
 test('the sitemap lists every public page and nothing else, and each one is linked from another page', () => {
   const map = [...read('sitemap.xml').matchAll(/<loc>https:\/\/autoleadhq\.com\/(.*?)<\/loc>/g)].map((m) => m[1]).sort();
-  const own = [...PAGES, ...TOOLS.filter((p) => !['tools/contact/', 'tools/privacy/', 'tools/terms/'].includes(p))];
+  const own = [...PAGES, ...TOOLS.filter((p) => !['tools/contact/', 'tools/privacy/', 'tools/terms/'].includes(p)), ...LICENSES];
   assert.deepEqual(map, own.filter((p) => !hidden(p)).sort());
   for (const p of map) assert.ok(own.some((o) => o !== p && !hidden(o) && html[o].includes(`href="/${p}"`)), `nothing links to /${p}`);
 });
@@ -93,4 +95,14 @@ test('the free tools: our own price and the wait for the carriers are the ones i
     assert.ok(html[p].includes(`<link rel="canonical" href="https://autoleadhq.com/${p}"`), p);
   }
   assert.ok(prices >= 5, `${prices} prices found`);
+});
+test('the license pages: own address, own title and description, and a way to the privacy page and to the official source', () => {
+  const seen = new Set(); assert.ok(LICENSES.length >= 68);
+  for (const p of LICENSES) {
+    const title = html[p].match(/<title>(.*?)<\/title>/)[1], d = html[p].match(/name="description" content="(.*?)"/)[1];
+    for (const x of [title, d]) { assert.ok(!seen.has(x), `${p}: ${x}`); seen.add(x); }
+    assert.ok(html[p].includes(`<link rel="canonical" href="https://autoleadhq.com/${p}"`), p);
+    assert.equal(html[p].match(/<h1[\s>]/g).length, 1, p); assert.ok(html[p].includes('href="/tools/privacy/"'), `${p} privacy`);
+    if (/-license\/[a-z-]+\/$/.test(p)) assert.match(html[p], /href="https:\/\/[^"]+"[^>]*>[^<]*(?:official|board|\.gov)/i, `${p} source`);
+  }
 });
