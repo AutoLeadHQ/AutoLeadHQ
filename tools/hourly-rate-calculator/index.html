@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hourly Rate Calculator for HVAC, Plumbing &amp; Electrical Shops: What to Charge Per Hour</title><meta name="description" content="Free service call rate calculator for contractors. Enter tech wage, labor burden, billable hours, overhead and target profit to get your cost per billable hour, break-even rate, hourly rate and what a 1-hour call with a trip fee should cost.">
+<link rel="canonical" href="https://autoleadhq.com/tools/hourly-rate-calculator/"><meta property="og:title" content="Hourly Rate Calculator for HVAC, Plumbing &amp; Electrical Shops: What to Charge Per Hour"><meta property="og:description" content="Free service call rate calculator for contractors. Enter tech wage, labor burden, billable hours, overhead and target profit to get your cost per billable hour, break-even rate, hourly rate and what a 1-hour call with a trip fee should cost."><meta property="og:url" content="https://autoleadhq.com/tools/hourly-rate-calculator/"><meta property="og:type" content="website">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<style>main{overflow-wrap:break-word}.rr{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;border-bottom:1px solid #f4cdb8}.rr span{color:var(--ink)}.rr b{white-space:nowrap;font-size:19px}.rr.top b{font-size:clamp(26px,7vw,38px);color:var(--accent)}.rr small{display:block;color:var(--muted);font-size:14px}.fx{background:#fbfbfd;border:1px dashed #cdd3dd;border-radius:10px;padding:12px;margin:8px 0;font-size:15px}.fx p{margin:6px 0}.warn{color:#b3261e;font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I work out what to charge per hour as an HVAC or plumbing contractor?", "acceptedAnswer": {"@type": "Answer", "text": "Add up what one billable hour costs you, then add profit. Labor cost per billable hour is the tech's wage times (1 + burden %) times paid hours divided by billable hours. Overhead per billable hour is monthly overhead divided by total billable hours per month (techs x billable hours per day x work days). The sum is your break-even rate. Divide it by (1 minus your target profit %) to get the rate to charge."}}, {"@type": "Question", "name": "Why is my break-even rate so much higher than the tech's wage?", "acceptedAnswer": {"@type": "Answer", "text": "Three things stack up. Burden (payroll taxes, workers' comp, benefits) adds to every paid hour. Techs are paid for more hours than you can bill, because of driving, parts runs, callbacks and meetings, so each billable hour carries the cost of the unbilled ones. And every billable hour has to carry a share of the rent, trucks, insurance, office and software. In the example on this page a $32 wage becomes a $109.42 break-even rate."}}, {"@type": "Question", "name": "What is the difference between markup and profit margin on labor?", "acceptedAnswer": {"@type": "Answer", "text": "Margin is profit as a share of the selling price; markup is profit as a share of cost. To keep 15% net profit you divide cost by 0.85, you do not multiply by 1.15. On a $109.42 cost, dividing by 0.85 gives $128.73 and a true 15% margin; multiplying by 1.15 gives $125.83, which is only a 13% margin."}}, {"@type": "Question", "name": "Should a trip or diagnostic fee be on top of the hourly rate?", "acceptedAnswer": {"@type": "Answer", "text": "Either way works if the math covers your costs. If the fee is charged on top of the full hourly rate, it is extra margin that pays for drive time. If you charge the fee on every call and count it as revenue, the hourly rate can be lower and still hit the same profit target. The calculator shows both. Whichever you choose, tell the customer the fee before you roll the truck."}}, {"@type": "Question", "name": "How many billable hours per day is realistic for a service tech?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your shop, so measure it: add up the labor hours you invoiced last month and divide by the hours you paid your techs. Service techs who drive between calls bill fewer hours than they are paid for. The 5 of 8 hours used in the example is only a placeholder, not an industry figure."}}]}</script>
+<style data-aimax-mobile="v1">:where(.btn + .btn){margin-left:10px}@media (max-width:640px){.btn:has(~ .btn):not(header .btn),.btn ~ .btn:not(header .btn){display:block;width:100%;box-sizing:border-box;margin:12px 0 0!important;text-align:center}.btn{text-align:center}header nav{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;row-gap:0}header nav a{display:inline-block;padding:10px 0;margin:0!important}footer a{display:inline-block;padding:6px 0;white-space:nowrap}input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]),select,textarea{font-size:16px!important}img{max-width:100%;height:auto}h1,h2,h3{overflow-wrap:break-word}}</style><style data-ctn>.ferr{display:block;color:#b3261e;font-size:14px;font-weight:600;margin-top:4px}.ferr:empty{display:none}[aria-invalid=true]{border-color:#b3261e!important;outline:2px solid #b3261e}.scope{border-left:4px solid #d08a00;padding:4px 14px;margin:16px 0;font-size:15px}@media print{.card{break-inside:avoid;box-shadow:none}}</style>
+<script data-ctn>
+var CTN=(function(){
+// Reads what people really type or paste: 1200, 1,200.50, $1,200, 30%. Anything unclear is an error, never a guess.
+function parse(raw,k){var s=String(raw==null?"":raw).replace(/[\s\u00a0\u202f]/g,"").replace(/\u2212/g,"-");if(!s)return{empty:true,v:0};
+var neg=false,m=/^\((.*)\)$/.exec(s);if(m){neg=true;s=m[1]}
+if(s.charAt(0)==="-"){neg=!neg;s=s.slice(1)}
+if(k!=="pct"&&s.charAt(0)==="$"){s=s.slice(1);if(s.charAt(0)==="-"&&!neg){neg=true;s=s.slice(1)}}
+if(k==="pct")s=s.replace(/%$/,"");
+if(!/^(\d+|\d{1,3}(,\d{3})+)(\.\d*)?$|^\.\d+$/.test(s))return{bad:true,v:0};
+var v=parseFloat(s.replace(/,/g,""));return{v:neg&&v?-v:v}}
+function nice(n){return n.toLocaleString("en-US")}
+function check(f,raw){var p=parse(raw,f.k),e="";
+if(p.empty)e=f.req?"Fill this in.":"";
+else if(p.bad)e="Use a plain number, like 1200 or 1,200.50.";
+else if(p.v<0)e="This can't be negative.";
+else if(f.pos&&p.v===0)e="Enter more than 0.";
+else if(f.min!=null&&p.v<f.min)e="Enter "+nice(f.min)+" or more.";
+else if(f.max!=null&&p.v>f.max)e="Enter "+nice(f.max)+" or less.";
+else if(f.int&&p.v%1!==0)e="Use a whole number.";
+return{v:e?null:p.v,e:e}}
+function show(i,e){var id=i.id+"_err",x=document.getElementById(id);if(!x){x=document.createElement("span");x.className="ferr";x.id=id;i.parentNode.appendChild(x);
+var h=i.parentNode.querySelector(".hint"),d=id;if(h){if(!h.id)h.id=i.id+"_hint";d=h.id+" "+id}i.setAttribute("aria-describedby",d)}
+if(x.textContent!==e)x.textContent=e;if(e)i.setAttribute("aria-invalid","true");else i.removeAttribute("aria-invalid")}
+function read(F){var v={},ok=true;F.forEach(function(f){var i=document.getElementById(f.id),r=f.skip?{v:0,e:""}:check(f,i.value);show(i,r.e);if(r.e)ok=false;v[f.id]=r.v});return{ok:ok,v:v}}
+function f1(x){return x>0&&x<0.05?"under 0.1":x.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})}
+return{parse:parse,check:check,read:read,f1:f1,BAD:"Check your numbers"}})();
+if(typeof module!=="undefined")module.exports=CTN;
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://autoleadhq.com/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="AutoLeadHQ"></head><body data-tool="hourly_rate_calc">
+<header class="top"><div class="wrap"><a class="brand" href="/">AutoLead<span>HQ</span></a><nav><a href="/tools/">Free tools</a><a href="/tools/qualified-overtime-code-tt-calculator/">W-2 overtime</a><a href="/tools/missed-call-cost-calculator/">Missed calls</a><a href="/tools/google-review-qr-code/">Review QR</a></nav></div></header>
+<main class="wrap">
+<h1>Hourly rate calculator: what should your shop charge per hour?</h1>
+<p class="lede">Put in what a tech really costs you and what it costs to keep the doors open. You get your cost per billable hour, your break-even rate, the rate that leaves the profit you want, and what a 1-hour service call with a trip or diagnostic fee should come to.</p>
+<p class="hint">Everything runs in your browser. Nothing you type is sent anywhere. The filled-in numbers are only examples; replace them with yours.</p>
+
+<div class="card">
+<style>.livebar{display:none}@media screen and (max-width:640px){.livebar{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:5;background:#fff7f2;border:1px solid #f4cdb8;border-radius:10px;padding:9px 12px;margin:0 0 10px;font-size:14px;line-height:1.3}.livebar b{font-size:18px;color:var(--accent);text-align:right}.lbo{display:inline-block;margin-left:12px;font-size:15px}.lbl{display:block;font-size:12px;color:var(--ink)}}</style><div class="livebar" aria-hidden="true"><span>Rate to charge per hour</span><b id="livebar"></b></div>
+<div class="row"><div><label for="wage">Tech hourly wage ($)</label><input id="wage" type="text" inputmode="decimal" autocomplete="off" value="32"><span class="hint">Average hourly pay of your field techs.</span></div>
+<div><label for="burden">Labor burden (% of wage)</label><input id="burden" type="text" inputmode="decimal" autocomplete="off" value="30"><span class="hint">Payroll taxes, workers' comp, health, retirement, paid time off. The 30% is only an example and is low for many shops.</span></div></div>
+<div class="row"><div><label for="paid">Paid hours per tech per day</label><input id="paid" type="text" inputmode="decimal" autocomplete="off" value="8"></div>
+<div><label for="bill">Billable hours per tech per day</label><input id="bill" type="text" inputmode="decimal" autocomplete="off" value="5"><span class="hint">Hours you actually invoice. Not driving, parts runs or callbacks.</span></div></div>
+<div class="row"><div><label for="techs">Number of techs</label><input id="techs" type="text" inputmode="decimal" autocomplete="off" value="2"></div>
+<div><label for="days">Work days per month</label><input id="days" type="text" inputmode="decimal" autocomplete="off" value="21"></div></div>
+<div class="row"><div><label for="oh">Monthly overhead ($)</label><input id="oh" type="text" inputmode="decimal" autocomplete="off" value="9000"><span class="hint">Rent, trucks and fuel, insurance, office pay, software, marketing, your own salary if you are not billing hours. Not tech wages, not parts.</span></div>
+<div><label for="profit">Target net profit (% of price)</label><input id="profit" type="text" inputmode="decimal" autocomplete="off" value="15"><span class="hint">What you want left after all costs, as a share of what you charge.</span></div></div>
+<div class="row"><div><label for="fee">Trip / diagnostic fee ($)</label><input id="fee" type="text" inputmode="decimal" autocomplete="off" value="89"><span class="hint">What you charge to show up. Enter 0 if you do not charge one.</span></div>
+<div><label for="calls">Calls per tech per day</label><input id="calls" type="text" inputmode="decimal" autocomplete="off" value="3"><span class="hint">Calls where the fee is charged.</span></div></div>
+</div>
+
+<div class="card result" id="res" aria-live="polite">
+<p id="warn" class="warn" hidden></p>
+<div class="rr top"><span>Hourly rate at your target profit<small>Break-even rate divided by (1 - profit %)</small></span><b id="o_rate">-</b></div>
+<div class="rr"><span>Break-even rate<small>Charge less than this and every hour loses money</small></span><b id="o_be">-</b></div>
+<div class="rr"><span>Labor cost per paid hour<small>Wage plus burden</small></span><b id="o_lp">-</b></div>
+<div class="rr"><span>Labor cost per billable hour<small>Paid hours spread over the hours you can bill</small></span><b id="o_lb">-</b></div>
+<div class="rr"><span>Overhead per billable hour<small id="o_bhs">Monthly overhead divided by billable hours per month</small></span><b id="o_oh">-</b></div>
+<div class="rr"><span>1-hour call, fee on top of the full rate<small id="o_c1s">Trip fee + 1 hour at the target rate</small></span><b id="o_c1">-</b></div>
+<div class="rr"><span>Hourly rate if the fee is charged on every call<small>Same profit target, with fee income counted</small></span><b id="o_r2">-</b></div>
+<div class="rr"><span>1-hour call at that lower rate<small id="o_c2s">Trip fee + 1 hour</small></span><b id="o_c2">-</b></div>
+<div class="rr"><span>Monthly sales needed at target<small>Labor and fees only, not parts. Assumes every billable hour is sold</small></span><b id="o_rev">-</b></div>
+<p class="scope"><b>What this does not cover:</b> overtime pay, commission, union or prevailing wage jobs, sales tax, card fees, customers who don't pay, and parts or their markup. It does not check any wage law. Federal building and public works contracts over $2,000 must pay at least the local prevailing wage and fringe benefits (<a href="https://www.dol.gov/agencies/whd/fact-sheets/66-dbra" rel="noopener" target="_blank">U.S. Department of Labor</a>), and many states have their own rule. Price those jobs from the wage listed for the job.</p>
+<p class="hint">Estimates from the numbers you typed. This is a pricing aid, not tax, legal or accounting advice. Check your real burden and overhead with your bookkeeper or accountant before you change your prices.</p>
+</div>
+
+<h2>The formulas</h2>
+<div class="fx">
+<p><b>Labor cost per paid hour</b> = wage x (1 + burden %)</p>
+<p><b>Labor cost per billable hour</b> = labor cost per paid hour x paid hours / billable hours</p>
+<p><b>Billable hours per month</b> = techs x billable hours per day x work days</p>
+<p><b>Overhead per billable hour</b> = monthly overhead / billable hours per month</p>
+<p><b>Break-even rate</b> = labor cost per billable hour + overhead per billable hour</p>
+<p><b>Rate at target profit</b> = break-even rate / (1 - profit %)</p>
+<p><b>Rate if the fee is charged on every call</b> = (rate at target profit x billable hours per day - fee x calls per day) / billable hours per day</p>
+</div>
+
+<h2>Worked example (example numbers, not averages)</h2>
+<p>Two techs paid $32 an hour, 30% burden, paid 8 hours and billing 5, 21 work days, $9,000 monthly overhead, 15% target profit, $89 trip fee, 3 calls a day each.</p>
+<div class="fx">
+<p>Labor per paid hour: $32 x 1.30 = <b>$41.60</b></p>
+<p>Labor per billable hour: $41.60 x 8 / 5 = <b>$66.56</b></p>
+<p>Billable hours per month: 2 x 5 x 21 = <b>210</b></p>
+<p>Overhead per billable hour: $9,000 / 210 = <b>$42.86</b></p>
+<p>Break-even rate: $66.56 + $42.86 = <b>$109.42</b></p>
+<p>Rate at 15% profit: $109.42 / 0.85 = <b>$128.73</b></p>
+<p>1-hour call with the fee on top: $89 + $128.73 = <b>$217.73</b></p>
+<p>Or, counting the fee on all 3 calls: ($128.73 x 5 - $89 x 3) / 5 = <b>$75.33</b> an hour, so a 1-hour call is $89 + $75.33 = <b>$164.33</b></p>
+</div>
+<p>The $32 wage turned into a $109 break-even because the shop pays for 8 hours and bills 5, and each of those 5 hours has to carry $43 of overhead. Move billable hours from 5 to 6 in the calculator and the break-even rate drops from $109.42 to $91.18, with the same wage and overhead.</p>
+
+<h2>How to get your own numbers</h2>
+<ul>
+<li><b>Burden:</b> add a year of employer payroll taxes, workers' comp premium, health and retirement contributions and paid time off for your techs, then divide by their gross wages for the year. For comparison, construction employers paid $16.05 an hour in benefits and payroll taxes on top of $36.34 in wages in September 2026, about 44% of wages (<a href="https://www.bls.gov/news.release/archives/ecec_12162026.htm" rel="noopener" target="_blank">Bureau of Labor Statistics</a>). Guessing too low here makes your rate too low.</li>
+<li><b>Billable hours:</b> total labor hours on last month's invoices divided by total hours on tech timesheets, times the paid hours per day. Do not guess high; this number moves the answer more than any other.</li>
+<li><b>Overhead:</b> every cost on last year's profit and loss statement that is not tech wages, tech burden or job materials, divided by 12.</li>
+<li><b>Profit:</b> this is what is left for the business after you have paid yourself a wage. If your own pay is not in overhead, the profit number is hiding it.</li>
+</ul>
+<p>Selling flat-rate instead of time and materials? You still need this number. It is the hourly rate inside every flat-rate price: task hours x this rate + parts.</p>
+
+<h2>Questions</h2>
+<h3>How do I work out what to charge per hour as an HVAC or plumbing contractor?</h3><p>Add up what one billable hour costs you, then add profit. Labor cost per billable hour is the tech's wage times (1 + burden %) times paid hours divided by billable hours. Overhead per billable hour is monthly overhead divided by total billable hours per month (techs x billable hours per day x work days). The sum is your break-even rate. Divide it by (1 minus your target profit %) to get the rate to charge.</p>
+<h3>Why is my break-even rate so much higher than the tech's wage?</h3><p>Three things stack up. Burden (payroll taxes, workers' comp, benefits) adds to every paid hour. Techs are paid for more hours than you can bill, because of driving, parts runs, callbacks and meetings, so each billable hour carries the cost of the unbilled ones. And every billable hour has to carry a share of the rent, trucks, insurance, office and software. In the example on this page a $32 wage becomes a $109.42 break-even rate.</p>
+<h3>What is the difference between markup and profit margin on labor?</h3><p>Margin is profit as a share of the selling price; markup is profit as a share of cost. To keep 15% net profit you divide cost by 0.85, you do not multiply by 1.15. On a $109.42 cost, dividing by 0.85 gives $128.73 and a true 15% margin; multiplying by 1.15 gives $125.83, which is only a 13% margin.</p>
+<h3>Should a trip or diagnostic fee be on top of the hourly rate?</h3><p>Either way works if the math covers your costs. If the fee is charged on top of the full hourly rate, it is extra margin that pays for drive time. If you charge the fee on every call and count it as revenue, the hourly rate can be lower and still hit the same profit target. The calculator shows both. Whichever you choose, tell the customer the fee before you roll the truck.</p>
+<h3>How many billable hours per day is realistic for a service tech?</h3><p>It depends on your shop, so measure it: add up the labor hours you invoiced last month and divide by the hours you paid your techs. Service techs who drive between calls bill fewer hours than they are paid for. The 5 of 8 hours used in the example is only a placeholder, not an industry figure.</p>
+
+<p class="hint">Doing 2026 W-2s? Use the <a href="/tools/qualified-overtime-code-tt-calculator/">overtime calculator for box 12, code TT</a>.</p>
+<p class="hint">Related free tools: <a href="/tools/missed-call-cost-calculator/">Missed-call cost calculator</a> (what unanswered calls cost you), <a href="/tools/answering-service-vs-text-back/">Answering service vs text-back prices</a>, <a href="/tools/google-business-profile-post-ideas/">52 Google Business Profile post ideas</a>, and the <a href="https://sheets.ai-systems.cc/free/?ref=tools" data-cta="sheets">markup vs margin calculator</a> for parts.</p>
+
+<div class="card cta noprint"><h2 style="margin-top:0">A good rate only pays when the phone gets answered</h2>
+<p>Every billable hour in this math starts with a call you picked up. If you miss calls while you are on a job, <b>AutoLeadHQ</b> texts the caller back within seconds from your shop's name, asks what's wrong and the address, and sends the details to your cell. Starter is $149/month, no setup fee, month to month. Run the <a href="/tools/missed-call-cost-calculator/">missed-call calculator</a> first to see whether it would pay for itself at your shop.</p>
+<p><a class="btn" href="/?ref=tools#demo" data-cta="alhq">Try the 30-second demo</a></p></div>
+
+<div class="card noprint"><b>Want more free tools like this?</b> <span class="hint">Optional. We'll email you when we add a new tool for contractors. One click to unsubscribe, never shared.</span>
+<form id="leadform" class="row" style="align-items:end"><div><label for="leademail">Email</label><input id="leademail" type="email" maxlength="200" placeholder="you@yourshop.com" required></div>
+<div><label style="font-weight:400"><input id="leadconsent" type="checkbox" style="width:auto" checked> Email me new tools and tips</label><button class="btn small" type="submit">Notify me</button></div></form><p id="leadmsg" class="hint"></p></div>
+<script>
+var HRC=(function(){
+// i: wage, burden (%), paid, bill (hours per tech per day), techs, days (per month), oh (monthly overhead $), profit (% of price), fee ($), calls (per tech per day)
+function calc(i){
+var n=function(x){x=parseFloat(x);return isFinite(x)&&x>0?x:0};
+var wage=n(i.wage),burden=n(i.burden)/100,paid=n(i.paid),bill=n(i.bill),techs=n(i.techs),days=n(i.days),oh=n(i.oh),p=Math.min(n(i.profit),95)/100,fee=n(i.fee),calls=n(i.calls);
+var r={ok:bill>0&&techs>0&&days>0&&paid>0,over:bill>paid};
+r.laborPaid=wage*(1+burden);
+if(!r.ok)return r;
+r.laborBillable=r.laborPaid*paid/bill;
+r.billableMonth=techs*bill*days;
+r.overheadHour=oh/r.billableMonth;
+r.breakEven=r.laborBillable+r.overheadHour;
+r.rate=r.breakEven/(1-p);
+r.call1=fee+r.rate;
+r.rateWithFee=Math.max(0,(r.rate*bill-fee*calls)/bill);
+r.call2=fee+r.rateWithFee;
+r.feeCoversAll=fee*calls>=r.rate*bill;
+r.monthlySales=r.rate*r.billableMonth;
+return r}
+return{calc:calc}})();
+if(typeof module!=="undefined")module.exports=HRC;
+if(typeof document!=="undefined")(function(){
+var F=[{id:"wage",k:"$",max:1000,req:1},{id:"burden",k:"pct",max:300,req:1},{id:"paid",max:24,pos:1,req:1},{id:"bill",max:24,pos:1,req:1},{id:"techs",max:1000,pos:1,req:1},{id:"days",max:31,pos:1,req:1},{id:"oh",k:"$",max:10000000,req:1},{id:"profit",k:"pct",max:95,req:1},{id:"fee",k:"$",max:10000,req:1},{id:"calls",max:100,req:1}];
+var ids=F.map(function(x){return x.id}),used=false;
+var f2=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:2}),f0=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+function set(id,t){document.getElementById(id).textContent=t}
+function run(){var R=CTN.read(F),i=R.v,r=R.ok?HRC.calc(i):{ok:false},w=document.getElementById("warn"),msg="";
+set("o_lp",r.ok?f2.format(r.laborPaid):"-");
+if(!r.ok){["o_rate","o_be","o_lb","o_oh","o_c1","o_r2","o_c2","o_rev"].forEach(function(k){set(k,"-")});set("o_rate",CTN.BAD);set("o_bhs","Monthly overhead divided by billable hours per month");set("o_c1s","Trip fee + 1 hour at the target rate");set("o_c2s","Trip fee + 1 hour");msg="Fix the boxes marked in red to see a rate."}
+else{set("o_rate",f2.format(r.rate));set("o_be",f2.format(r.breakEven));set("o_lb",f2.format(r.laborBillable));set("o_oh",f2.format(r.overheadHour));
+set("o_bhs","Monthly overhead divided by "+(Math.round(r.billableMonth*10)/10)+" billable hours per month");
+set("o_c1",f2.format(r.call1));set("o_c1s",f2.format(parseFloat(i.fee)>0?parseFloat(i.fee):0)+" fee + 1 hour at "+f2.format(r.rate));
+set("o_r2",f2.format(r.rateWithFee));set("o_c2",f2.format(r.call2));set("o_c2s",f2.format(parseFloat(i.fee)>0?parseFloat(i.fee):0)+" fee + 1 hour at "+f2.format(r.rateWithFee));
+set("o_rev",f0.format(r.monthlySales));
+if(r.over)msg="Billable hours are higher than paid hours. Unless techs bill more hours than they are paid for, lower the billable hours.";
+else if(r.feeCoversAll)msg="At these numbers the trip fees alone reach your target, so the hourly rate shows $0. Check the fee and calls per day.";}
+w.textContent=msg;w.hidden=!msg}
+ids.forEach(function(k){document.getElementById(k).addEventListener("input",function(){run();if(!used){used=true;if(window.CT)CT.track("tool_use")}})});run()})();
+</script>
+<p class="hint">Also free on this site: <a href="/on-call-pay-calculator/">on-call pay calculator</a> · <a href="/estimate-maker/">estimate maker</a> · <a href="/after-hours-call-sheet/">after-hours call sheet</a> · <a href="/call-forwarding-codes/">codes to forward missed calls</a></p>
+</main>
+<footer><div class="wrap"><a href="/tools/">All free tools</a><a href="/">AutoLeadHQ</a><a href="/tools/contact/">Contact</a><a href="/tools/privacy/">Privacy</a><a href="/tools/terms/">Terms</a>
+<p>Free tools for HVAC, plumbing, electrical and roofing shops, made by <a href="/?ref=tools">AutoLeadHQ</a>: when you miss a call, we text the caller back. © 2026 AutoLeadHQ, 223 South Market Street, Solon, IA 52333</p></div></footer>
+<script>window.CT_API="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/ctools-api";</script><script src="/tools/assets/app.js"></script>
+<script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=js" defer data-aimax-track></script><script>(function(){var b=document.getElementById("livebar"),r=document.getElementById("o_rate");if(!b||!r)return;function u(){b.textContent=r.textContent}new MutationObserver(u).observe(r,{childList:true,subtree:true,characterData:true});u()})();</script></body></html>

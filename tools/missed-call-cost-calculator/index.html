@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missed Call Cost Calculator for Contractors (HVAC, Plumbing) | Free</title><meta name="description" content="How much do missed calls cost your HVAC or plumbing shop? Enter your own call volume, booking rate and average ticket to see the lost revenue per month and year.">
+<link rel="canonical" href="https://autoleadhq.com/tools/missed-call-cost-calculator/"><meta property="og:title" content="Missed Call Cost Calculator for Contractors (HVAC, Plumbing) | Free"><meta property="og:description" content="How much do missed calls cost your HVAC or plumbing shop? Enter your own call volume, booking rate and average ticket to see the lost revenue per month and year."><meta property="og:url" content="https://autoleadhq.com/tools/missed-call-cost-calculator/">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<style data-aimax-mobile="v1">:where(.btn + .btn){margin-left:10px}@media (max-width:640px){.btn:has(~ .btn):not(header .btn),.btn ~ .btn:not(header .btn){display:block;width:100%;box-sizing:border-box;margin:12px 0 0!important;text-align:center}.btn{text-align:center}header nav{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;row-gap:0}header nav a{display:inline-block;padding:10px 0;margin:0!important}footer a{display:inline-block;padding:6px 0;white-space:nowrap}input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]),select,textarea{font-size:16px!important}img{max-width:100%;height:auto}h1,h2,h3{overflow-wrap:break-word}}</style><style data-ctn>.ferr{display:block;color:#b3261e;font-size:14px;font-weight:600;margin-top:4px}.ferr:empty{display:none}[aria-invalid=true]{border-color:#b3261e!important;outline:2px solid #b3261e}.scope{border-left:4px solid #d08a00;padding:4px 14px;margin:16px 0;font-size:15px}@media print{.card{break-inside:avoid;box-shadow:none}}</style>
+<script data-ctn>
+var CTN=(function(){
+// Reads what people really type or paste: 1200, 1,200.50, $1,200, 30%. Anything unclear is an error, never a guess.
+function parse(raw,k){var s=String(raw==null?"":raw).replace(/[\s\u00a0\u202f]/g,"").replace(/\u2212/g,"-");if(!s)return{empty:true,v:0};
+var neg=false,m=/^\((.*)\)$/.exec(s);if(m){neg=true;s=m[1]}
+if(s.charAt(0)==="-"){neg=!neg;s=s.slice(1)}
+if(k!=="pct"&&s.charAt(0)==="$"){s=s.slice(1);if(s.charAt(0)==="-"&&!neg){neg=true;s=s.slice(1)}}
+if(k==="pct")s=s.replace(/%$/,"");
+if(!/^(\d+|\d{1,3}(,\d{3})+)(\.\d*)?$|^\.\d+$/.test(s))return{bad:true,v:0};
+var v=parseFloat(s.replace(/,/g,""));return{v:neg&&v?-v:v}}
+function nice(n){return n.toLocaleString("en-US")}
+function check(f,raw){var p=parse(raw,f.k),e="";
+if(p.empty)e=f.req?"Fill this in.":"";
+else if(p.bad)e="Use a plain number, like 1200 or 1,200.50.";
+else if(p.v<0)e="This can't be negative.";
+else if(f.pos&&p.v===0)e="Enter more than 0.";
+else if(f.min!=null&&p.v<f.min)e="Enter "+nice(f.min)+" or more.";
+else if(f.max!=null&&p.v>f.max)e="Enter "+nice(f.max)+" or less.";
+else if(f.int&&p.v%1!==0)e="Use a whole number.";
+return{v:e?null:p.v,e:e}}
+function show(i,e){var id=i.id+"_err",x=document.getElementById(id);if(!x){x=document.createElement("span");x.className="ferr";x.id=id;i.parentNode.appendChild(x);
+var h=i.parentNode.querySelector(".hint"),d=id;if(h){if(!h.id)h.id=i.id+"_hint";d=h.id+" "+id}i.setAttribute("aria-describedby",d)}
+if(x.textContent!==e)x.textContent=e;if(e)i.setAttribute("aria-invalid","true");else i.removeAttribute("aria-invalid")}
+function read(F){var v={},ok=true;F.forEach(function(f){var i=document.getElementById(f.id),r=f.skip?{v:0,e:""}:check(f,i.value);show(i,r.e);if(r.e)ok=false;v[f.id]=r.v});return{ok:ok,v:v}}
+function f1(x){return x>0&&x<0.05?"under 0.1":x.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})}
+return{parse:parse,check:check,read:read,f1:f1,BAD:"Check your numbers"}})();
+if(typeof module!=="undefined")module.exports=CTN;
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://autoleadhq.com/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="AutoLeadHQ"></head><body data-tool="missed_calls">
+<header class="top"><div class="wrap"><a class="brand" href="/">AutoLead<span>HQ</span></a><nav><a href="/tools/">Free tools</a><a href="/tools/qualified-overtime-code-tt-calculator/">W-2 overtime</a><a href="/tools/missed-call-cost-calculator/">Missed calls</a><a href="/tools/google-review-qr-code/">Review QR</a></nav></div></header>
+<main class="wrap">
+<h1>Missed-call cost calculator</h1>
+<p class="lede">Every call your shop doesn't pick up is a customer who may call the next company on the list. Put in <b>your own</b> numbers to see what that adds up to. The numbers filled in below are only examples, so change them.</p>
+<div class="card">
+<style>.livebar{display:none}@media screen and (max-width:640px){.livebar{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:5;background:#fff7f2;border:1px solid #f4cdb8;border-radius:10px;padding:9px 12px;margin:0 0 10px;font-size:14px;line-height:1.3}.livebar b{font-size:18px;color:var(--accent);text-align:right}.lbo{display:inline-block;margin-left:12px;font-size:15px}.lbl{display:block;font-size:12px;color:var(--ink)}}</style><div class="livebar" aria-hidden="true"><span>You may be losing</span><b id="livebar"></b></div>
+<div class="row"><div><label for="calls">Calls you miss per week</label><input id="calls" type="text" inputmode="decimal" autocomplete="off" value="5"><span class="hint">After hours, on a job, line busy. Check your phone's call log.</span></div>
+<div><label for="newpct">Share of those that are new jobs (%)</label><input id="newpct" type="text" inputmode="decimal" autocomplete="off" value="50"><span class="hint">Not spam, not existing customers calling back.</span></div></div>
+<div class="row"><div><label for="bookpct">Of those, how many you'd book if you answered (%)</label><input id="bookpct" type="text" inputmode="decimal" autocomplete="off" value="40"><span class="hint">Your normal booking rate on a call you pick up.</span></div>
+<div><label for="ticket">Average first-job ticket ($)</label><input id="ticket" type="text" inputmode="decimal" autocomplete="off" value="350"><span class="hint">Your average invoice for a new customer's first visit.</span></div></div>
+<div class="row"><div><label for="lifetime">Optional: extra value of a new customer over the years ($)</label><input id="lifetime" type="text" inputmode="decimal" autocomplete="off" value="0"><span class="hint">Repeat service, maintenance plans, replacements. Leave 0 to ignore.</span></div><div></div></div>
+</div>
+<div class="card result" id="res" aria-live="polite">
+<p style="margin:0">Jobs you may be losing: <b id="jobs">0</b> per month</p>
+<p class="big" id="month" style="margin:.1em 0">$0 / month</p>
+<p style="margin:0">That's <b id="year">$0</b> a year in first-job revenue<span id="lt"></span>.</p>
+<p class="hint">Math: calls per week x 52 / 12 x new-job share x booking rate x ticket. It's an estimate from your inputs, not a promise. This is sales, not profit: your labor, parts and overhead still come out of it. It does not know which callers would have called back anyway, or whether you had room on the schedule.</p>
+<div class="next noprint" style="border-top:1px solid #f4cdb8;margin-top:14px;padding-top:14px">
+<p style="margin:0 0 6px"><b>Want those callers to get a text back?</b></p>
+<p style="margin:0 0 12px">AutoLeadHQ, our paid service, texts missed callers within seconds from your shop's name, asks what's wrong and the address, and sends the details to your cell. Keep your number. Starter is $149 a month, no setup fee, month to month. <span id="vs"></span></p>
+<p style="margin:0"><a class="btn" href="/try/?src=ct-calculator" data-cta="alhq_try">See the text your callers would get</a></p>
+</div>
+</div>
+<div class="card noprint" id="embed"><h2 style="margin-top:0">Add this calculator to your website</h2>
+<p>Free for contractors, trade associations, suppliers and marketing agencies. Paste the code below into any page (on WordPress, use a "Custom HTML" block). Your visitors get the missed-call calculator with a small credit link. No sign-up, no cost, and the widget never saves the numbers your visitors type in.</p>
+<label for="embedcode">Embed code</label>
+<textarea id="embedcode" readonly rows="4" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;min-height:0">&lt;iframe src="https://autoleadhq.com/tools/embed/missed-call-cost/" title="Missed-call cost calculator" width="100%" height="480" style="border:0;max-width:640px" loading="lazy"&gt;&lt;/iframe&gt;&lt;p style="font-size:13px;margin:4px 0"&gt;&lt;a href="https://autoleadhq.com/tools/missed-call-cost-calculator/"&gt;Missed-call cost calculator&lt;/a&gt; by AutoLeadHQ&lt;/p&gt;</textarea>
+<p style="margin-bottom:0"><button class="btn small" type="button" id="embedcopy">Copy the code</button> <a href="/tools/embed/missed-call-cost/" target="_blank" rel="noopener" id="embedprev">Preview the widget</a> <span id="embedmsg" class="hint" aria-live="polite"></span></p></div>
+<script>
+(function(){var t=document.getElementById("embedcode"),b=document.getElementById("embedcopy"),m=document.getElementById("embedmsg");if(!t||!b)return;
+function tr(ev){try{if(window.CT)CT.track(ev,{w:"embed_mcc"})}catch(e){}}
+function done(ok){m.textContent=ok?"Copied. Paste it into your page.":"Select the code above and copy it.";m.className=ok?"hint ok":"hint"}
+b.addEventListener("click",function(){tr("embed_copy");t.focus();t.select();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(function(){done(true)},function(){try{done(document.execCommand("copy"))}catch(e){done(false)}})}else{try{done(document.execCommand("copy"))}catch(e){done(false)}}});
+t.addEventListener("focus",function(){t.select()});t.addEventListener("copy",function(){tr("embed_copy_manual")});
+var p=document.getElementById("embedprev");if(p)p.addEventListener("click",function(){tr("embed_preview")});})();
+</script>
+<h2>How to find your missed-call numbers</h2>
+<p>Open your business line's call history (or your phone provider's portal) and count unanswered and voicemail calls for the last two weeks, then divide by two. Count after-hours and weekend calls too: those are often emergency calls, and the homeowner rarely waits for a callback.</p>
+<h2>Ways to answer more calls</h2>
+<ul><li>Forward unanswered calls to someone in the office, or to an answering service after hours.</li><li>Set up an automatic text-back so missed callers get a reply in seconds and tell you what they need.</li><li>Put your hours and an emergency option on your Google Business Profile so callers know what to expect.</li><li>Call back missed numbers within minutes, not hours, when you can.</li></ul>
+<p>How do your numbers compare? See <a href="/tools/missed-call-statistics/">missed-call statistics for HVAC and plumbing shops</a>, each with its source and date.</p>
+<div class="card noprint"><b>Want more free tools like this?</b> <span class="hint">Optional. We'll email you when we add a new tool for contractors. One click to unsubscribe, never shared.</span>
+<form id="leadform" class="row" style="align-items:end"><div><label for="leademail">Email</label><input id="leademail" type="email" maxlength="200" placeholder="you@yourshop.com" required></div>
+<div><label style="font-weight:400"><input id="leadconsent" type="checkbox" style="width:auto" checked> Email me new tools and tips</label><button class="btn small" type="submit">Notify me</button></div></form><p id="leadmsg" class="hint"></p></div>
+<script>
+(function(){var F=[{id:"calls",max:10000,req:1},{id:"newpct",k:"pct",max:100,req:1},{id:"bookpct",k:"pct",max:100,req:1},{id:"ticket",k:"$",max:1000000,req:1},{id:"lifetime",k:"$",max:1000000}];
+var f=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}),used=false;
+function calc(){var r=CTN.read(F),v=r.v;
+if(!r.ok){document.getElementById("jobs").textContent="-";document.getElementById("month").textContent=CTN.BAD;document.getElementById("year").textContent="-";document.getElementById("lt").textContent="";document.getElementById("vs").textContent="";return}
+var jobs=v.calls*52/12*v.newpct/100*v.bookpct/100,m=jobs*v.ticket,lt=jobs*12*v.lifetime;
+document.getElementById("jobs").textContent=CTN.f1(jobs);document.getElementById("month").textContent=f.format(m)+" / month";document.getElementById("year").textContent=f.format(m*12);
+document.getElementById("lt").textContent=lt>0?", plus about "+f.format(lt)+" in longer-term customer value":"";
+var t=v.ticket,n=t>0?Math.ceil(149/t):0;document.getElementById("vs").textContent=n<1?"":n===1?"One "+f.format(t)+" job brings in at least that much.":"It takes "+n+" jobs at "+f.format(t)+" to bring in that much.";}
+F.map(function(x){return document.getElementById(x.id)}).forEach(function(i){i.addEventListener("input",function(){calc();if(!used){used=true;CT.track("tool_use")}})});calc();})();
+</script>
+<p class="hint">Also free on this site: <a href="/missed-call-options/">five ways to handle missed calls</a> · <a href="/rings-before-voicemail/">make your phone ring longer</a> · <a href="/call-forwarding-codes/">codes to forward missed calls</a> · <a href="/answering-service-minutes-calculator/">answering service minutes calculator</a></p>
+</main>
+<footer><div class="wrap"><a href="/tools/">All free tools</a><a href="/">AutoLeadHQ</a><a href="/tools/contact/">Contact</a><a href="/tools/privacy/">Privacy</a><a href="/tools/terms/">Terms</a>
+<p>Free tools for HVAC, plumbing, electrical and roofing shops, made by <a href="/?ref=tools">AutoLeadHQ</a>: when you miss a call, we text the caller back. © 2026 AutoLeadHQ, 223 South Market Street, Solon, IA 52333</p></div></footer>
+<script>window.CT_API="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/ctools-api";</script><script src="/tools/assets/app.js"></script>
+<script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=js" defer data-aimax-track></script><script>(function(){var b=document.getElementById("livebar"),r=document.getElementById("month");if(!b||!r)return;function u(){b.textContent=r.textContent}new MutationObserver(u).observe(r,{childList:true,subtree:true,characterData:true});u()})();</script></body></html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google LSA Missed Call Charges: The 20-Second Rule in Google Ads</title><meta name="description" content="Google charges for a missed Local Services call when the caller stays on over 20 seconds. That stays when your ads move into Google Ads. What to check, and a calculator.">
+<link rel="canonical" href="https://autoleadhq.com/tools/lsa-missed-call-charges/"><meta property="og:title" content="Google LSA Missed Call Charges: The 20-Second Rule in Google Ads"><meta property="og:description" content="Google charges for a missed Local Services call when the caller stays on over 20 seconds. That stays when your ads move into Google Ads. What to check, and a calculator."><meta property="og:url" content="https://autoleadhq.com/tools/lsa-missed-call-charges/"><meta property="og:type" content="article">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<style>main{overflow-wrap:break-word}.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.tblwrap table{border-collapse:collapse;width:100%;font-size:15px}.tblwrap th,.tblwrap td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tblwrap th{font-size:14px;color:var(--muted)}blockquote{margin:10px 0;padding:6px 14px;border-left:3px solid var(--line);color:inherit}.src{font-size:14px;color:var(--muted)}ol.steps li{margin:0 0 10px}@media(max-width:600px){.tblwrap thead{display:none}.tblwrap tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.tblwrap td{display:block;border:0;padding:3px 0}.tblwrap td:first-child{font-weight:700}}</style>
+<script type="application/ld+json">{"@type": "FAQPage", "@context": "https://schema.org", "mainEntity": [{"name": "Does Google charge for missed Local Services Ads calls?", "@type": "Question", "acceptedAnswer": {"text": "Yes, since October 1, 2026. A call you miss during your business hours is a charged lead if the customer stays on the line for more than 20 seconds.", "@type": "Answer"}}, {"name": "Am I charged if the call goes to voicemail?", "@type": "Question", "acceptedAnswer": {"text": "During business hours, yes, if the caller stays on for more than 20 seconds. Google treats a voicemail or greeting that picks up as a connected call, whether or not the caller leaves a message.", "@type": "Answer"}}, {"name": "Am I charged for missed calls after hours?", "@type": "Question", "acceptedAnswer": {"text": "The 20-second rule is for calls missed during your business hours. If you set an ad schedule that differs from your hours, a missed call is only charged when it falls inside both. A voicemail from a customer is also on Google's list of valid leads with no hours limit, so a message left after hours may be charged.", "@type": "Answer"}}, {"name": "Do I pay again when I call the customer back?", "@type": "Question", "acceptedAnswer": {"text": "No. Google says you are charged once, and follow-up calls or messages with that customer are not charged again as long as there is contact within 15 days from the same phone number or email address.", "@type": "Answer"}}, {"name": "Can I dispute a missed-call charge?", "@type": "Question", "acceptedAnswer": {"text": "Not by hand. Google's page for shops that moved into Google Ads says manual lead disputes are no longer supported. Google checks charged leads itself and usually credits bad ones within 30 days. If a lead was not a real customer, fill in Rate this lead. A missed call that meets the 20-second rule is a valid lead, so being missed is not a reason on its own.", "@type": "Answer"}}, {"name": "Does the 20-second rule still apply after my ads move into Google Ads?", "@type": "Question", "acceptedAnswer": {"text": "Yes. You still pay per lead after the move, and Google's page for the new campaigns points to the same list of valid leads, which includes a missed call during business hours when the caller stays on for more than 20 seconds.", "@type": "Answer"}}, {"name": "Does texting the caller back cancel the charge?", "@type": "Question", "acceptedAnswer": {"text": "No. Nothing on Google's page says a call back or a text removes the charge. Its value is the job: you have already paid for that customer, and a fast reply gives you a second chance at them.", "@type": "Answer"}}]}</script>
+<style data-aimax-mobile="v1">:where(.btn + .btn){margin-left:10px}@media (max-width:640px){.btn:has(~ .btn):not(header .btn),.btn ~ .btn:not(header .btn){display:block;width:100%;box-sizing:border-box;margin:12px 0 0!important;text-align:center}.btn{text-align:center}header nav{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;row-gap:0}header nav a{display:inline-block;padding:10px 0;margin:0!important}footer a{display:inline-block;padding:6px 0;white-space:nowrap}input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]),select,textarea{font-size:16px!important}img{max-width:100%;height:auto}h1,h2,h3{overflow-wrap:break-word}}</style><style data-ctn>.ferr{display:block;color:#b3261e;font-size:14px;font-weight:600;margin-top:4px}.ferr:empty{display:none}[aria-invalid=true]{border-color:#b3261e!important;outline:2px solid #b3261e}.scope{border-left:4px solid #d08a00;padding:4px 14px;margin:16px 0;font-size:15px}@media print{.card{break-inside:avoid;box-shadow:none}}</style>
+<script data-ctn>
+var CTN=(function(){
+// Reads what people really type or paste: 1200, 1,200.50, $1,200, 30%. Anything unclear is an error, never a guess.
+function parse(raw,k){var s=String(raw==null?"":raw).replace(/[\s\u00a0\u202f]/g,"").replace(/\u2212/g,"-");if(!s)return{empty:true,v:0};
+var neg=false,m=/^\((.*)\)$/.exec(s);if(m){neg=true;s=m[1]}
+if(s.charAt(0)==="-"){neg=!neg;s=s.slice(1)}
+if(k!=="pct"&&s.charAt(0)==="$"){s=s.slice(1);if(s.charAt(0)==="-"&&!neg){neg=true;s=s.slice(1)}}
+if(k==="pct")s=s.replace(/%$/,"");
+if(!/^(\d+|\d{1,3}(,\d{3})+)(\.\d*)?$|^\.\d+$/.test(s))return{bad:true,v:0};
+var v=parseFloat(s.replace(/,/g,""));return{v:neg&&v?-v:v}}
+function nice(n){return n.toLocaleString("en-US")}
+function check(f,raw){var p=parse(raw,f.k),e="";
+if(p.empty)e=f.req?"Fill this in.":"";
+else if(p.bad)e="Use a plain number, like 1200 or 1,200.50.";
+else if(p.v<0)e="This can't be negative.";
+else if(f.pos&&p.v===0)e="Enter more than 0.";
+else if(f.min!=null&&p.v<f.min)e="Enter "+nice(f.min)+" or more.";
+else if(f.max!=null&&p.v>f.max)e="Enter "+nice(f.max)+" or less.";
+else if(f.int&&p.v%1!==0)e="Use a whole number.";
+return{v:e?null:p.v,e:e}}
+function show(i,e){var id=i.id+"_err",x=document.getElementById(id);if(!x){x=document.createElement("span");x.className="ferr";x.id=id;i.parentNode.appendChild(x);
+var h=i.parentNode.querySelector(".hint"),d=id;if(h){if(!h.id)h.id=i.id+"_hint";d=h.id+" "+id}i.setAttribute("aria-describedby",d)}
+if(x.textContent!==e)x.textContent=e;if(e)i.setAttribute("aria-invalid","true");else i.removeAttribute("aria-invalid")}
+function read(F){var v={},ok=true;F.forEach(function(f){var i=document.getElementById(f.id),r=f.skip?{v:0,e:""}:check(f,i.value);show(i,r.e);if(r.e)ok=false;v[f.id]=r.v});return{ok:ok,v:v}}
+function f1(x){return x>0&&x<0.05?"under 0.1":x.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})}
+return{parse:parse,check:check,read:read,f1:f1,BAD:"Check your numbers"}})();
+if(typeof module!=="undefined")module.exports=CTN;
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://autoleadhq.com/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="AutoLeadHQ"></head><body data-tool="lsa_missed_calls">
+<header class="top"><div class="wrap"><a class="brand" href="/">AutoLead<span>HQ</span></a><nav><a href="/tools/">Free tools</a><a href="/tools/qualified-overtime-code-tt-calculator/">W-2 overtime</a><a href="/tools/missed-call-cost-calculator/">Missed calls</a><a href="/tools/google-review-qr-code/">Review QR</a></nav></div></header>
+<main class="wrap">
+<h1>Google now charges for Local Services calls you miss</h1>
+<p class="lede">Since October 1, 2026, a Google Local Services Ads call that nobody answers can be charged as a lead, just like one you pick up. Here is when you pay, when you don't, and what the calls you miss add up to.</p>
+<p class="hint"><b>Source and date:</b> Google Local Services Help, read again December 23, 2026. Every source is listed at the bottom. Who made this: AutoLeadHQ, which sells missed-call text-back, so we have a stake in step 3 below.</p>
+
+<p class="hint"><b>Got an email that your ads are moving to Google Ads?</b> You still pay per lead, and the 20-second rule stays. <a href="#google-ads-move">Seven things to check</a>.</p>
+<p class="noprint" style="margin:14px 0"><a class="btn" href="#calculator">Work out what yours cost</a></p>
+<h2>The rule in one line</h2>
+<blockquote>"You missed a phone call during your business hours and the customer stays on the line for more than 20 seconds."</blockquote>
+<p>That is on Google's list of valid leads, and valid leads are the ones you pay for.</p>
+<p class="src">Source: Google Local Services Help, <a href="https://support.google.com/localservices/answer/7195435?hl=en" rel="noopener" target="_blank">How leads work</a>.</p>
+
+<h2>When you pay and when you don't</h2>
+<div class="tblwrap"><table>
+<thead><tr><th>What happened</th><th>Charged?</th></tr></thead><tbody>
+<tr><td>You answer and talk to the customer</td><td><b>Yes.</b> This has not changed. The 20 seconds only matter for missed calls.</td></tr>
+<tr><td>Nobody answers during business hours, and the caller stays on for more than 20 seconds</td><td><b>Yes.</b></td></tr>
+<tr><td>Voicemail or a greeting picks up during business hours, and the caller stays on for more than 20 seconds</td><td><b>Yes</b>, even if they leave no message.</td></tr>
+<tr><td>The caller hangs up within 20 seconds</td><td><b>No</b>, unless you call back and reach them.</td></tr>
+<tr><td>Your phone menu asks for a key press, and the caller hangs up without pressing one</td><td><b>No.</b> If they do press a key, the 20 seconds start at that first key press.</td></tr>
+<tr><td>You miss a call outside your ad schedule</td><td><b>No</b>, not under this rule. It needs your business hours and your ad schedule both. But a voicemail from a customer is on Google's list of valid leads with no hours limit, so a message left after hours may still be charged.</td></tr>
+<tr><td>The same customer calls again within 15 days of a call you were charged for</td><td><b>No</b>, not a second time, if it is the same number. If the first call was not charged, the next one can be.</td></tr>
+</tbody></table></div>
+<p>"Business hours" means the hours in your Google Business Profile. If that says open 24 hours, a missed call at 2 AM counts too.</p>
+
+<h2 id="calculator">What your missed calls cost</h2>
+<p>The numbers below are only examples. Put in your own.</p>
+<div class="card">
+<style>.livebar{display:none}@media screen and (max-width:640px){.livebar{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:5;background:#fff7f2;border:1px solid #f4cdb8;border-radius:10px;padding:9px 12px;margin:0 0 10px;font-size:14px;line-height:1.3}.livebar b{font-size:18px;color:var(--accent);text-align:right}.lbo{display:inline-block;margin-left:12px;font-size:15px}.lbl{display:block;font-size:12px;color:var(--ink)}}</style><div class="livebar" aria-hidden="true"><span>Paid for missed calls</span><b id="livebar"></b></div>
+<div class="row"><div><label for="lc">Local Services calls you miss per week, during business hours</label><input id="lc" type="text" inputmode="decimal" autocomplete="off" value="4"><span class="hint">Your Local Services lead list shows them. Count a repeat caller once: the same number is not charged again within 15 days of a charged call.</span></div>
+<div><label for="ls">Share that wait more than 20 seconds (%)</label><input id="ls" type="text" inputmode="decimal" autocomplete="off" value="65"><span class="hint">ServiceTitan saw 65.9% of abandoned Local Services calls last at least 20 seconds.</span></div></div>
+<div class="row"><div><label for="lp">What you pay for a phone lead (&#36;)</label><input id="lp" type="text" inputmode="decimal" autocomplete="off" value="50"><span class="hint">It differs by trade and area. Use the price on your own leads.</span></div>
+<div><label for="lb">Of those, how many you'd book if you answered (%)</label><input id="lb" type="text" inputmode="decimal" autocomplete="off" value="40"><span class="hint">Your normal booking rate on a call you pick up.</span></div></div>
+<div class="row"><div><label for="lt">Average first-job ticket (&#36;)</label><input id="lt" type="text" inputmode="decimal" autocomplete="off" value="350"></div><div></div></div>
+</div>
+<div class="card result" aria-live="polite">
+<p style="margin:0">Paid to Google for calls nobody answered:</p>
+<p class="big" id="lpaid" style="margin:.1em 0">&nbsp;</p>
+<p style="margin:0">That is <b id="lcalls"></b> charged calls a month, and about <b id="ljobs"></b> jobs worth <b id="lval"></b> that went somewhere else.</p>
+<p class="hint">Math: missed calls x 52 / 12 x share over 20 seconds x lead price. Jobs: charged calls x booking rate x ticket. An estimate from your inputs, not a promise, and not what Google will bill: Google decides which calls are valid leads. Job value is sales, not profit.</p>
+</div>
+
+<h2 id="google-ads-move">Moved into Google Ads? What to check</h2>
+<p>Google is moving Local Services Ads into Google Ads, as a campaign type it calls Performance Max with pay-per-lead goals. It started in August 2026 with some US home-service shops, including HVAC, plumbing, electrical and roofing. Google says shops without a storefront follow in late 2026, and everyone left in 2027. You get an email 14 days before your date and another one 7 days later.</p>
+<p>You still pay per lead, not per click, and Google's new page sends you to the same list of valid leads. So a missed call over 20 seconds still counts.</p>
+<ol class="steps">
+<li><b>Hours, in two places.</b> Your business hours come from your Google Business Profile, and you can only change them there. Your ad schedule is separate: open your campaign in Google Ads, then Settings. A missed call is only charged when it falls inside both.</li>
+<li><b>The phone number.</b> You can now change the number your leads ring in Google Ads. Make sure it is one that somebody answers.</li>
+<li><b>Your daily budget.</b> Google divides your weekly budget by 7. A month can cost up to 30.4 times the daily amount. Example: &#36;350 a week becomes &#36;50 a day, so up to &#36;1,520 a month. One busy day can go over &#36;50.</li>
+<li><b>Your price per lead.</b> Setting a maximum price per lead by hand is gone. You can set a target average instead (Target CPA).</li>
+<li><b>Your charges.</b> The old lead inbox is now the Leads page, in the Goals menu. The Charge Status column shows Charged, Not charged, In review or Credited.</li>
+<li><b>Bad leads.</b> You can no longer dispute a lead by hand. Open it and fill in <b>Rate this lead</b>. <a href="/tools/dispute-google-lsa-missed-call-charge/">What Google credits and what to write</a>.</li>
+<li><b>Old reports.</b> Your past leads, messages and older recordings come along. Your performance reports (spend, clicks, views) don't. Take screenshots before your date, or download them from <a href="https://ads.google.com/localservices/gaferedirection" rel="nofollow noopener" target="_blank">Google's redirection page</a>.</li>
+</ol>
+<p class="src">Source: Google Ads Help, <a href="https://support.google.com/google-ads/answer/17213585" rel="noopener" target="_blank">Local Services Ads transition to Performance Max campaigns with pay-per-lead goals</a> and <a href="https://support.google.com/google-ads/answer/17326057" rel="noopener" target="_blank">Lead quality and budgets</a>. Read December 23, 2026.</p>
+
+<h2>How to pay for fewer calls you lose</h2>
+<ol class="steps">
+<li><b>Match your hours to when somebody answers.</b> Set real hours in your Google Business Profile. If nobody picks up over lunch or after 4 PM, set an ad schedule that leaves those times out. A missed call is only charged when it falls inside both.</li>
+<li><b>Shorten the ring.</b> A long ring followed by a long greeting keeps the caller on past 20 seconds. Send the call to a second phone after a few rings, so a person has a chance to pick up.</li>
+<li><b>Reply to every missed call at once.</b> You have paid for that customer, and talking to them again within 15 days costs nothing more. Call back, or let an automatic text go out: "Sorry we missed you. What's going on, and what's the address?" It can't reach a landline.</li>
+<li><b>Check the status of your leads.</b> Google now shows each one as Charged, Not charged, In review or Credited, and says credits for bad leads are added by themselves, usually within 30 days.</li>
+</ol>
+<p class="hint">Before you count on any text-back for these calls, make one test call through your own ad listing and check that your phone shows the caller's real number.</p>
+
+<div class="card cta noprint" id="demo"><h2 style="margin-top:0">See the text a missed caller would get</h2>
+<p>Type your shop name and trade. The free demo shows the text that goes out when you miss a call, and the job details that land on your cell. No sign-up.</p>
+<form id="demoform" class="row" style="align-items:end" novalidate>
+<div><label for="shop">Shop name</label><input id="shop" type="text" maxlength="60" placeholder="Your shop's name" autocomplete="organization"></div>
+<div><label for="trade">Trade</label><select id="trade"><option value="hvac">HVAC</option><option value="plumbing">Plumbing</option><option value="electrical">Electrical</option><option value="garage">Garage doors</option></select></div>
+<div><button class="btn" type="submit" data-cta="demo">Show my demo</button></div>
+</form>
+<p id="demomsg" class="hint" aria-live="polite"></p>
+<p class="hint">Made by AutoLeadHQ: done-for-you missed-call text-back, &#36;149/month, no setup fee, month to month. Not the cheapest way to do it; you can also set up auto-replies yourself in most business phone apps. <a href="/tools/answering-service-vs-text-back/">Compare the options and prices</a>. A text-back does not remove Google's charge. It gives you another chance at the job you paid for. <a href="/try/?src=ct-lsa" data-cta="alhq_try">See the text the caller gets</a>.</p></div>
+
+<h2>Questions</h2>
+<h3>Does Google charge for missed Local Services Ads calls?</h3><p>Yes, since October 1, 2026. A call you miss during your business hours is a charged lead if the customer stays on the line for more than 20 seconds.</p>
+<h3>Am I charged if the call goes to voicemail?</h3><p>During business hours, yes, if the caller stays on for more than 20 seconds. Google treats a voicemail or greeting that picks up as a connected call, whether or not the caller leaves a message.</p>
+<h3>Am I charged for missed calls after hours?</h3><p>The 20-second rule is for calls missed during your business hours. If you set an ad schedule that differs from your hours, a missed call is only charged when it falls inside both. A voicemail from a customer is also on Google's list of valid leads with no hours limit, so a message left after hours may be charged.</p>
+<h3>Do I pay again when I call the customer back?</h3><p>No. Google says you are charged once, and follow-up calls or messages with that customer are not charged again as long as there is contact within 15 days from the same phone number or email address.</p>
+<h3>Can I dispute a missed-call charge?</h3><p>Not by hand. Google's page for shops that moved into Google Ads says manual lead disputes are no longer supported. Google checks charged leads itself and usually credits bad ones within 30 days. If a lead was not a real customer, fill in Rate this lead. A missed call that meets the 20-second rule is a valid lead, so being missed is not a reason on its own. <a href="/tools/dispute-google-lsa-missed-call-charge/">What to check, in order, and what to write</a>.</p>
+<h3>Does the 20-second rule still apply after my ads move into Google Ads?</h3><p>Yes. You still pay per lead after the move, and Google's page for the new campaigns points to the same list of valid leads, which includes a missed call during business hours when the caller stays on for more than 20 seconds.</p>
+<h3>Does texting the caller back cancel the charge?</h3><p>No. Nothing on Google's page says a call back or a text removes the charge. Its value is the job: you have already paid for that customer, and a fast reply gives you a second chance at them.</p>
+
+<h2>What we could not confirm</h2>
+<ul>
+<li>Google's page does not say whether a missed call costs the same as an answered one. It only says it is charged as a valid lead.</li>
+<li>The 65.9% figure is ServiceTitan's own, for the 30 days before September 4, 2026. The company sells an answering product and does not give a sample size.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul class="src">
+<li>Google Local Services Help, <a href="https://support.google.com/localservices/answer/7195435?hl=en" rel="noopener" target="_blank">How leads work</a> (no date shown; checked December 2026)</li>
+<li>Google Local Services Help, <a href="https://support.google.com/localservices/answer/15100654?hl=en" rel="noopener" target="_blank">About automated lead credits</a> (no date shown; checked December 2026)</li>
+<li>Google Ads Help, <a href="https://support.google.com/google-ads/answer/17213585" rel="noopener" target="_blank">Local Services Ads transition to Performance Max campaigns with pay-per-lead goals</a> (no date shown; read December 23, 2026)</li>
+<li>Google Ads Help, <a href="https://support.google.com/google-ads/answer/17326057" rel="noopener" target="_blank">Lead quality and budgets for campaigns with pay-per-lead goals</a> (no date shown; read December 23, 2026)</li>
+<li>Search Engine Roundtable, <a href="https://www.seroundtable.com/google-local-service-ads-how-leads-work-42259.html" rel="nofollow noopener" target="_blank">what changed on Google's help page</a> (October 8, 2026)</li>
+<li>PPC Land, <a href="https://ppc.land/google-charges-local-services-advertisers-for-missed-calls-over-20-seconds/" rel="nofollow noopener" target="_blank">Google's notice to advertisers</a> (August 25, 2026)</li>
+<li>ServiceTitan, <a href="https://www.servicetitan.com/blog/google-lsa-billing-change" rel="nofollow noopener" target="_blank">the LSA change every contractor needs to know about</a> (September 29, 2026)</li>
+</ul>
+<p class="hint">Related: <a href="/tools/dispute-google-lsa-missed-call-charge/">How to dispute an LSA charge</a> · <a href="/tools/lsa-response-time/">Local Services response time, explained</a> · <a href="/tools/missed-call-cost-calculator/">Missed-call cost calculator</a> · <a href="/tools/missed-call-statistics/">Missed-call statistics (2026)</a> · <a href="/tools/missed-call-text-back-examples/">Missed-call text-back examples</a></p>
+<p class="hint">Not affiliated with Google. Google, Local Services Ads and Google Guaranteed are trademarks of Google LLC.</p>
+<script>
+(function(){var f=document.getElementById("demoform"),m=document.getElementById("demomsg"),used=false;
+var F=[{id:"lc",max:10000,req:1},{id:"ls",k:"pct",max:100,req:1},{id:"lp",k:"$",max:100000,req:1},{id:"lb",k:"pct",max:100,req:1},{id:"lt",k:"$",max:1000000,req:1}];
+var n=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+function calc(){var r=CTN.read(F),v=r.v;if(!r.ok){document.getElementById("lpaid").textContent=CTN.BAD;["lcalls","ljobs","lval"].forEach(function(k){document.getElementById(k).textContent="-"});return}
+var c=v.lc*52/12*v.ls/100,j=c*v.lb/100;
+document.getElementById("lpaid").textContent=n.format(c*v.lp)+" / month";document.getElementById("lcalls").textContent=CTN.f1(c);document.getElementById("ljobs").textContent=CTN.f1(j);document.getElementById("lval").textContent=n.format(j*v.lt)}
+["lc","ls","lp","lb","lt"].forEach(function(i){document.getElementById(i).addEventListener("input",function(){calc();if(!used){used=true;try{CT.track("tool_use")}catch(x){}}})});calc();
+f.addEventListener("submit",function(e){e.preventDefault();var s=document.getElementById("shop").value.trim(),t=document.getElementById("trade").value;
+if(!s){m.textContent="Type your shop name first so the demo uses it.";document.getElementById("shop").focus();return}
+try{CT.track("demo_click",{src:"lsa20",trade:t})}catch(x){}
+location.href="/tools/tools/missed-call-text-back-demo/?shop="+encodeURIComponent(s)+"&trade="+encodeURIComponent(t)+"&src=lsa20"});
+document.getElementById("shop").addEventListener("input",function(){m.textContent=""},{once:true});})();
+</script>
+</main>
+<footer><div class="wrap"><a href="/tools/">All free tools</a><a href="/">AutoLeadHQ</a><a href="/tools/contact/">Contact</a><a href="/tools/privacy/">Privacy</a><a href="/tools/terms/">Terms</a>
+<p>Free tools for HVAC, plumbing, electrical and roofing shops, made by <a href="/?ref=tools">AutoLeadHQ</a>: when you miss a call, we text the caller back. © 2026 AutoLeadHQ, 223 South Market Street, Solon, IA 52333</p></div></footer>
+<script>window.CT_API="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/ctools-api";</script><script src="/tools/assets/app.js"></script>
+<script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=js" defer data-aimax-track></script><script>(function(){var b=document.getElementById("livebar"),r=document.getElementById("lpaid");if(!b||!r)return;function u(){b.textContent=r.textContent}new MutationObserver(u).observe(r,{childList:true,subtree:true,characterData:true});u()})();</script></body></html>

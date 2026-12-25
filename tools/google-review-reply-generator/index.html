@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Review Reply Generator for Contractors | Free, No Signup</title><meta name="description" content="Paste a Google review and get two ready-to-post owner replies for your HVAC, plumbing, electrical or roofing shop. Free, no signup. Plus 8 reply templates for 5-star, price complaints, late techs and fake reviews.">
+<link rel="canonical" href="https://autoleadhq.com/tools/google-review-reply-generator/"><meta property="og:title" content="Google Review Reply Generator for Contractors | Free"><meta property="og:description" content="Paste a Google review, get two ready-to-post owner replies for your trade shop. Free, no signup, plus reply templates by situation."><meta property="og:url" content="https://autoleadhq.com/tools/google-review-reply-generator/">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<style>.opts{display:flex;gap:8px;flex-wrap:wrap}.out{white-space:pre-wrap}#rrmsg{min-height:1.2em}.faq h3{font-size:18px;margin:18px 0 4px}.toc a{margin-right:12px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Should a contractor reply to every Google review?","acceptedAnswer":{"@type":"Answer","text":"It is worth replying to every review you can, good and bad. Replies are public, so future customers read them too. A short, specific thank-you on 5-star reviews and a calm, take-it-offline reply on bad ones both show that a real person runs the shop."}},
+{"@type":"Question","name":"Can I get a bad Google review removed?","acceptedAnswer":{"@type":"Answer","text":"Not just because it is negative. You can flag a review that breaks Google's review policies (for example spam, someone who was never a customer, or a conflict of interest), and Google decides whether to take it down. For an honest bad review, the best move is a calm public reply and fixing the problem offline."}},
+{"@type":"Question","name":"Can I offer a discount for reviews?","acceptedAnswer":{"@type":"Answer","text":"No. Google's review policies do not allow offering money, discounts or gifts in exchange for reviews. Ask every customer the same way, with no incentive."}},
+{"@type":"Question","name":"What happens to the review I paste into this tool?","acceptedAnswer":{"@type":"Answer","text":"It is sent to Anthropic's Claude model to write the two reply options and is not saved by this site. We only keep anonymous counts (star rating, tone, length) to see how the tool is used."}}]}</script>
+<style data-aimax-mobile="v1">:where(.btn + .btn){margin-left:10px}@media (max-width:640px){.btn:has(~ .btn):not(header .btn),.btn ~ .btn:not(header .btn){display:block;width:100%;box-sizing:border-box;margin:12px 0 0!important;text-align:center}.btn{text-align:center}header nav{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;row-gap:0}header nav a{display:inline-block;padding:10px 0;margin:0!important}footer a{display:inline-block;padding:6px 0;white-space:nowrap}input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]),select,textarea{font-size:16px!important}img{max-width:100%;height:auto}h1,h2,h3{overflow-wrap:break-word}}</style><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://autoleadhq.com/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="AutoLeadHQ"></head><body data-tool="review_reply">
+<header class="top"><div class="wrap"><a class="brand" href="/">AutoLead<span>HQ</span></a><nav><a href="/tools/">Free tools</a><a href="/tools/qualified-overtime-code-tt-calculator/">W-2 overtime</a><a href="/tools/missed-call-cost-calculator/">Missed calls</a><a href="/tools/google-review-qr-code/">Review QR</a></nav></div></header>
+<main class="wrap">
+<h1>Google review reply generator for contractors</h1>
+<p class="lede">Paste a review, pick the stars, and get two replies you can post as the owner. Made for HVAC, plumbing, electrical and roofing shops. Free, no signup.</p>
+<p class="hint toc noprint">Jump to: <a href="#templates">8 reply templates</a><a href="#howto">How to reply well</a><a href="#faq">FAQ</a></p>
+
+<div class="card noprint" id="writer">
+<form id="rrform">
+<label for="rrreview">The review</label>
+<textarea id="rrreview" maxlength="3000" required placeholder="Paste the customer's Google review here"></textarea>
+<div class="row"><div><label for="rrstars">Star rating</label><select id="rrstars"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></div>
+<div><label for="rrtone">Tone</label><select id="rrtone"><option value="friendly">Friendly</option><option value="professional">Professional</option><option value="short">Short and simple</option></select></div></div>
+<div class="row"><div><label for="rrbiz">Shop name</label><input id="rrbiz" maxlength="80" placeholder="Your Shop Heating &amp; Air"></div>
+<div><label for="rrtrade">Trade</label><select id="rrtrade"><option>HVAC</option><option>Plumbing</option><option>Electrical</option><option>Roofing</option><option>Plumbing and HVAC</option><option value="home services">Other home service</option></select></div></div>
+<div class="row"><div><label for="rrcity">City (optional)</label><input id="rrcity" maxlength="60" placeholder="Cedar Rapids"></div>
+<div><label for="rrowner">Sign off as (optional)</label><input id="rrowner" maxlength="60" placeholder="Dan, owner"></div></div>
+<div class="row"><div><label for="rrreviewer">Reviewer's first name (optional)</label><input id="rrreviewer" maxlength="40" placeholder="Sarah"></div>
+<div><label for="rrcontact">Office phone or email for bad reviews (optional)</label><input id="rrcontact" maxlength="80" placeholder="(319) 555-0100"></div></div>
+<label for="rrnotes">Your side of the story (optional, for 1-3 stars)</label>
+<textarea id="rrnotes" maxlength="800" style="min-height:70px" placeholder="Example: we called at 10am to say the earlier job ran long; the $89 trip fee is credited if they do the repair."></textarea>
+<p class="hint">The writer only uses facts from the review and your notes. It won't promise refunds or anything you didn't write here.</p>
+<button class="btn" id="rrgo" type="submit">Write my replies</button> <span id="rrmsg" class="hint"></span>
+</form>
+</div>
+<div id="rrout"></div>
+
+<h2 id="templates">8 reply templates by situation</h2>
+<p>No time, or want to write it yourself? Start from one of these. They fill in your shop name from the form above. Change the details in [brackets] before you post.</p>
+<div id="tpls"></div>
+
+<h2 id="howto">How to reply to reviews (what works for a small shop)</h2>
+<div class="card">
+<p><b>Reply to the good ones too.</b> A 5-star review with no reply looks like nobody is watching. Two or three sentences is plenty: thank them, mention the specific thing they liked (the tech, the same-day visit, the clean work), sign with your name.</p>
+<p><b>Answer bad reviews once, calmly, and take it offline.</b> Thank them, say you're sorry about the specific problem, give your side in one sentence if it matters (a posted diagnostic fee, a call you made), and give a phone number to sort it out. Don't argue in public: the reply is for the next customer reading it, not to win.</p>
+<p><b>Never post private details.</b> No addresses, invoice numbers, what was found in their house, or anything the customer didn't already write.</p>
+<p><b>Don't promise what you haven't decided.</b> Only mention a refund or a return visit if you have actually offered it.</p>
+<p><b>Don't trade anything for reviews.</b> Google's review policies don't allow discounts, gifts or payment for reviews, and you can't ask someone to take a review down in exchange for something. Ask every customer the same way. A <a href="/tools/google-review-qr-code/">review link and QR sign</a> on the invoice makes asking easy.</p>
+<p><b>If it isn't your customer,</b> say you can't find a record of the job and ask them to call. If it breaks Google's rules (spam, wrong business, conflict of interest), flag it from your Business Profile; Google decides whether it comes down.</p>
+<p><b>Where to reply:</b> sign in to the Google account that manages your Business Profile, search your business name on Google or open it in Google Maps, go to Reviews, and choose Reply next to the review.</p>
+</div>
+
+<div class="card cta noprint"><h2 style="margin-top:0">Did the review say nobody called back?</h2><p>AutoLeadHQ texts callers you miss, so they hear from you before they write a review like that. It's a paid service from the people who made this page. <a href="/try/?src=ct-reviews" data-cta="alhq_try">See the text they get</a>. <a href="/tools/missed-call-cost-calculator/">What do missed calls cost me?</a></p></div>
+<div class="card cta noprint"><b>Want prompts for the rest of the office work?</b> The <a href="https://sheets.ai-systems.cc/hvac-ai-prompt-pack/?ref=tools-reviews" data-cta="prompts">HVAC Shop AI Prompt Pack</a> ($19) has 25 copy-paste prompts for ChatGPT, Claude or Gemini: bad-review replies that don't admit fault, review-request texts, estimate follow-ups, missed-call texts, maintenance plan emails and more, each with a filled-in example. <a href="https://sheets.ai-systems.cc/guides/chatgpt-prompts-for-hvac-business/?ref=tools-reviews">5 are free here</a>.</div>
+<div class="card cta noprint"><b>Do AI assistants recommend your shop?</b> When someone asks ChatGPT or Google's AI for "the best HVAC company in [your city]", reviews are part of what decides who gets named. <a href="https://aicheck.ai-systems.cc/?ref=tools-reviews" data-cta="aiv">Run the free AI Visibility Check</a>.</div>
+
+<h2 id="faq">FAQ</h2>
+<div class="faq">
+<h3>Should a contractor reply to every Google review?</h3><p>It's worth replying to every review you can, good and bad. Replies are public, so future customers read them too. A short, specific thank-you on 5-star reviews and a calm, take-it-offline reply on bad ones both show a real person runs the shop.</p>
+<h3>Can I get a bad Google review removed?</h3><p>Not just because it's negative. You can flag a review that breaks Google's review policies (spam, someone who was never a customer, a conflict of interest), and Google decides. For an honest bad review, the best move is a calm public reply and fixing the problem offline.</p>
+<h3>Can I offer a discount for reviews?</h3><p>No. Google's review policies don't allow offering money, discounts or gifts in exchange for reviews. Ask every customer the same way, with no incentive.</p>
+<h3>Is the writer free? What happens to the review I paste?</h3><p>Yes, free, up to 8 replies a day per person. The review is sent to Anthropic's Claude model to write the two options and isn't saved by this site; we keep only anonymous counts (star rating, tone, length). Always read the reply before you post it: you're the one who knows what happened on the job.</p>
+</div>
+
+<div class="card noprint"><b>Want more free tools like this?</b> <span class="hint">Optional. We'll email you when we add a new tool for contractors. One click to unsubscribe, never shared.</span>
+<form id="leadform" class="row" style="align-items:end"><div><label for="leademail">Email</label><input id="leademail" type="email" maxlength="200" placeholder="you@yourshop.com" required></div>
+<div><label style="font-weight:400"><input id="leadconsent" type="checkbox" style="width:auto" checked> Email me new tools and tips</label><button class="btn small" type="submit">Notify me</button></div></form><p id="leadmsg" class="hint"></p></div>
+</main>
+<footer><div class="wrap"><a href="/tools/">All free tools</a><a href="/">AutoLeadHQ</a><a href="/tools/contact/">Contact</a><a href="/tools/privacy/">Privacy</a><a href="/tools/terms/">Terms</a>
+<p>Free tools for HVAC, plumbing, electrical and roofing shops, made by <a href="/?ref=tools">AutoLeadHQ</a>: when you miss a call, we text the caller back. © 2026 AutoLeadHQ, 223 South Market Street, Solon, IA 52333</p></div></footer>
+<script>window.CT_API="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/ctools-api";</script><script src="/tools/assets/app.js"></script>
+<script>
+(function(){function el(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+var T=[
+["5 stars, short","Thank you, [first name]! We're glad [tech name] could get you taken care of. We appreciate you choosing {biz}.\n\n[Your name], {biz}"],
+["5 stars, mentions a tech","Thanks for the great review, [first name]. [Tech name] will be glad to hear it. Getting your [furnace / AC / water heater] going again the same day is exactly what we aim for. Thanks for trusting {biz}, and we're here whenever you need us.\n\n[Your name], owner"],
+["4 stars with a small complaint","Thanks for the review, [first name], and for the honest feedback about [the wait / the scheduling / the cleanup]. That's on us and we're working on it. Glad the [repair / install] itself went well. If anything comes up, call us at [phone].\n\n[Your name], {biz}"],
+["1-2 stars: price complaint","Thank you for the feedback. I'm sorry the price was a surprise. Our [diagnostic / trip] fee is [how it works, e.g. posted on our site and credited toward the repair], and I'd like to walk you through the bill so it makes sense. Please call me at [phone].\n\n[Your name], owner, {biz}"],
+["1-2 stars: late or no-show","I'm sorry we kept you waiting. That's not how we want anyone treated, and I understand how frustrating it is when you've rearranged your day. I'd like to hear what happened and make it right. Please call me directly at [phone].\n\n[Your name], {biz}"],
+["1-2 stars: problem came back","I'm sorry the [problem] came back after our visit. We stand behind our work, and I'd like to get someone back out to look at it. Please call our office at [phone] so we can set that up.\n\n[Your name], {biz}"],
+["Review from someone who isn't a customer","Thanks for taking the time to write. We looked and can't find a record of a job under this name, so this may be meant for another company. If we did work for you, please call us at [phone] so we can look into it.\n\n{biz}"],
+["3 stars, mixed","Thanks for the honest review, [first name]. Glad [what went well], and sorry about [what didn't]. We'd like the next visit to be a 5-star one, so if there's anything we can still do, call us at [phone].\n\n[Your name], {biz}"]];
+function biz(){return el("rrbiz").value.trim()||"[Your Shop]"}
+function render(){el("tpls").innerHTML=T.map(function(t,i){var s=t[1].replace(/\{biz\}/g,biz());return '<div class="card"><b>'+esc(t[0])+'</b><div class="tpl" id="t'+i+'">'+esc(s)+'</div><button class="btn small" data-i="'+i+'" type="button">Copy</button></div>'}).join("")}
+var F=["rrbiz","rrtrade","rrcity","rrowner","rrcontact","rrtone"];try{F.forEach(function(k){var v=localStorage.getItem("ct_"+k);if(v)el(k).value=v})}catch(e){}
+el("rrbiz").addEventListener("input",render);render();
+function copy(t,b){try{navigator.clipboard.writeText(t)}catch(x){}b.textContent="Copied"}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-i]");if(b){copy(el("t"+b.getAttribute("data-i")).textContent,b);CT.track("copy",{template:+b.getAttribute("data-i")});return}
+var o=e.target.closest&&e.target.closest("button[data-o]");if(o){copy(el("o"+o.getAttribute("data-o")).textContent,o);CT.track("copy",{ai:+o.getAttribute("data-o")})}});
+el("rrform").addEventListener("submit",function(e){e.preventDefault();var m=el("rrmsg"),g=el("rrgo");var rv=el("rrreview").value.trim();if(rv.length<3){m.textContent="Paste the review first.";m.className="err";return}
+try{F.forEach(function(k){localStorage.setItem("ct_"+k,el(k).value)})}catch(x){}
+g.disabled=true;g.textContent="Writing...";m.textContent="Usually takes about 5 seconds.";m.className="hint";
+CT.post("reply",{review:rv,stars:el("rrstars").value,tone:el("rrtone").value,biz:el("rrbiz").value,trade:el("rrtrade").value,city:el("rrcity").value,owner:el("rrowner").value,reviewer:el("rrreviewer").value,contact:el("rrcontact").value,notes:el("rrnotes").value}).then(function(r){
+g.disabled=false;g.textContent="Write new replies";
+if(!r.replies){m.textContent=r.error||"Something went wrong, please try again.";m.className="err";return}
+m.textContent="";el("rrout").innerHTML=r.replies.map(function(t,i){return '<div class="card result"><b>Option '+(i+1)+(i?" (shorter)":"")+'</b><div class="tpl out" id="o'+i+'">'+esc(t)+'</div><button class="btn small" data-o="'+i+'" type="button">Copy reply</button> <span class="hint">Read it once before posting.</span></div>'}).join("")+'<p class="hint">Next: get more 5-star reviews with a <a href="/tools/google-review-qr-code/">review link and QR sign</a> for your invoices and trucks.</p>';
+el("rrout").scrollIntoView({behavior:"smooth",block:"start"})}).catch(function(){g.disabled=false;g.textContent="Write my replies";m.textContent="Couldn't reach the writer. Check your connection and try again.";m.className="err"})});
+})();
+</script>
+<script src="https://qgwbrwqyeyvrilwemtvy.supabase.co/functions/v1/aimax-track?route=js" defer data-aimax-track></script></body></html>
